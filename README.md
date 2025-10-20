@@ -1,4 +1,4 @@
-# Inteli - Instituto de Tecnologia e Liderança 
+# Inteli - Instituto de Tecnologia e Liderança
 
 <p align="center">
 <a href= "https://www.inteli.edu.br/"><img src="assets/inteli.png" alt="Inteli - Instituto de Tecnologia e Liderança" border="0" width=40% height=40%></a>
@@ -10,29 +10,32 @@
 
 ## Nome do grupo
 
-## 👨‍🎓 Integrantes: 
-- <a href="https://www.linkedin.com/in/victorbarq/">Nome do integrante 1</a>
-- <a href="https://www.linkedin.com/in/victorbarq/">Nome do integrante 2</a>
-- <a href="https://www.linkedin.com/in/victorbarq/">Nome do integrante 3</a> 
-- <a href="https://www.linkedin.com/in/victorbarq/">Nome do integrante 4</a> 
-- <a href="https://www.linkedin.com/in/victorbarq/">Nome do integrante 5</a>
-- <a href="https://www.linkedin.com/in/victorbarq/">Nome do integrante 6</a> 
-- <a href="https://www.linkedin.com/in/victorbarq/">Nome do integrante 7</a>
+## 👨‍🎓 Integrantes:
+- <a href="https://www.linkedin.com/in/diegofigueiredos/">Diego Figueiredo </a>
+- <a href="https://www.linkedin.com/in/victorbarq/">Henrique Diniz </a> **<- falta linkedin**
+- <a href="https://www.linkedin.com/in/breno-silva-566980350/">Breno Silva </a>
+- <a href="https://www.linkedin.com/in/antonio-augusto-tavares-ribeiro-andré-613937345/">Antônio André </a>
+- <a href="https://www.linkedin.com/in/messias-olivindo/">Messias Olivindo </a>
+- <a href="https://www.linkedin.com/in/reimar-filho/">Reimar Filho </a>
+- <a href="https://www.linkedin.com/in/yuriboczar/">Yuri Boczar </a>
 
 ## 👩‍🏫 Professores:
-### Orientador(a) 
-- <a href="https://www.linkedin.com/in/victorbarq/">Nome do integrante 1</a>
+### Orientador(a)
+- <a href="https://www.linkedin.com/in/diegofigueiredos/">Claudio André</a>
 ### Instrutores
-- <a href="https://www.linkedin.com/in/victorbarq/">Nome do integrante 2</a>
-- <a href="https://www.linkedin.com/in/victorbarq/">Nome do integrante 3</a> 
-- <a href="https://www.linkedin.com/in/victorbarq/">Nome do integrante 4</a> 
-- <a href="https://www.linkedin.com/in/victorbarq/">Nome do integrante 5</a>
-- <a href="https://www.linkedin.com/in/victorbarq/">Nome do integrante 6</a> 
-- <a href="https://www.linkedin.com/in/victorbarq/">Nome do integrante 7</a>
+- <a href="https://www.linkedin.com/in/andregodoichiovato/">André Godoi</a>
+- <a href="https://www.linkedin.com/in/bruna-mayer/">Bruna Mayer</a>
+- <a href="https://www.linkedin.com/in/rafael-jacomossi-6135b0a1/">Rafael Jacomossi</a>
+- <a href="https://www.linkedin.com/in/anacristinadossantos/">Ana Cristina dos Santos</a>
+- <a href="https://www.linkedin.com/in/victorbarq/">Geraldo </a> **<- falta linkedin e sobrenome**
 
 ## 📜 Descrição
 
-Descreva seu projeto (até 600 palavras)
+O projeto **Skiwd** tem como objetivo desenvolver um **protótipo IoT** voltado à coleta e análise de dados de **Squeak and Rattle** em veículos automotivos.
+
+A proposta consiste em integrar **sensores piezoelétricos e acelerômetros** a um sistema embarcado baseado em **Arduino**, capaz de transmitir os dados via **protocolo MQTT** para uma **plataforma em nuvem**. Essa arquitetura assegura confiabilidade, rastreabilidade e integridade nas medições realizadas durante os testes.
+
+O **MVP** entrega um sistema funcional capaz de capturar e armazenar sinais em diferentes condições de pista, permitindo análises mais precisas e a criação de uma **base de dados estruturada** para futuras aplicações com **inteligência artificial e simulação digital**.
 
 Inclua um link para o vídeo de demonstração do funcionamento de seu projeto (sprint 5)
 
@@ -59,15 +62,15 @@ Posicione aqui um link para o Manual de Instruções. (Link do Template: https:/
 ## 🗃 Histórico de lançamentos
 
 * 0.5.0 - XX/XX/2023
-    * 
+    *
 * 0.4.0 - XX/XX/2023
-    * 
+    *
 * 0.3.0 - XX/XX/2023
-    * 
+    *
 * 0.2.0 - XX/XX/2023
-    * 
+    *
 * 0.1.0 - XX/XX/2023
     *
 
 ## 📋 Licença/License
-
+<img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/cc.svg?ref=chooser-v1"><img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/by.svg?ref=chooser-v1"><p xmlns:cc="http://creativecommons.org/ns#" xmlns:dct="http://purl.org/dc/terms/"><a property="dct:title" rel="cc:attributionURL" href="https://github.com/Inteli-College/2025-2B-T15-IN04-G04">SKIWD</a> by Inteli, Yuri Boczar, Messias Olivindo, Henrique Diniz, Antonio André, Diego Fiqueiredo, Breno Silva e Reimar Filho is licensed under <a href="http://creativecommons.org/licenses/by/4.0/?ref=chooser-v1" target="_blank" rel="license noopener noreferrer" style="display:inline-block;">Attribution 4.0 International</a>.</p>
