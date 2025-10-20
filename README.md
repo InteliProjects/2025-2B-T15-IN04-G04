@@ -31,7 +31,11 @@
 
 ## 📜 Descrição
 
-Descreva seu projeto (até 600 palavras)
+O projeto **Skiwd** tem como objetivo desenvolver um **protótipo IoT** voltado à coleta e análise de dados de **Squeak and Rattle** em veículos automotivos.
+
+A proposta consiste em integrar **sensores piezoelétricos e acelerômetros** a um sistema embarcado baseado em **Arduino**, capaz de transmitir os dados via **protocolo MQTT** para uma **plataforma em nuvem**. Essa arquitetura assegura confiabilidade, rastreabilidade e integridade nas medições realizadas durante os testes.
+
+O **MVP** entrega um sistema funcional capaz de capturar e armazenar sinais em diferentes condições de pista, permitindo análises mais precisas e a criação de uma **base de dados estruturada** para futuras aplicações com **inteligência artificial e simulação digital**.
 
 Inclua um link para o vídeo de demonstração do funcionamento de seu projeto (sprint 5)
 
