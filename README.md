@@ -11,25 +11,23 @@
 ## Nome do grupo
 
 ## 👨‍🎓 Integrantes:
-*falta os links de cada membro*
-- <a href="https://www.linkedin.com/in/victorbarq/">Diego Figueiredo </a>
-- <a href="https://www.linkedin.com/in/victorbarq/">Henrique </a> <- *falta sobrenome*
-- <a href="https://www.linkedin.com/in/victorbarq/">Breno Silva </a>
-- <a href="https://www.linkedin.com/in/victorbarq/">Antônio André </a>
-- <a href="https://www.linkedin.com/in/victorbarq/">Messias Olivindo </a>
-- <a href="https://www.linkedin.com/in/victorbarq/">Reimar Filho </a>
-- <a href="https://www.linkedin.com/in/victorbarq/">Yuri Boczar </a>
+- <a href="https://www.linkedin.com/in/diegofigueiredos/">Diego Figueiredo </a>
+- <a href="https://www.linkedin.com/in/victorbarq/">Henrique Diniz </a> **<- falta linkedin**
+- <a href="https://www.linkedin.com/in/breno-silva-566980350/">Breno Silva </a>
+- <a href="https://www.linkedin.com/in/antonio-augusto-tavares-ribeiro-andré-613937345/">Antônio André </a>
+- <a href="https://www.linkedin.com/in/messias-olivindo/">Messias Olivindo </a>
+- <a href="https://www.linkedin.com/in/reimar-filho/">Reimar Filho </a>
+- <a href="https://www.linkedin.com/in/yuriboczar/">Yuri Boczar </a>
 
 ## 👩‍🏫 Professores:
 ### Orientador(a)
-- <a href="https://www.linkedin.com/in/victorbarq/">Claudio André</a> <- *Sem likedin*
+- <a href="https://www.linkedin.com/in/diegofigueiredos/">Claudio André</a>
 ### Instrutores
-- <a href="https://www.linkedin.com/in/victorbarq/">Nome do integrante 2</a>
-- <a href="https://www.linkedin.com/in/victorbarq/">Nome do integrante 3</a>
-- <a href="https://www.linkedin.com/in/victorbarq/">Nome do integrante 4</a>
-- <a href="https://www.linkedin.com/in/victorbarq/">Nome do integrante 5</a>
-- <a href="https://www.linkedin.com/in/victorbarq/">Nome do integrante 6</a>
-- <a href="https://www.linkedin.com/in/victorbarq/">Nome do integrante 7</a>
+- <a href="https://www.linkedin.com/in/andregodoichiovato/">André Godoi</a>
+- <a href="https://www.linkedin.com/in/bruna-mayer/">Bruna Mayer</a>
+- <a href="https://www.linkedin.com/in/rafael-jacomossi-6135b0a1/">Rafael Jacomossi</a>
+- <a href="https://www.linkedin.com/in/anacristinadossantos/">Ana Cristina dos Santos</a>
+- <a href="https://www.linkedin.com/in/victorbarq/">Geraldo </a> **<- falta linkedin e sobrenome**
 
 ## 📜 Descrição
 
@@ -71,4 +69,4 @@ Posicione aqui um link para o Manual de Instruções. (Link do Template: https:/
     *
 
 ## 📋 Licença/License
-<img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/cc.svg?ref=chooser-v1"><img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/by.svg?ref=chooser-v1"><p xmlns:cc="http://creativecommons.org/ns#" xmlns:dct="http://purl.org/dc/terms/"><a property="dct:title" rel="cc:attributionURL" href="https://github.com/Inteli-College/2025-2B-T15-IN04-G04">SKIWD</a> by Inteli, Yuri Boczar, Messias Olivindo, Henrique, Antonio André, Diego Fiqueiredo, Breno Silva e Reimar Filho is licensed under <a href="http://creativecommons.org/licenses/by/4.0/?ref=chooser-v1" target="_blank" rel="license noopener noreferrer" style="display:inline-block;">Attribution 4.0 International</a>.</p>
+<img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/cc.svg?ref=chooser-v1"><img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/by.svg?ref=chooser-v1"><p xmlns:cc="http://creativecommons.org/ns#" xmlns:dct="http://purl.org/dc/terms/"><a property="dct:title" rel="cc:attributionURL" href="https://github.com/Inteli-College/2025-2B-T15-IN04-G04">SKIWD</a> by Inteli, Yuri Boczar, Messias Olivindo, Henrique Diniz, Antonio André, Diego Fiqueiredo, Breno Silva e Reimar Filho is licensed under <a href="http://creativecommons.org/licenses/by/4.0/?ref=chooser-v1" target="_blank" rel="license noopener noreferrer" style="display:inline-block;">Attribution 4.0 International</a>.</p>
