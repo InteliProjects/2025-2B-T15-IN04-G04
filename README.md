@@ -8,11 +8,11 @@
 
 # Nome do projeto
 
-## Nome do grupo
+## Skiwd
 
 ## 👨‍🎓 Integrantes:
 - <a href="https://www.linkedin.com/in/diegofigueiredos/">Diego Figueiredo </a>
-- <a href="https://www.linkedin.com/in/victorbarq/">Henrique Diniz </a> **<- falta linkedin**
+- <a href="https://www.linkedin.com/in/henrique-rodrigues-diniz-b7b011319/">Henrique Diniz </a>
 - <a href="https://www.linkedin.com/in/breno-silva-566980350/">Breno Silva </a>
 - <a href="https://www.linkedin.com/in/antonio-augusto-tavares-ribeiro-andré-613937345/">Antônio André </a>
 - <a href="https://www.linkedin.com/in/messias-olivindo/">Messias Olivindo </a>
@@ -21,13 +21,13 @@
 
 ## 👩‍🏫 Professores:
 ### Orientador(a)
-- <a href="https://www.linkedin.com/in/diegofigueiredos/">Claudio André</a>
+- <a href="https://www.linkedin.com/in/profclaudioandre/">Claudio André</a>
 ### Instrutores
 - <a href="https://www.linkedin.com/in/andregodoichiovato/">André Godoi</a>
 - <a href="https://www.linkedin.com/in/bruna-mayer/">Bruna Mayer</a>
 - <a href="https://www.linkedin.com/in/rafael-jacomossi-6135b0a1/">Rafael Jacomossi</a>
 - <a href="https://www.linkedin.com/in/anacristinadossantos/">Ana Cristina dos Santos</a>
-- <a href="https://www.linkedin.com/in/victorbarq/">Geraldo </a> **<- falta linkedin e sobrenome**
+- <a href="https://www.linkedin.com/in/geraldo-magela-severino-vasconcelos-22b1b220/">Geraldo Magela </a>
 
 ## 📜 Descrição
 
