@@ -182,7 +182,11 @@ Segundo Page Laubheimer, especialista sênior em Experiência do Usuário no Nie
 ---
 ### Persona 1 — Piloto de teste: Carlos Montan
 
-<img src="../assets/piloto_persona.png" alt="piloto"/>
+<div align="center">
+  <sub>Figura X: Persona do Piloto de Teste </sub>
+  <img src="../assets/piloto_persona.png" alt="piloto"/>
+  <sup>Fonte: Imagem produzida pelos autores(2025)</sup>
+</div>
 
 Perfil  
 - Nome: Carlos Montan  
@@ -217,14 +221,16 @@ Interesses
 - Ferramentas móveis confiáveis;  
 - Fotografia e documentação técnica.
 
-Cenários de uso (resumido)  
+Cenários de uso
 - Durante corrida de testes, registra vídeo+áudio+marca temporal; ao enviar ao time, o problema é reproduzido e resolvido sem necessidade de novo teste.  
 
 ---
 ### Persona 2 — Motorista: Jorge Pinto
-
-
-<img src="../assets/motorista_persona.png" alt="motorista" />
+<div align="center">
+  <sub>Figura X: Persona do Motorista </sub>
+  <img src="../assets/motorista_persona.png" alt="piloto"/>
+  <sup>Fonte: Imagem produzida pelos autores(2025)</sup>
+</div>
 
 Perfil  
 - Nome: Jorge Pinto  
@@ -257,13 +263,16 @@ Interesses
 - Soluções práticas e sem complicação;  
 - Tecnologia que facilite diagnósticos do veículo.
 
-Cenários de uso (resumido)  
+Cenários de uso 
 - Antes de uma viagem, checa relatório do veículo via app; vê que o ruído identificado foi corrigido e viaja tranquilo com a esposa.
 
 ---
 ### Persona 3 — Analista de Dados: Lemuel Bacco
-
-<img src="../assets/analista_persona.png" alt="motorista" />
+<div align="center">
+  <sub>Figura X: Persona do Analista de Dados </sub>
+  <img src="../assets/piloto_persona.png" alt="piloto"/>
+  <sup>Fonte: Imagem produzida pelos autores(2025)</sup>
+</div>
 
 Perfil  
 - Nome: Lemuel Bacco  
@@ -298,12 +307,12 @@ Interesses
 - Integração de multimídia com telemetria;  
 - Boas práticas de governança e qualidade de dados.
 
-Cenários de uso (resumido)  
+Cenários de uso 
 - Após um teste, processa registros sincronizados e identifica padrão de ruído relacionado à suspensão traseira em baixa velocidade; propõe ajuste priorizado que evita várias reiterações de projeto.
 
 ---
 
-Conclusão breve  
+Conclusão  
 Essas três personas, o piloto prático e detalhista (Carlos), o motorista que busca conforto e previsibilidade (Jorge) e o analista de dados técnico e colaborativo (Lemuel), oferecem um quadro integrado dos usuários que interagem com o sistema de captura e análise de ruídos. Utilizar esses perfis ajuda a priorizar funcionalidades como sincronização multimídia, templates padronizados de registro, dashboards de correlação para garantir eficácia técnica e adesão humana.  
 
 
