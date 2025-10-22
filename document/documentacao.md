@@ -63,7 +63,7 @@ A análise de 5 forças deve ser feita considerando também o parceiro, o aluno 
 
   <sub>Figura : Análise SWOT </sub>
 
-  <img src="../assets/swot.png" width="50%">
+  <img src="../assets/swot.png">
 
   <sup>Fonte: Imagem produzida pelos autores(2025)</sup>
 
@@ -116,7 +116,7 @@ A análise de 5 forças deve ser feita considerando também o parceiro, o aluno 
 
   <sub>Figura : Canvas Proposta de valor </sub>
 
-  <img src="../assets/canvas.png" width="50%">
+  <img src="../assets/canvas.png">
 
   <sup>Fonte: Imagem produzida pelos autores(2025)</sup>
 
