@@ -85,7 +85,7 @@ O modelo da Renault do Brasil é centrado na produção local e exportação (Co
 
 <div align="center">
 
-  <sub>Figura : 5 forças de Porter </sub>
+  <sub>Figura 1 - 5 forças de Porter </sub>
 
   <img src="../assets/fPorter.png">
 
@@ -99,7 +99,7 @@ O modelo da Renault do Brasil é centrado na produção local e exportação (Co
 
 <div align="center">
 
-  <sub>Figura : Análise SWOT </sub>
+  <sub>Figura 2 - Análise SWOT </sub>
 
   <img src="../assets/swot.png">
 
@@ -171,7 +171,7 @@ Esses indicadores serão monitorados por logs automáticos e validações em cam
 
 <div align="center">
 
-<sub>Figura : Canvas Proposta de valor </sub>
+<sub>Figura 3 - Canvas Proposta de valor </sub>
 
   <img src="../assets/canvas.png">
 
@@ -293,7 +293,16 @@ _A Matriz de Risco deve ser desenhada considerando o projeto que os alunos estã
 
 ### 3.1.7. Bill of Material (BOM) (sprint 1)
 
-\_BOM (Bill of Material) pode ser definido como uma lista completa de materiais, que detalha todos os itens necessários para construir, fabricar ou reparar um produto. Deve-se preencher o template fornecido.
+&nbsp; &nbsp; &nbsp; &nbsp;Segundo a Tecnicon (2022), a Bill of Material (BOM), ou Lista de Materiais, pode ser definida como uma lista completa e estruturada que detalha todos os itens necessários para construir, fabricar ou reparar um produto. Essa lista também pode ser chamada de estrutura de produto, lista de componentes de montagem ou receita de produção. A BOM abrange matérias-primas, conjuntos, subconjuntos, peças, componentes e as quantidades necessárias para fabricar um produto.<br>
+&nbsp; &nbsp; &nbsp; &nbsp;De acordo com a mesma fonte, a lista de materiais desempenha um papel fundamental no planejamento e controle da produção, servindo como base para diversos processos empresariais. Ela auxilia as empresas a planejar compras de matérias-primas, estimar custos de material, controlar estoque, rastrear e planejar os requisitos de material, manter registros precisos e garantir a constância do fornecimento, reduzindo o desperdício. Ademais, a BOM encontra amplo uso em departamentos além da fabricação, como engenharia, design, vendas, gerenciamento de materiais e gerenciamento de fábrica (TECNICON, 2022).<br>
+&nbsp; &nbsp; &nbsp; &nbsp;Uma lista de materiais bem estruturada geralmente é hierárquica, com o produto acabado no topo, incluindo códigos de produtos, descrições de peças, quantidades, custos e especificações adicionais. Conforme explicitado pela Tecnicon (2022), uma BOM eficiente deve documentar todos os itens que serão usados na produção, incluindo elementos que podem parecer irrelevantes, como etiquetas, cola, fiação e caixas. Além disso, deve anexar todos os documentos e arquivos importantes para consulta, e levar em consideração quem irá consultar a BOM, incluindo o máximo possível de detalhes para evitar confusões, problemas de qualidade ou atrasos.<br>
+&nbsp; &nbsp; &nbsp; &nbsp;No contexto deste projeto, a BOM apresentada na Figura 4 detalha todos os componentes necessários para a construção do protótipo desenvolvido, incluindo microcontroladores, sensores, dispositivos de comunicação e demais elementos eletrônicos. Esta documentação é essencial para garantir a replicabilidade do projeto, facilitar a gestão de custos e assegurar que todos os componentes necessários estejam disponíveis durante o processo de desenvolvimento e montagem.
+
+<p align = "center"> Figura 4 - Bill of Materials do Projeto</p>
+
+<img src= "../assets/BOM.jpg"></img>
+
+<p align= "center"> Fonte: material produzido pelos autores (2025).</p>
 
 ## 3.2. Domínio de Fundamentos de Experiência de Usuário
 
@@ -444,3 +453,5 @@ _Escreva, de forma resumida, sobre os principais resultados do seu projeto e fa�
 ## <a name="c5"></a>5. Referências
 
 OSTERWALDER, Alexander; PIGNEUR, Yves; SMITH, Alan. Value proposition design: how to create products and services customers want. Hoboken, NJ: John Wiley & Sons, 2014\.
+
+TECNICON. **O que é Bill of Materials (BOM), para que serve e como usar na manufatura**. Tecnicon Blog, 14 out. 2022. Disponível em: https://www.tecnicon.com.br/blog/534-O_que_e_Bill_of_Materials_BOM_para_que_serve_e_como_usar_na_manufatura. Acesso em: 23 out. 2025.
