@@ -22,14 +22,21 @@
 
 <br>
 
-
 # <a name="c1"></a>1. Introdução (sprint 1)
 
-_Apresente de forma sucinta o parceiro de negócio, seu porte, local, área de atuação e posicionamento no mercado. Maiores detalhes deverão ser descritos na seção 4. Descreva resumidamente o problema a ser resolvido (sem ainda mencionar a solução)._
+&emsp;A Renault do Brasil é uma das principais montadoras da América Latina. A empresa têm alta relevância no mercado automobilístico, localizada em São José dos Pinhais, desde 1998, tem como destaques a inovação em tecnologia e o desenvolvimento em mobilidade elétrica.
+O problema a ser solucionado pela equipe é a identificação e processamento de dados Squeak and Rattle–ruído dos componentes e interiores automotivos. Atualmente, a análise depende do comportamento das peças quando estão em movimento ao longo de um período ou o impacto delas com o solo ou outros componentes ao longo do tempo, o que acaba não contemplando todas as condições reais de rodagem. É essencial explorar o desempenho em diferentes tipos de pistas para que os dados coletados representem melhor a performance do veículo.
 
 ## 1.1 Objetivos
 
-_Descreva os objetivos gerais e específicos do seu parceiro de negócios, sem entrar em méritos técnicos ou especificações de tecnologia. Aqui importa o objetivo em si, não os meios para se chegar até lá._
+&emsp;O objetivo fundamental da Renault do Brasil é o desenvolvimento de um sistema capaz de coletar, armazenar e expor dados de aceleração e força em veículos durante os testes, formando uma base de dados para estudos de Squeak and Rattle.
+
+### 1.1.1 Objetivos Específicos:
+
+- **Automatização da coleta de dados:** Ao implementar sensores e o sistema IoT, a coleta de dados se torna automática, contínua e precisa–em diferentes tipos de solo.
+- **Melhoria da precisão das análises Squeak and Rattle:** Com dados completos e realistas, os engenheiros da Renault conseguirão simular ambientes de teste de maneira mais fiel à realidade, identificando com mais facilidade a presença de ruídos e como reduzi-los.
+
+&emsp;Tais objetivos alinham-se à inovação tecnológica, eficácia e qualidade que a Renault do Brasil busca com a prototipagem do projeto.
 
 ## 1.2 Proposta da solução
 
@@ -49,7 +56,7 @@ _Descreva as etapas da metodologia RM-ODP que foram utilizadas para o desenvolvi
 
 _Link para os templates de negócios: https://drive.google.com/drive/folders/1lTqisJ_gxxtc5J5aXM8ula2kQ4MsII_M?usp=sharing_
 
-### 3.1.1 Contexto da Indústria Sprint 1
+### 3.1.1. Contexto da Indústria (sprint 1)
 
 O setor automotivo brasileiro é marcado por alta competitividade, rápidas transformações tecnológicas e crescente demanda por soluções sustentáveis. Nesse cenário, a Renault do Brasil busca consolidar sua presença e elevar participação em segmentos de maior valor agregado, como SUVs compactos e veículos eletrificados. Inovação, eficiência operacional e capacidade de adaptação às tendências globais são fatores determinantes para a competitividade da marca no país.
 
@@ -138,16 +145,17 @@ O modelo da Renault do Brasil é centrado na produção local e exportação (Co
 
 ### 3.1.4. Value Proposition Canvas (sprint 1)
 
+### 3.1.4. Value Proposition Canvas (sprint 1)
 
 &emsp; O Canvas de Proposta de Valor é uma ferramenta visual que ajuda a alinhar, de forma prática e objetiva, o que uma solução oferece com o que o cliente realmente precisa. Desenvolvido por Alexander Osterwalder, Yves Pigneur e Alan Smith, ele organiza a análise em dois blocos complementares: o Perfil do Cliente e o Mapa de Valor, visando o "encaixe" entre oferta e demanda.
 
 <div align="center">
 
-  <sub>Figura : Canvas Proposta de valor </sub>
+<sub>Figura : Canvas Proposta de valor </sub>
 
   <img src="../assets/canvas.png">
 
-  <sup>Fonte: Imagem produzida pelos autores(2025)</sup>
+<sup>Fonte: Imagem produzida pelos autores(2025)</sup>
 
 </div>
 
@@ -155,7 +163,7 @@ O modelo da Renault do Brasil é centrado na produção local e exportação (Co
 
 ##### **Tarefas do Cliente**
 
-* Engenheiros de simulação (CAE) e Squeak and Rattle (S\&R) precisam **coletar dados dinâmicos** (Aceleração x Tempo e Força x Tempo) em diferentes perfis de pista para:
+- Engenheiros de simulação (CAE) e Squeak and Rattle (S\&R) precisam **coletar dados dinâmicos** (Aceleração x Tempo e Força x Tempo) em diferentes perfis de pista para:
 
 * Alimentar e validar modelos de simulação "e-line".
 * Identificar e quantificar a severidade das excitações veiculares em condições de rodagem real.
@@ -201,7 +209,7 @@ _A Matriz de Risco deve ser desenhada considerando o projeto que os alunos estã
 
 ### 3.1.6. Política de Privacidade de acordo com a LGPD (sprint 1)
 
-&emsp; A política de privacidade é um documento com o objetivo de apresentar de forma clara e transparente, como ocorre a coleta, o armazenamento e a segurança dos dados sensíveis usados durante o projeto. 
+&emsp; A política de privacidade é um documento com o objetivo de apresentar de forma clara e transparente, como ocorre a coleta, o armazenamento e a segurança dos dados sensíveis usados durante o projeto.
 
 &emsp; Segundo a Lei Geral de Proteção dos Dados (LGPD, 2018), no Brasil, os princípios de finalidade, necessidade, transparência e segurança devem está explícitos em todo processo de tratamento dos dados pessoais em meio físico e digital.
 
@@ -219,7 +227,7 @@ _A Matriz de Risco deve ser desenhada considerando o projeto que os alunos estã
 
 &emsp; Destaca-se que os dados dos operadores, usuários finais, motoristas de teste ou qualquer outra pessoa envolvida no projeto não serão tratados. Caso haja alguma coleta específica dessas informações, eles serão anonimizados antes de serem armazenados.
 
-#### 3.1.6.4 Onde os dados são coletados 
+#### 3.1.6.4 Onde os dados são coletados
 
 &emsp; Os dados mencionados serão coletados de sensores instalados no automóvel, durante a realização dos testes, podendo ser realizados em diferentes pistas. Em relação ao posicionamento dos sensores, eles poderão ser colocados em diferentes locais do carro, interno ou externo, com o objetivo de estarem próximos ao local que gera os ruídos ou chocalhos do carro.
 
@@ -227,9 +235,9 @@ _A Matriz de Risco deve ser desenhada considerando o projeto que os alunos estã
 
 &emsp; Os dados serão utilizados com a finalidade de iniciar a criação de uma base de dados inicial, para melhorar os testes de Squeak and Rattle; desenvolver o mínimo produto viável de um sistema IoT, para monitorar dos dados de velocidade e força obtidos durante o teste dos veículos; além de servir como base para melhorar as avaliações dos carros da Renault.
 
-#### 3.1.6.6 Onde os dados ficam armazenados 
+#### 3.1.6.6 Onde os dados ficam armazenados
 
-&emsp; Os dados ficarão armazenados em um banco de dados definidos pela Renault ou Inteli, sendo de escolha da instituições os aspectos técnicos, relacionado a natureza relacional ou não relaciona, além da definição do local de hospedagem na AWS ou Supabase. Vale ressaltar, que o grupo se responsabiliza em garantir a devida segurança das ferramentas que serão utilizadas, permitindo o acesso somente aos integrantes da equipe de desenvolvimento, professores do Inteli e representantes da Renault.  
+&emsp; Os dados ficarão armazenados em um banco de dados definidos pela Renault ou Inteli, sendo de escolha da instituições os aspectos técnicos, relacionado a natureza relacional ou não relaciona, além da definição do local de hospedagem na AWS ou Supabase. Vale ressaltar, que o grupo se responsabiliza em garantir a devida segurança das ferramentas que serão utilizadas, permitindo o acesso somente aos integrantes da equipe de desenvolvimento, professores do Inteli e representantes da Renault.
 
 #### 3.1.6.7 Qual o período de armazenamento dos dados (retenção)
 
@@ -263,18 +271,16 @@ _A Matriz de Risco deve ser desenhada considerando o projeto que os alunos estã
 - Email: messias.olivindo@sou.inteli.edu.br
 - Responsabilidade: Garantir que a política de privacidade de projeto esteja de acordo com a LGPD, além de responder as solicitações dos titulares e autoridades competentes.
 
-
 ### 3.1.7. Bill of Material (BOM) (sprint 1)
-_BOM (Bill of Material) pode ser definido como uma lista completa de materiais, que detalha todos os itens necessários para construir, fabricar ou reparar um produto. Deve-se preencher o template fornecido.
 
-
-
+\_BOM (Bill of Material) pode ser definido como uma lista completa de materiais, que detalha todos os itens necessários para construir, fabricar ou reparar um produto. Deve-se preencher o template fornecido.
 
 ## 3.2. Domínio de Fundamentos de Experiência de Usuário
 
 ### 3.2.1. Personas (sprint 1)
 
 _Coloque aqui suas Personas:_
+
 - _Representação fictícia do público-alvo._
 - _Baseada em dados reais e pesquisas._
 - _Humaniza o público, facilitando decisões centradas no usuário._
@@ -283,12 +289,14 @@ _Coloque aqui suas Personas:_
 ### 3.2.2. Jornada do Usuário e Storyboard (sprint 2)
 
 _Coloque aqui seu Mapa de Jornada do Usuário:_
+
 - _Ferramenta visual da sequência de interações do usuário._
 - _Retrata sentimentos, obstáculos e satisfação ao longo de um processo._
 - _Identifica oportunidades de melhoria na experiência._
 - _Fazer pelo menos um mapa de jornada do usuário_
 
 _Coloque aqui seu Storyboard:_
+
 - _Ilustração sequencial da interação do usuário com a solução._
 - _Enfatiza fluxo, interações e narrativa visual._
 - _Destaca pontos de atrito ou oportunidades na experiência._
@@ -304,29 +312,30 @@ _Descreva quais são os requisitos funcionais e sua relação com as demandas e 
 
 _Atente-se as regras de negócios. Caso necessário, as aponte nos cenários dos requisitos funcionais._
 
-| **RF#** | **Descrição** | **Regra de negócio** |
-|----------|----------|----------|
-|RF01|Ex. O dispositivo deve permitir acionamento por botão liga e desliga|Ex. A solução deve funcionar apenas durante seu uso por operadores|
-|RF02|Preencha aqui seus requisitos|Preencha aqui as regras de negócio relacionadas|
+| **RF#** | **Descrição**                                                        | **Regra de negócio**                                               |
+| ------- | -------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| RF01    | Ex. O dispositivo deve permitir acionamento por botão liga e desliga | Ex. A solução deve funcionar apenas durante seu uso por operadores |
+| RF02    | Preencha aqui seus requisitos                                        | Preencha aqui as regras de negócio relacionadas                    |
 
 ### 3.3.2. Requisitos Não Funcionais (sprint 2)
 
 _Descreva quais são os requisitos não funcionais e sua relação com aspectos de qualidade seguindo a norma ISO25010 (visão de aspectos de qualidade). Evolua estes requisitos conforme o desenvolvimento do projeto._
 
-| **RNF#** | **Descrição** | **Aspecto de qualidade** |
-|----------|----------|----------|
-|RNF01|Ex. O painel dashboard deve estar disponível 99% do tempo|Ex. Disponibilidade|
-|RNF02|Preencha aqui seus requisitos|Preencha aqui o aspecto de qualidade|
+| **RNF#** | **Descrição**                                             | **Aspecto de qualidade**             |
+| -------- | --------------------------------------------------------- | ------------------------------------ |
+| RNF01    | Ex. O painel dashboard deve estar disponível 99% do tempo | Ex. Disponibilidade                  |
+| RNF02    | Preencha aqui seus requisitos                             | Preencha aqui o aspecto de qualidade |
 
 ### 3.3.3. Arquitetura da Solução (sprint 3)
 
 _Vídeo de explicação sobre a arquitetura da solução: (coloque aqui o link do vídeo)_
 
-_Descreva a arquitetura técnica da solução de forma detalhada (visão de arquitetura).
+\_Descreva a arquitetura técnica da solução de forma detalhada (visão de arquitetura).
 
 Justifique como a arquitetura suporta os requisitos funcionais e não funcionais.
 
-O diagrama de arquitetura deve:_
+O diagrama de arquitetura deve:\_
+
 - _Mostrar microcontroladores, incluindo descrições de sua função no sistema (por exemplo: "Irá processar o sinal dos sensores a cada X minutos")_
 - _Mostrar sensores, incluindo descrição de função e especificações técnicas do tipo de informação que será coletada_
 - _Mostrar apresentadores de informação (displays), incluindo descrição de que tipo de informação será apresentada (por exemplo, "Mostrar temperatura dos sensores")_
@@ -339,30 +348,30 @@ O diagrama de arquitetura deve:_
 
 _Vídeo de explicação sobre a arquitetura do protótipo físico: (coloque aqui o link do vídeo)_
 
-_Descreva as tecnologias utilizadas de forma detalhada (visão de tecnologia).
+\_Descreva as tecnologias utilizadas de forma detalhada (visão de tecnologia).
 
-Descreva a arquitetura usando um diagrama de blocos similar à visão anterior, porém especificando as tecnologias utilizadas. O diagrama de arquitetura deve:_
+Descreva a arquitetura usando um diagrama de blocos similar à visão anterior, porém especificando as tecnologias utilizadas. O diagrama de arquitetura deve:\_
+
 - _Mostrar microcontroladores, incluindo descrições de sua função no sistema (por exemplo: "Irá processar o sinal dos sensores a cada X minutos")_
 - _Mostrar sensores, incluindo descrição de função e especificações técnicas do tipo de informação que será coletada_
 - _Mostrar apresentadores de informação (displays), incluindo descrição de que tipo de informação será apresentada (por exemplo, "Mostrar temperatura dos sensores")_
 - _Mostrar atuadores, caso existam na solução, incluindo descrições do que irão acionar (por exemplo, "Ligar motor de irrigação durante x minutos")_
 - _Mostrar o broker MQTT e o dashboard que é a interface do usuário_
 - _Mostrar ligações entre os elementos (com fio ou sem fio) – incluindo conexões com sensores e atuadores, conexão com WiFi, entre outros._
-_Faça uma tabela dos possíveis componentes utilizados. Todos os componentes devem estar presentes na arquitetura._
+  _Faça uma tabela dos possíveis componentes utilizados. Todos os componentes devem estar presentes na arquitetura._
 
-| **Componente** | **Descrição** | **Tipo** |
-|----------|----------|----------|
-|E.g. ESP32 WROOM 32 Devkit|E.g. Trata-se de um microcontrolador amplamente usado na indústria e em projetos educacionais, que possui interfaces mais amigáveis para conexão de componentes diversos...|E.g. Microcontrolador|
-|E.g. sensor XPTO|E.g. Este sensor mede o sinal de XYZ em unidades q/s, e possui tolerância de abcd...|E.g. Sensor|
+| **Componente**             | **Descrição**                                                                                                                                                               | **Tipo**              |
+| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------- |
+| E.g. ESP32 WROOM 32 Devkit | E.g. Trata-se de um microcontrolador amplamente usado na indústria e em projetos educacionais, que possui interfaces mais amigáveis para conexão de componentes diversos... | E.g. Microcontrolador |
+| E.g. sensor XPTO           | E.g. Este sensor mede o sinal de XYZ em unidades q/s, e possui tolerância de abcd...                                                                                        | E.g. Sensor           |
 
 ### 3.3.5. Arquitetura Refinada da Solução (sprint 5)
 
-_Descreva a revisão da arquitetura técnica da solução de forma detalhada (visão de arquitetura). <br>
+\_Descreva a revisão da arquitetura técnica da solução de forma detalhada (visão de arquitetura). <br>
 
 Justifique como a arquitetura suporta os requisitos funcionais e não funcionais. <br>
 
-A revisão deverá incluir comentários sobre cada ponto levantado, mostrando como os ajustes foram realizados, além da descrição da arquitetura revisada._
-
+A revisão deverá incluir comentários sobre cada ponto levantado, mostrando como os ajustes foram realizados, além da descrição da arquitetura revisada.\_
 
 ## 3.4. Resultados
 
@@ -375,27 +384,27 @@ _Preencha aqui o link para o protótipo inicial no Wokwi_
 _Abaixo você deve registrar diversas situações de teste, indicando exemplos de leitura (entrada) e escrita (saída) apresentadas pelo seu sistema no simulador. Estes registros serão utilizados para testar seus componentes, portanto, descreva várias situações, incluindo não apenas casos de sucesso, mas também de possíveis falhas nas leituras de entradas e saídas. <br>
 Siga as nomenclaturas e convenções já utilizadas anteriormente, e não se esqueça dos alinhamentos de negócios e experiência do usuário para pensar em situações representativas. Inclua figuras do simulador e descreva os testes realizados para ilustrar o funcionamento do protótipo simulado. A tabela a seguir serve como exemplo._
 
-**#** | **Bloco** | **Componente de entrada** | **Leitura da entrada** | **Componente de saída** | **Leitura da saída** | **Descrição**
-|----------|----------|----------|----------|----------|----------|----------|
-|01|ex. medidor de umidade relativa do ar|ex. “sensor de umidade XPTO”| < 100 | ex. led amarelo | piscante em intervalo de 1s | quando a umidade está baixa, o led amarelo pisca
+| **#** | **Bloco**                             | **Componente de entrada**    | **Leitura da entrada** | **Componente de saída** | **Leitura da saída**        | **Descrição**                                    |
+| ----- | ------------------------------------- | ---------------------------- | ---------------------- | ----------------------- | --------------------------- | ------------------------------------------------ |
+| 01    | ex. medidor de umidade relativa do ar | ex. “sensor de umidade XPTO” | < 100                  | ex. led amarelo         | piscante em intervalo de 1s | quando a umidade está baixa, o led amarelo pisca |
 
 ### 3.4.2. Protótipo Físico do Projeto (offline) (sprint 2)
 
 _Aqui você deve registrar diversas situações de teste, indicando exemplos de leitura (entrada) e escrita (saída) apresentadas pelo seu sistema físico. Estes registros serão utilizados para testar seus componentes, portanto, descreva várias situações, incluindo não apenas casos de sucesso, mas também de possíveis falhas nas leituras de entradas e saídas. <br>
 Siga as nomenclaturas e convenções já utilizadas anteriormente, e não se esqueça dos alinhamentos de negócios e experiência do usuário para pensar em situações representativas. Inclua figuras do protótipo físico e descrições dos testes realizados para ilustrar o funcionamento do protótipo. A tabela a seguir serve como exemplo._
 
-**#** | **Descrição** | **Pré-condição** | **Procedimento de teste** | **Pós-condição/Resultado esperado** | **Observações** (opcional)
-|----------|----------|----------|----------|----------|----------|
-|01|ex. Verificação de conexão de rede bem-sucedida. | ex. O dispositivo está desligado.| ex. Ligue o dispositivo, aguarde alguns segundos e verifique se ele estabelece uma conexão bem-sucedida com a rede Wi-Fi. | ex. O LED verde indicador de conexão acende de forma contínua, sinalizando uma conexão bem-sucedida à rede. |
+| **#** | **Descrição**                                    | **Pré-condição**                  | **Procedimento de teste**                                                                                                 | **Pós-condição/Resultado esperado**                                                                         | **Observações** (opcional) |
+| ----- | ------------------------------------------------ | --------------------------------- | ------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- | -------------------------- |
+| 01    | ex. Verificação de conexão de rede bem-sucedida. | ex. O dispositivo está desligado. | ex. Ligue o dispositivo, aguarde alguns segundos e verifique se ele estabelece uma conexão bem-sucedida com a rede Wi-Fi. | ex. O LED verde indicador de conexão acende de forma contínua, sinalizando uma conexão bem-sucedida à rede. |
 
 ### 3.4.3. Protótipo do Projeto com MQTT e I2C (sprint 3)
 
 _Aqui você deve registrar diversas situações de uso de seu sistema como um todo, indicando exemplos de ação do usuário e resposta do sistema, apontando como o ambiente deverá estar configurado para receber a ação e produzir a resposta. Estes registros serão utilizados para testar seu sistema, portanto, descreva várias situações, incluindo não apenas casos de sucesso, mas também de falha nos comportamentos do sistema. <br>
 Siga as nomenclaturas e convenções já utilizadas anteriormente, e não se esqueça dos alinhamentos de negócios e experiência do usuário para pensar em situações representativas. Inclua figuras do protótipo físico e dashboards, além de descrições dos testes realizados para ilustrar o funcionamento do protótipo. A tabela a seguir serve como exemplo._
 
-**#** | **Configuração do ambiente** | **Ação do usuário** | **Resposta esperada do sistema**
-|----------|----------|----------|----------|
-|01|ex. precisa de um computador conectado na interface, dois ou mais dispositivos que simulem o posicionamento de um item X no espaço físico etc. | ex. usuário logado busca a localização do item X, que está ativo e operando normalmente | ex. interface do sistema acessa os dados da última localização registrada do item X e apresenta, constando local e horário de última atualização |
+| **#** | **Configuração do ambiente**                                                                                                                   | **Ação do usuário**                                                                     | **Resposta esperada do sistema**                                                                                                                 |
+| ----- | ---------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 01    | ex. precisa de um computador conectado na interface, dois ou mais dispositivos que simulem o posicionamento de um item X no espaço físico etc. | ex. usuário logado busca a localização do item X, que está ativo e operando normalmente | ex. interface do sistema acessa os dados da última localização registrada do item X e apresenta, constando local e horário de última atualização |
 
 ### 3.4.4. Protótipo Físico do Projeto (online) (sprint 4)
 
@@ -413,6 +422,5 @@ Também inclua figuras da versão final do protótipo físico e dashboards, alé
 _Escreva, de forma resumida, sobre os principais resultados do seu projeto e faça recomendações formais ao seu parceiro de projeto em relação ao uso dessa solução. Você pode aproveitar este espaço para comentar sobre possíveis materiais extras._
 
 ## <a name="c5"></a>5. Referências
-
 
 OSTERWALDER, Alexander; PIGNEUR, Yves; SMITH, Alan. Value proposition design: how to create products and services customers want. Hoboken, NJ: John Wiley & Sons, 2014\.
