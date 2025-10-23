@@ -136,33 +136,67 @@ _A Matriz de Risco deve ser desenhada considerando o projeto que os alunos estã
 
 ### 3.1.6. Política de Privacidade de acordo com a LGPD (sprint 1)	
 
-_A Política de privacidade para o projeto de acordo com a LGPD deve ser escrita considerando o projeto que os alunos estão criando. Os pontos a seguir precisam ser apresentados. O aluno pode utilizar  o Gerador de Política de Privacidade (https://www.nuvemshop.com.br/ferramentas/gerador-politica-de-privacidade), criado pela Nuvemshop e, de acordo com a empresa, já adaptado a LGPD para ter uma prévia e ajustar de acordo com o seu projeto._
+&emsp; A política de privacidade é um documento com o objetivo de apresentar de forma clara e transparente, como ocorre a coleta, o armazenamento e a segurança dos dados sensíveis usados durante o projeto. 
+
+&emsp; Segundo a Lei Geral de Proteção dos Dados (LGPD, 2018), no Brasil, os princípios de finalidade, necessidade, transparência e segurança devem está explícitos em todo processo de tratamento dos dados pessoais em meio físico e digital.
 
 #### 3.1.6.1 Informações gerais sobre a empresa / organização
 
+&emsp; Esta política é aplicada ao projeto, desenvolvida pelo grupo Skwid, composto por alunos do Inteli - Instituto de Tecnologia e Liderança, em parceria com a empresa automobilística Renault e a faculdade Inteli. O projeto compreende a criação de um sistema de monitoramento IoT com o objetivo de analisar as vibrações e ruídos (Squeak and Rattle) em automóveis durante os testes de qualidade, por meio da aferição das métricas de aceleração e força.
+
 #### 3.1.6.2 Informações sobre o tratamento de dados
+
+&emsp; A finalidade do tratamento é adquirir os dados relacionados aos chocalhos e vibrações do automóvel, para analisar em quais situações externas e internas elas ocorrem. Com o objetivo de melhorar os processos de teste e validação dos componentes automotivos.
 
 #### 3.1.6.3 Quais são os dados coletados
 
+&emsp; Durante os testes, são obtidas informações não pessoais relacionadas às condições do veiculo e do local onde o teste está sendo executado, incluindo os dados de aceleração e força aferida pelos sensores junto com a velocidade e tipo da pista.
+
+&emsp; Destaca-se que os dados dos operadores, usuários finais, motoristas de teste ou qualquer outra pessoa envolvida no projeto não serão tratados. Caso haja alguma coleta específica dessas informações, eles serão anonimizados antes de serem armazenados.
+
 #### 3.1.6.4 Onde os dados são coletados 
+
+&emsp; Os dados mencionados serão coletados de sensores instalados no automóvel, durante a realização dos testes, podendo ser realizados em diferentes pistas. Em relação ao posicionamento dos sensores, eles poderão ser colocados em diferentes locais do carro, interno ou externo, com o objetivo de estarem próximos ao local que gera os ruídos ou chocalhos do carro.
 
 #### 3.1.6.5 Para quais finalidades os dados serão utilizadas
 
+&emsp; Os dados serão utilizados com a finalidade de iniciar a criação de uma base de dados inicial, para melhorar os testes de Squeak and Rattle; desenvolver o mínimo produto viável de um sistema IoT, para monitorar dos dados de velocidade e força obtidos durante o teste dos veículos; além de servir como base para melhorar as avaliações dos carros da Renault.
+
 #### 3.1.6.6 Onde os dados ficam armazenados 
+
+&emsp; Os dados ficarão armazenados em um banco de dados definidos pela Renault ou Inteli, sendo de escolha da instituições os aspectos técnicos, relacionado a natureza relacional ou não relaciona, além da definição do local de hospedagem na AWS ou Supabase. Vale ressaltar, que o grupo se responsabiliza em garantir a devida segurança das ferramentas que serão utilizadas, permitindo o acesso somente aos integrantes da equipe de desenvolvimento, professores do Inteli e representantes da Renault.  
 
 #### 3.1.6.7 Qual o período de armazenamento dos dados (retenção)
 
+&emsp; Os dados serão armazenados apenas durante o período de desenvolvimento e validação do projeto, relacionado ao período entre outubro e dezembro de 2025. Após esse período, os dados poderão ser passados à Renault ou ao Inteli para continuar a pesquisa, de acordo com as diretrizes das empresas parceiras.
+
 #### 3.1.6.8 Uso de cookies e/ou tecnologias semelhantes
+
+&emsp; O projeto não utiliza cookies, devido a sua natureza de ser um sistema IoT. No entanto, serviços de hospedagem podem utilizar cookies ou tecnologias semelhantes para autenticação e segurança, conforme as políticas de privacidade da empresa.
 
 #### 3.1.6.9 Com quem esses dados são compartilhados (parceiros, fornecedores, subcontratados)
 
+&emsp; Os dados coletados serão compartilhados exclusivamente com os integrantes da equipe Skwid, os desenvolvedores do projeto; a Renault do Brasil, empresa parceira; e o Inteli, a instituição acadêmica responsável pela definição do projeto acadêmico.
+
 #### 3.1.6.10 Informações sobre medidas de segurança adotadas pela empresa
+
+&emsp; Para garantir a confidencialidade das informações, serão utilizados os protocolos de transmissão segura via MQTT, controle de acesso de restrito, monitoramento dos eventos do sistema, além de garantir a devida segurança em ambientes com políticas de backup e proteção de dados.
 
 #### 3.1.6.11 Orientações sobre como a empresa/organização atende aos direitos dos usuários
 
+&emsp; O projeto respeita os direitos definidos nos artigos 17 a 22 da LGPD, em relação a confirmação e acesso aos dados, correção ou exclusão dos dados pessoais tratados, limitação ou oposição ao tratamento e portabilidade dos dados quando necessário.
+
 #### 3.1.6.12 Informações sobre como o titular de dados pode solicitar e exercer os seus direitos
 
+&emsp; Os titulares que desejarem exercer seus direitos ou solicitar mais informações sobre o tratamento de dados por meio do e-mail institucional do representante da equipe sqkwid: henrique.diniz@sou.inteli.edu.br. Qualquer solicitação será analisada pela equipe junto ao DPO da instituição.
+
 #### 3.1.6.13 Informações de contato do Data Protection Officer (DPO) ou encarregado de proteção de dados da organização
+
+&emsp; O encarregado da proteção de dados, responsável por supervisionar as práticas de privacidade do projeto é:
+
+- Nome: Messias Fernandes de Olivindo
+- Email: messias.olivindo@sou.inteli.edu.br
+- Responsabilidade: Garantir que a política de privacidade de projeto esteja de acordo com a LGPD, além de responder as solicitações dos titulares e autoridades competentes.
 
 
 ### 3.1.7. Bill of Material (BOM) (sprint 1)
