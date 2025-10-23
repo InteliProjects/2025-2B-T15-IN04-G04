@@ -24,19 +24,19 @@
 
 # <a name="c1"></a>1. Introdução (sprint 1)
 
-&nbsp;&nbsp;&nbsp;&nbsp;A Renault do Brasil é uma das principais montadoras da América Latina. A empresa têm alta relevância no mercado automobilístico, localizada em São José dos Pinhais, desde 1998, tem como destaques a inovação em tecnologia e o desenvolvimento em mobilidade elétrica.
+&emsp;A Renault do Brasil é uma das principais montadoras da América Latina. A empresa têm alta relevância no mercado automobilístico, localizada em São José dos Pinhais, desde 1998, tem como destaques a inovação em tecnologia e o desenvolvimento em mobilidade elétrica.
 O problema a ser solucionado pela equipe é a identificação e processamento de dados Squeak and Rattle–ruído dos componentes e interiores automotivos. Atualmente, a análise depende do comportamento das peças quando estão em movimento ao longo de um período ou o impacto delas com o solo ou outros componentes ao longo do tempo, o que acaba não contemplando todas as condições reais de rodagem. É essencial explorar o desempenho em diferentes tipos de pistas para que os dados coletados representem melhor a performance do veículo.
 
 ## 1.1 Objetivos
 
-&nbsp;&nbsp;&nbsp;&nbsp;O objetivo fundamental da Renault do Brasil é o desenvolvimento de um sistema capaz de coletar, armazenar e expor dados de aceleração e força em veículos durante os testes, formando uma base de dados para estudos de Squeak and Rattle.
+&emsp;O objetivo fundamental da Renault do Brasil é o desenvolvimento de um sistema capaz de coletar, armazenar e expor dados de aceleração e força em veículos durante os testes, formando uma base de dados para estudos de Squeak and Rattle.
 
 ### 1.1.1 Objetivos Específicos:
 
 - **Automatização da coleta de dados:** Ao implementar sensores e o sistema IoT, a coleta de dados se torna automática, contínua e precisa–em diferentes tipos de solo.
 - **Melhoria da precisão das análises Squeak and Rattle:** Com dados completos e realistas, os engenheiros da Renault conseguirão simular ambientes de teste de maneira mais fiel à realidade, identificando com mais facilidade a presença de ruídos e como reduzi-los.
 
-&nbsp;&nbsp;&nbsp;&nbsp;Tais objetivos alinham-se à inovação tecnológica, eficácia e qualidade que a Renault do Brasil busca com a prototipagem do projeto.
+&emsp;Tais objetivos alinham-se à inovação tecnológica, eficácia e qualidade que a Renault do Brasil busca com a prototipagem do projeto.
 
 ## 1.2 Proposta da solução
 
@@ -58,13 +58,78 @@ _Link para os templates de negócios: https://drive.google.com/drive/folders/1lT
 
 ### 3.1.1. Contexto da Indústria (sprint 1)
 
-_O aluno deve fornecer informações sobre a concorrência (mínimo 3 competidores - 1 parágrafo; modelo de negócio - 1 parágrafo, e tendências - 1 parágrafo). Considere o setor do parceiro. Por exemplo, se o parceiro for a Rede Gazeta, o setor de Televisão.<br>
-<br>
-A análise de 5 forças deve ser feita considerando também o parceiro, o aluno deve preencher o template disponibilizado. No link a seguir há indicações de como avaliar as 5 forças: https://rockcontent.com/br/blog/5-forcas-de-porter/_
+O setor automotivo brasileiro é marcado por alta competitividade, rápidas transformações tecnológicas e crescente demanda por soluções sustentáveis. Nesse cenário, a Renault do Brasil busca consolidar sua presença e elevar participação em segmentos de maior valor agregado, como SUVs compactos e veículos eletrificados. Inovação, eficiência operacional e capacidade de adaptação às tendências globais são fatores determinantes para a competitividade da marca no país.
 
-### 3.1.2. Análise SWOT (sprint 1)
+### Concorrência
+A Renault do Brasil enfrenta rivalidade alta no segmento de veículos de passeio e SUVs compactos; a competição ocorre por preço, design, rede de pós‑venda, financiamento e digitalização da jornada de compra.
+  - **Volkswagen:** forte em volume e portfólio de SUVs compactos (ex.: Nivus; futuro Tera) que disputam diretamente com lançamentos da Renault.
+  - **Fiat (Stellantis):** presença massiva em compactos e SUVs com estratégias de preço agressivas e grande capilaridade de rede.
+  - **Chevrolet (GM):** concorrência em segmentos populares e médios; aposta em SUVs e custos competitivos.
+  - **Jeep (Stellantis):** forte posicionamento em SUVs e apelo de marca que pressiona margens nas categorias superiores.
+  - **Montadoras chinesas (varias):** entrada crescente especialmente em EVs e modelos de custo-competitivo, elevando a pressão por preço e variedade.
 
-_A entrega deve ser realizada no formato de quadrante (template), semelhante ao template disponibilizado. Em forças e fraquezas considerar aspectos internos e em oportunidades e ameaças, aspectos externos. Essa análise deve ser feita com relação ao parceiro, por exemplo a Rede Gazeta._
+### Modelo de Negócio
+
+O modelo da Renault do Brasil é centrado na produção local e exportação (Complexo Ayrton Senna) de veículos de passeio, utilitários e SUVs, complementado por vendas por concessionárias, financiamento e serviços pós‑venda; há foco em eletrificação E‑Tech e ganho de escala por meio de parcerias estratégicas, incluindo a aliança com a Geely para ampliar portfólio e tecnologia.
+
+### Tendências
+
+  - **Digitalização da jornada de compra:** vendas online, personalização, realidade aumentada e test drives virtuais.
+  - **Crescimento da mobilidade elétrica:** aumento da frota eletrificada e maior demanda por infraestrutura de recarga.
+  - **Avanços em IA, IoT e automação veicular:** novos serviços e modelos de negócio baseados em dados.
+  - **Transição energética e ESG:** foco em eficiência energética, redução de emissões e alinhamento com metas de consumo e produção sustentáveis.
+
+### Análise das 5 Forças de Porter Setor Automotivo Brasileiro
+
+<div align="center">
+
+  <sub>Figura : 5 forças de Porter </sub>
+
+  <img src="../assets/fPorter.png">
+
+  <sup>Fonte: Imagem produzida pelos autores(2025)</sup>
+
+</div>
+
+### 3.1.2. Análise SWOT
+
+&emsp; Segundo Rother e Shook (2012), a Análise SWOT é uma ferramenta de planejamento estratégico que organiza visualmente as forças, fraquezas, oportunidades e ameaças de uma organização. Seu propósito é apoiar a avaliação do ambiente interno e externo, oferecendo uma base sólida para decisões mais assertivas e alinhadas à realidade do mercado.
+
+<div align="center">
+
+  <sub>Figura : Análise SWOT </sub>
+
+  <img src="../assets/swot.png">
+
+  <sup>Fonte: Imagem produzida pelos autores(2025)</sup>
+
+</div>
+
+#### Aspectos internos
+##### Forças (Strengths)
+*   Posição pioneira e ator significativo no segmento de veículos elétricos (como o Kwid E-Tech) e foco em neutralidade de carbono.
+*   Opera um Complexo Industrial robusto (PR) que é um hub exportador (mais de 1 milhão de veículos exportados), destinando cerca de 30% da produção para a América Latina.
+*   Reconhecida pelo Fórum Econômico Mundial e implementa soluções avançadas, como o Metaverso Industrial, IA e IoT na produção.
+*   Forte compromisso com práticas ESG (relatórios GRI, certificação Lixo Zero) e reconhecimento consistente pela satisfação do cliente (Selo RA1000).
+
+##### Fraquezas (Weaknesses)
+*   Linha de produtos criticada por ser envelhecida e por ter lacunas (como a provável aposentadoria do Stepway), limitando a competitividade.
+*   Histórico recente de recalls (Kwid e Duster) e insatisfação reportada entre os concessionários, que pode impactar a rede de vendas.
+*   Metas de margem operacional revisadas para baixo (para cerca de 6,5%) devido ao cenário desafiador e planos de corte de empregos globalmente para redução de custos.
+*   Falta de dados específicos sobre laboratórios ou equipamentos dedicados localmente para P&D e aquisição de dados físicos (contexto relevante para o Projeto IoT).
+
+#### Aspectos externos
+##### Oportunidades (Opportunities)
+*   Crescimento da demanda por EVs no Brasil (projeção de superar 200 mil unidades em 2025) e alinhamento com o ODS 12 (consumo sustentável).
+*   Parcerias com empresas de tecnologia (Google Cloud, Atos) para acelerar a Indústria 4.0 e joint venture com a Geely para veículos de baixa/zero emissão.
+*   O mercado automotivo da América do Sul está projetado para atingir US$ 36,90 bilhões até 2029, oferecendo potencial para o hub exportador da Renault.
+*   O Programa MOVER oferece incentivos fiscais para eficiência energética, segurança e P&D no setor automotivo brasileiro, favorecendo o investimento em inovação.
+
+##### Ameaças (Threats)
+*   O setor é altamente competitivo e a entrada de montadoras chinesas (especialmente em EVs) representa uma "ameaça real" e aumenta a pressão sobre o mercado.
+*   O poder dos fornecedores é significativo, especialmente para componentes críticos (como baterias para EVs, dominadas por players globais como a CATL, e semicondutores).
+*   A dependência de mercados regionais torna os ganhos vulneráveis à desvalorização cambial em mercados emergentes.
+*   O aumento gradual dos impostos de importação para veículos elétricos e híbridos pode afetar a estratégia de portfólio e precificação da empresa.
 
 ### 3.1.3. Descrição da Solução a ser Desenvolvida (sprint 1)
 
@@ -77,6 +142,8 @@ _A entrega deve ser realizada no formato de quadrante (template), semelhante ao 
 #### 3.1.3.4 Quais os benefícios trazidos pela solução proposta
 
 #### 3.1.3.5 Qual será o critério de sucesso e qual medida será utilizada para o avaliar
+
+### 3.1.4. Value Proposition Canvas (sprint 1)
 
 ### 3.1.4. Value Proposition Canvas (sprint 1)
 
@@ -98,43 +165,43 @@ _A entrega deve ser realizada no formato de quadrante (template), semelhante ao 
 
 - Engenheiros de simulação (CAE) e Squeak and Rattle (S\&R) precisam **coletar dados dinâmicos** (Aceleração x Tempo e Força x Tempo) em diferentes perfis de pista para:
 
-- Alimentar e validar modelos de simulação "e-line".
-- Identificar e quantificar a severidade das excitações veiculares em condições de rodagem real.
-- Estabelecer uma metodologia padronizada de aquisição de sinais.
+* Alimentar e validar modelos de simulação "e-line".
+* Identificar e quantificar a severidade das excitações veiculares em condições de rodagem real.
+* Estabelecer uma metodologia padronizada de aquisição de sinais.
 
 ##### **Dores**
 
-- A análise do tipo “e-line” exige sinais de entrada precisos (deslocamento/força x tempo), mas é **difícil obter esses sinais de forma padronizada** e representativa para diversas pistas.
-- A **aquisição de dados é manual** e exige a integração e tratamento de informações coletadas por diferentes equipamentos de teste, resultando em esforço excessivo e risco de inconsistência.
-- **Falta uma base de dados** organizada, consistente e rastreável para análises comparativas e futuras aplicações de Inteligência Artificial em S\&R.
+* A análise do tipo “e-line” exige sinais de entrada precisos (deslocamento/força x tempo), mas é **difícil obter esses sinais de forma padronizada** e representativa para diversas pistas.
+* A **aquisição de dados é manual** e exige a integração e tratamento de informações coletadas por diferentes equipamentos de teste, resultando em esforço excessivo e risco de inconsistência.
+* **Falta uma base de dados** organizada, consistente e rastreável para análises comparativas e futuras aplicações de Inteligência Artificial em S\&R.
 
 ##### **Ganhos**
 
-- Alcançar **maior precisão e confiabilidade** nas análises de S\&R e simulações "e-line" executadas nos projetos Renault.
-- Criar um **sinal de entrada genérico** e robusto para S\&R, baseado em dados de rodagem real.
-- **Reduzir o tempo** gasto na preparação e tratamento de dados para alimentar os modelos de simulação.
-- Gerar uma base de dados que **suporte a futura criação de metodologias** de IA para classificação e interpretação automatizada de sinais de S\&R.
+* Alcançar **maior precisão e confiabilidade** nas análises de S\&R e simulações "e-line" executadas nos projetos Renault.
+* Criar um **sinal de entrada genérico** e robusto para S\&R, baseado em dados de rodagem real.
+* **Reduzir o tempo** gasto na preparação e tratamento de dados para alimentar os modelos de simulação.
+* Gerar uma base de dados que **suporte a futura criação de metodologias** de IA para classificação e interpretação automatizada de sinais de S\&R.
 
 #### **Mapa de Valor:**
 
 ##### **Produtos e Serviços**
 
-- **Protótipo Operacional IoT Embarcado:** Hardware (Arduino/equivalente) integrado a sensores (piezoelétricos e acelerômetros) para coleta de dados A x t e F x t em tempo real.
-- **Transmissão de Dados:** Módulo de comunicação que envia os sinais coletados via protocolo MQTT.
-- **Plataforma de Armazenamento:** Estrutura básica de banco de dados para armazenamento e visualização dos sinais.
-- **Entregáveis de Documentação:** Manuais técnicos da arquitetura, metodologia de aquisição, e protocolo de transmissão.
+* **Protótipo Operacional IoT Embarcado:** Hardware (Arduino/equivalente) integrado a sensores (piezoelétricos e acelerômetros) para coleta de dados A x t e F x t em tempo real.
+* **Transmissão de Dados:** Módulo de comunicação que envia os sinais coletados via protocolo MQTT.
+* **Plataforma de Armazenamento:** Estrutura básica de banco de dados para armazenamento e visualização dos sinais.
+* **Entregáveis de Documentação:** Manuais técnicos da arquitetura, metodologia de aquisição, e protocolo de transmissão.
 
 ##### **Aliviam as Dores**
 
-- O sistema realiza a **aquisição automatizada e padronizada** dos sinais dinâmicos durante os ensaios, reduzindo drasticamente as checagens manuais e a variabilidade.
-- A transmissão via MQTT e o armazenamento centralizado **eliminam a necessidade de juntar dados** de múltiplas fontes e garantem a rastreabilidade e integridade da base.
-- O protótipo permite a **validação em condições reais de rodagem** (MVP), garantindo que os sinais adquiridos sejam representativos das diferentes excitações da pista.
+* O sistema realiza a **aquisição automatizada e padronizada** dos sinais dinâmicos durante os ensaios, reduzindo drasticamente as checagens manuais e a variabilidade.
+* A transmissão via MQTT e o armazenamento centralizado **eliminam a necessidade de juntar dados** de múltiplas fontes e garantem a rastreabilidade e integridade da base.
+* O protótipo permite a **validação em condições reais de rodagem** (MVP), garantindo que os sinais adquiridos sejam representativos das diferentes excitações da pista.
 
 ##### **Criadores de Ganho**
 
-- Fornece **sinais dinâmicos robustos (A x t e F x t)** para alimentar as simulações "e-line", consolidando informações quantitativas (espectros de frequência e indicadores de criticidade).
-- Gera uma **base de dados consistente** que é o insumo principal para o desenvolvimento futuro de um sinal de entrada genérico para o S\&R.
-- O resultado é um **sistema escalável e reprodutível**, criando a base tecnológica necessária para futuras expansões com IA e automação da classificação dos ruídos.
+* Fornece **sinais dinâmicos robustos (A x t e F x t)** para alimentar as simulações "e-line", consolidando informações quantitativas (espectros de frequência e indicadores de criticidade).
+* Gera uma **base de dados consistente** que é o insumo principal para o desenvolvimento futuro de um sinal de entrada genérico para o S\&R.
+* O resultado é um **sistema escalável e reprodutível**, criando a base tecnológica necessária para futuras expansões com IA e automação da classificação dos ruídos.
 
 ### 3.1.5. Matriz de Riscos (sprint 1)
 
@@ -275,6 +342,7 @@ O diagrama de arquitetura deve:\_
 - _Mostrar atuadores, caso existam na solução, incluindo descrições do que irão acionar (por exemplo, "Ligar motor de irrigação durante x minutos")_
 - _Mostrar o broker MQTT e o dashboard que é a interface do usuário_
 - _Mostrar ligações entre os elementos (com fio ou sem fio) – incluindo conexões com sensores e atuadores, conexão com WiFi, entre outros_
+
 
 ### 3.3.4. Arquitetura do Protótipo(sprint 4)
 
