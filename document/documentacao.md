@@ -136,8 +136,20 @@ O modelo da Renault do Brasil é centrado na produção local e exportação (Co
 #### 3.1.3.3 Como a solução proposta deverá ser utilizada
 &emsp;O sistema será instalado em um veículo de teste, com sensores conectados a um microcontrolador embarcado. Durante os ensaios, os dados de aceleração e força serão coletados continuamente, processados localmente e enviados via MQTT para a Ubidots. A plataforma armazenará os dados, gerará relatórios e permitirá visualizações em tempo real.
 #### 3.1.3.4 Quais os benefícios trazidos pela solução proposta
-
+- Redução de custos operacionais com menor necessidade de medições manuais
+- Aumento da eficiência nas análises de Squeak and Rattle
+- Maior disponibilidade de dados confiáveis para simulações e IA
+- Padronização e rastreabilidade dos ensaios
+- Melhoria na tomada de decisão técnica com base em dados reais
+- Facilidade de replicação e escalabilidade para outros projetos
 #### 3.1.3.5 Qual será o critério de sucesso e qual medida será utilizada para o avaliar
+&emsp;O sucesso será medido pela capacidade do sistema de coletar e transmitir dados com alta integridade, gerar uma base de dados com sessões válidas em diferentes perfis de pista, e permitir a análise técnica dos sinais com qualidade suficiente para uso em simulações.
+Indicadores principais:
+- Taxa de integridade de frames MQTT
+- Latência média de transmissão
+- Satisfação da equipe técnica da Renault
+- Utilização dos dados em relatórios e simulações CAE
+Esses indicadores serão monitorados por logs automáticos e validações em campo, garantindo que a solução atenda aos requisitos técnicos e operacionais definidos no projeto.
 
 ### 3.1.4. Value Proposition Canvas (sprint 1)
 
