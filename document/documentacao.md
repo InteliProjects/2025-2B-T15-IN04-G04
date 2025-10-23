@@ -33,12 +33,12 @@ _Descreva os objetivos gerais e específicos do seu parceiro de negócios, sem e
 
 ## 1.2 Proposta da solução
 
-Nossa proposta consiste no desenvolvimento de um sistema IoT embarcado para monitoramento contínuo de sinais dinâmicos em veículos da Renault, com foco nos testes de Squeak and Rattle. O sistema é projetado para coletar dados em tempo real de aceleração e força em diferentes perfis de pista, utilizando sensores piezoelétricos e acelerômetros conectados a um microcontrolador. Esses dados serão transmitidos via protocolo MQTT para a plataforma Ubidots, onde serão armazenados e organizados em uma base de dados acessível para análises posteriores.
+&emsp;Nossa proposta consiste no desenvolvimento de um sistema IoT embarcado para monitoramento contínuo de sinais dinâmicos em veículos da Renault, com foco nos testes de Squeak and Rattle. O sistema é projetado para coletar dados em tempo real de aceleração e força em diferentes perfis de pista, utilizando sensores piezoelétricos e acelerômetros conectados a um microcontrolador. Esses dados serão transmitidos via protocolo MQTT para a plataforma Ubidots, onde serão armazenados e organizados em uma base de dados acessível para análises posteriores.
 A principal vantagem da solução é permitir a geração automatizada de sinais de entrada para testes e-line, com maior precisão e padronização. Isso reduzirá o tempo de análise, aumentará a confiabilidade dos dados e facilitará a integração com metodologias de simulação e inteligência artificial. Com a adoção desse sistema, espera-se uma melhoria significativa na eficiência dos processos de validação da Renault, com menor dependência de medições manuais e maior rastreabilidade dos dados coletados.
 
 ## 1.3 Justificativa
 
-A solução proposta visa resolver a ausência de um sistema padronizado e automatizado para aquisição de dados de squeak and rattle em veículos durante os testes. Ao integrar sensores a um sistema embarcado com conectividade IoT, será possível monitorar variáveis críticas como aceleração e força em tempo real, transmitindo os dados para a plataforma Ubidots.
+&emsp;A solução proposta visa resolver a ausência de um sistema padronizado e automatizado para aquisição de dados de squeak and rattle em veículos durante os testes. Ao integrar sensores a um sistema embarcado com conectividade IoT, será possível monitorar variáveis críticas como aceleração e força em tempo real, transmitindo os dados para a plataforma Ubidots.
 Isso permitirá a detecção antecipada de padrões de ruído, a construção de sinais genéricos para simulações e a redução de tempo e custo nos processos de análise. O sistema também se destaca por sua modularidade e baixo custo, podendo ser facilmente instalado em diferentes veículos e adaptado a múltiplos cenários de teste.
 
 # <a name="c2"></a>2. Metodologia (sprint 3)
