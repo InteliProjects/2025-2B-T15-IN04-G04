@@ -8,6 +8,92 @@
 #define SDA_PIN 16
 #define SCL_PIN 15
 
+// ===== CLASSE GERENCIADOR DE LEDs =====
+// Esta classe encapsula toda a lógica do shift register e controle dos LEDs
+class GerenciadorLEDs {
+  private:
+    // Atributos privados (só podem ser acessados dentro da classe)
+    int pinData;
+    int pinClock;
+    int pinLatch;
+    
+    // Padrões de LEDs (bits)
+    const byte LED_APAGADO  = B00000000;
+    const byte LED_VERDE    = B00000011; // 2 LEDs verdes
+    const byte LED_AMARELO  = B00001111; // 4 LEDs (verde + amarelo)
+    const byte LED_VERMELHO = B00111111; // 6 LEDs (todos)
+    
+    // Faixas de aceleração (m/s2)
+    const float ACEL_VERDE    = 0.01;
+    const float ACEL_AMARELO  = 5.0;
+    const float ACEL_VERMELHO = 10.0;
+    const float ACEL_MAXIMA   = 13.0;
+    
+    // Método privado para atualizar o shift register
+    void atualizarShiftRegister(byte padrao) {
+      digitalWrite(pinLatch, LOW);
+      shiftOut(pinData, pinClock, MSBFIRST, padrao);
+      digitalWrite(pinLatch, HIGH);
+    }
+    
+  public:
+    // Construtor - inicializa o objeto com os pinos
+    GerenciadorLEDs(int data, int clock, int latch) {
+      pinData = data;
+      pinClock = clock;
+      pinLatch = latch;
+    }
+    
+    // Método público para inicializar os pinos
+    void inicializar() {
+      pinMode(pinData, OUTPUT);
+      pinMode(pinClock, OUTPUT);
+      pinMode(pinLatch, OUTPUT);
+      atualizarShiftRegister(LED_APAGADO); // Inicia com LEDs apagados
+    }
+    
+    // Método público para atualizar LEDs baseado na aceleração
+    void atualizar(float aceleracao) {
+      byte padrao;
+      
+      // Aceleração máxima
+      if (aceleracao >= ACEL_MAXIMA) {
+        bool estado = (millis() / 200) % 2; 
+        padrao = estado ? LED_VERMELHO : LED_APAGADO;  // LED_VERMELHO = todos os 6 LEDs
+      }
+      // Progressão por nível de aceleração
+      else if (aceleracao < ACEL_VERDE) {
+        padrao = LED_APAGADO;
+      }
+      else if (aceleracao < ACEL_AMARELO) {
+        padrao = LED_VERDE;
+      }
+      else if (aceleracao < ACEL_VERMELHO) {
+        padrao = LED_AMARELO;
+      }
+      else {
+        padrao = LED_VERMELHO;
+      }
+      
+      atualizarShiftRegister(padrao);
+    }
+    
+    // Método público para obter status em texto
+    String obterStatus(float aceleracao) {
+      if (aceleracao < ACEL_VERDE) {
+        return "⚫⚫⚫⚫⚫⚫";
+      } else if (aceleracao < ACEL_AMARELO) {
+        return "🟢🟢⚫⚫⚫⚫";
+      } else if (aceleracao < ACEL_VERMELHO) {
+        return "🟢🟢🟡🟡⚫⚫";
+      } else if (aceleracao < ACEL_MAXIMA) {
+        return "🟢🟢🟡🟡🔴🔴";
+      } else {
+        return "ALERTA!";
+      }
+    }
+};
+
 Adafruit_MPU6050 mpu;
 LiquidCrystal_I2C lcd(0x27, 16, 2); // I2C address 0x27, 16 column and 2 rows
 
@@ -16,57 +102,17 @@ const int PIN_DATA  = 23;  // DS (Data)
 const int PIN_CLOCK = 18;  // SHCP (Clock)
 const int PIN_LATCH = 19;  // STCP (Latch)
 
+// Criar instância da classe GerenciadorLEDs
+GerenciadorLEDs gerenciadorLEDs(PIN_DATA, PIN_CLOCK, PIN_LATCH);
+
 // ===== PINO DO POTENCIÔMETRO (simulando piezoelétrico) =====
 const int PIN_PIEZO = 34;
-
-// Padrões de LEDs (bits)
-const byte LED_APAGADO  = B00000000;
-const byte LED_VERDE    = B00000011; // 2 LEDs verdes
-const byte LED_AMARELO  = B00001111; // 4 LEDs (verde + amarelo)
-const byte LED_VERMELHO = B00111111; // 6 LEDs (todos)
-
-// Faixas de aceleração (m/s2)
-const float ACEL_VERDE    = 2.0;  // Aceleração leve
-const float ACEL_AMARELO  = 5.0;  // Aceleração moderada
-const float ACEL_VERMELHO = 8.0;  // Aceleração forte
-const float ACEL_MAXIMA   = 12.0; // Aceleração muito forte
 
 // Faixas de vibração do piezo (simulado)
 const int PIEZO_BAIXO    = 1000;  // Vibração baixa
 const int PIEZO_MEDIO    = 2000;  // Vibração média
 const int PIEZO_ALTO     = 3000;  // Vibração alta
 const int PIEZO_CRITICO  = 3500;  // Vibração crítica
-
-void atualizarShiftRegister(byte padrao) {
-  digitalWrite(PIN_LATCH, LOW);
-  shiftOut(PIN_DATA, PIN_CLOCK, MSBFIRST, padrao);
-  digitalWrite(PIN_LATCH, HIGH);
-}
-
-void atualizarLEDs(float aceleracao) {
-  byte padrao;
-
-  // Aceleração máxima - piscar alerta
-  if (aceleracao >= ACEL_MAXIMA) {
-    bool estado = (millis() / 150) % 2;
-    padrao = estado ? LED_VERMELHO : LED_APAGADO;
-  }
-  // Progressão por nível de aceleração
-  else if (aceleracao < ACEL_VERDE) {
-    padrao = LED_APAGADO;
-  }
-  else if (aceleracao < ACEL_AMARELO) {
-    padrao = LED_VERDE;
-  }
-  else if (aceleracao < ACEL_VERMELHO) {
-    padrao = LED_AMARELO;
-  }
-  else {
-    padrao = LED_VERMELHO;
-  }
-
-  atualizarShiftRegister(padrao);
-}
 
 // Função para ler e interpretar o piezo simulado
 void lerPiezoeletrico() {
@@ -120,10 +166,8 @@ void setup(void) {
   lcd.init();
   lcd.backlight();
 
-  // Configurar shift register
-  pinMode(PIN_DATA, OUTPUT);
-  pinMode(PIN_CLOCK, OUTPUT);
-  pinMode(PIN_LATCH, OUTPUT);
+  // Inicializar gerenciador de LEDs (usando a classe)
+  gerenciadorLEDs.inicializar();
 
   // Configurar pino do piezo (potenciômetro)
   pinMode(PIN_PIEZO, INPUT);
@@ -162,25 +206,16 @@ void loop() {
   // Usar apenas aceleração no eixo X (horizontal)
   float aceleracaoX = abs(accel.acceleration.x);
 
-  // Atualizar LEDs em tempo real
-  atualizarLEDs(aceleracaoX);
+  // Atualizar LEDs em tempo real usando a classe
+  gerenciadorLEDs.atualizar(aceleracaoX);
 
   // Monitor serial - MPU6050
   Serial.print("Aceleração X: ");
   Serial.print(aceleracaoX, 2);
   Serial.print(" m/s² | Status LEDs: ");
-
-  if (aceleracaoX < ACEL_VERDE) {
-    Serial.println("⚫⚫⚫⚫⚫⚫");
-  } else if (aceleracaoX < ACEL_AMARELO) {
-    Serial.println("🟢🟢⚫⚫⚫⚫");
-  } else if (aceleracaoX < ACEL_VERMELHO) {
-    Serial.println("🟢🟢🟡🟡⚫⚫");
-  } else if (aceleracaoX < ACEL_MAXIMA) {
-    Serial.println("🟢🟢🟡🟡🔴🔴");
-  } else {
-    Serial.println("ALERTA!");
-  }
+  
+  // Usar o método da classe para obter o status
+  Serial.println(gerenciadorLEDs.obterStatus(aceleracaoX));
 
   // Ler e exibir dados do piezoelétrico simulado
   lerPiezoeletrico();
