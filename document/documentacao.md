@@ -175,7 +175,6 @@ _BOM (Bill of Material) pode ser definido como uma lista completa de materiais, 
 
 ### 3.2.1. Personas (sprint 1)	
 
-**Pensando sobre a estrutura das personas**
 
 Segundo Page Laubheimer, especialista sênior em Experiência do Usuário no Nielsen Norman Group, personas são representações fictícias, porém fundamentadas em características reais e identificáveis do público-alvo de um produto ou serviço. No contexto deste projeto, as personas abaixo foram criadas para representar os principais perfis que interagem com o sistema de captura e análise de ruídos automotivos, considerando aspectos como nome, idade, moradia, formação, status, hobby, personalidade, uma frase marcante, biografia, frustrações, motivações e interesses. A definição detalhada dessas personas orienta decisões de produto, priorização de funcionalidades e comunicação com usuários reais.
 
@@ -270,7 +269,7 @@ Cenários de uso
 ### Persona 3 — Analista de Dados: Lemuel Bacco
 <div align="center">
   <sub>Figura X: Persona do Analista de Dados </sub>
-  <img src="../assets/piloto_persona.png" alt="piloto"/>
+  <img src="../assets/analista_persona.png" alt="piloto"/>
   <sup>Fonte: Imagem produzida pelos autores(2025)</sup>
 </div>
 
