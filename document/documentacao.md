@@ -40,11 +40,13 @@ O problema a ser solucionado pela equipe é a identificação e processamento de
 
 ## 1.2 Proposta da solução
 
-_Descreva resumidamente sua proposta de solução (em alto nível) e como essa solução pretende resolver o problema, atendendo os objetivos listados na seção anterior._
+&emsp;Nossa proposta consiste no desenvolvimento de um sistema IoT embarcado para monitoramento contínuo de sinais dinâmicos em veículos da Renault, com foco nos testes de Squeak and Rattle. O sistema é projetado para coletar dados em tempo real de aceleração e força em diferentes perfis de pista, utilizando sensores piezoelétricos e acelerômetros conectados a um microcontrolador. Esses dados serão transmitidos via protocolo MQTT para a plataforma Ubidots, onde serão armazenados e organizados em uma base de dados acessível para análises posteriores.
+
+&emsp;A principal vantagem da solução é permitir a geração automatizada de sinais de entrada para testes e-line, com maior precisão e padronização. Isso reduzirá o tempo de análise, aumentará a confiabilidade dos dados e facilitará a integração com metodologias de simulação e inteligência artificial. Com a adoção desse sistema, espera-se uma melhoria significativa na eficiência dos processos de validação da Renault, com menor dependência de medições manuais e maior rastreabilidade dos dados coletados.
 
 ## 1.3 Justificativa
 
-_Faça uma breve defesa de sua proposta de solução, escreva sobre seus potenciais, seus benefícios e como ela se diferencia._
+&emsp;A solução proposta visa resolver a ausência de um sistema padronizado e automatizado para aquisição de dados de squeak and rattle em veículos durante os testes. Ao integrar sensores a um sistema embarcado com conectividade IoT, será possível monitorar variáveis críticas como aceleração e força em tempo real, transmitindo os dados para a plataforma Ubidots. Isso permitirá a detecção antecipada de padrões de ruído, a construção de sinais genéricos para simulações e a redução de tempo e custo nos processos de análise. O sistema também se destaca por sua modularidade e baixo custo, podendo ser facilmente instalado em diferentes veículos e adaptado a múltiplos cenários de teste.
 
 # <a name="c2"></a>2. Metodologia (sprint 3)
 
@@ -134,14 +136,32 @@ O modelo da Renault do Brasil é centrado na produção local e exportação (Co
 ### 3.1.3. Descrição da Solução a ser Desenvolvida (sprint 1)
 
 #### 3.1.3.1 Qual é o problema a ser resolvido
+&emsp;A Renault enfrenta dificuldades na coleta padronizada de sinais dinâmicos (aceleração e força) durante testes de rodagem, o que limita a precisão das análises e-line e dificulta a identificação de causas de ruídos do tipo squeak and rattle. A ausência de um sistema automatizado gera dependência de medições manuais, baixa rastreabilidade e limitações na reprodutibilidade dos dados.
 
 #### 3.1.3.2 Qual a solução proposta (visão de negócios)
+&emsp;A proposta envolve o desenvolvimento de um dispositivo IoT embarcado de baixo custo, capaz de coletar dados de sensores em tempo real e transmiti-los via MQTT para a plataforma Ubidots. O sistema permitirá a geração de uma base de dados estruturada, com informações confiáveis e organizadas para análises técnicas e simulações futuras. Do ponto de vista de negócio, isso representa ganho de eficiência, redução de custos operacionais e criação de um ativo de dados reutilizável para projetos futuros.
 
 #### 3.1.3.3 Como a solução proposta deverá ser utilizada
+&emsp;O sistema será instalado em um veículo de teste, com sensores conectados a um microcontrolador embarcado. Durante os ensaios, os dados de aceleração e força serão coletados continuamente, processados localmente e enviados via MQTT para a Ubidots. A plataforma armazenará os dados, gerará relatórios e permitirá visualizações em tempo real.
 
 #### 3.1.3.4 Quais os benefícios trazidos pela solução proposta
+  - Redução de custos operacionais com menor necessidade de medições manuais
+  - Aumento da eficiência nas análises de Squeak and Rattle
+  - Maior disponibilidade de dados confiáveis para simulações e IA
+  - Padronização e rastreabilidade dos ensaios
+  - Melhoria na tomada de decisão técnica com base em dados reais
+  - Facilidade de replicação e escalabilidade para outros projetos
 
 #### 3.1.3.5 Qual será o critério de sucesso e qual medida será utilizada para o avaliar
+&emsp;O sucesso será medido pela capacidade do sistema de coletar e transmitir dados com alta integridade, gerar uma base de dados com sessões válidas em diferentes perfis de pista, e permitir a análise técnica dos sinais com qualidade suficiente para uso em simulações.
+
+Indicadores principais:
+  - Taxa de integridade de frames MQTT
+  - Latência média de transmissão
+  - Satisfação da equipe técnica da Renault
+  - Utilização dos dados em relatórios e simulações CAE
+
+Esses indicadores serão monitorados por logs automáticos e validações em campo, garantindo que a solução atenda aos requisitos técnicos e operacionais definidos no projeto.
 
 ### 3.1.4. Value Proposition Canvas (sprint 1)
 
