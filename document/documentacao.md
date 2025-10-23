@@ -328,7 +328,7 @@ _Nesta seção, detalhe a especificação da solução, de acordo com o disposto
 
 ### 3.3.1. Requisitos Funcionais (sprint 1)
 
-&emsp; Conforme o Tribunal Regional do Trabalho da 9ª Região, um requisito funcional pode ser entendido como a definição documentada de uma funcionalidade ou comportamento que o sistema deve atender. Esse conceito estabelece o que precisa ser desenvolvido e fornece um foco claro para a equipe responsável pelo projeto.
+&emsp; Conforme o Tribunal Regional do Trabalho da 9ª Região, um requisito funcional pode ser entendido como a definição documentada de uma funcionalidade ou comportamento que o sistema deve atender. Esse conceito estabelece o que precisa ser desenvolvido e fornece um foco claro para a equipe responsável pelo projeto(TRIBUNAL REGIONAL DO TRABALHO, [s.d.], Navegação: PDS - OpenUP / Disciplinas do PDS - TRT9).
 
 &emsp; Dessa forma, os requisitos funcionais consideram as necessidades do usuário, as exigências do negócio e os objetivos da empresa, garantindo que o sistema entregue as funcionalidades essenciais de forma eficaz. No contexto deste projeto, os requisitos funcionais foram definidos para permitir a aquisição de dados de sensores piezoelétricos e acelerômetros, sua transmissão via MQTT, armazenamento local, monitoramento em tempo real e análise por meio de relatórios e gráficos, assegurando rastreabilidade, integridade e gestão dos dispositivos conectados.
 
@@ -456,5 +456,7 @@ Também inclua figuras da versão final do protótipo físico e dashboards, alé
 _Escreva, de forma resumida, sobre os principais resultados do seu projeto e faça recomendações formais ao seu parceiro de projeto em relação ao uso dessa solução. Você pode aproveitar este espaço para comentar sobre possíveis materiais extras._
 
 ## <a name="c5"></a>5. Referências
+
+TRIBUNAL REGIONAL DO TRABALHO (9. Região). PDS – Processo de Desenvolvimento de Software do TRT 9ª Região. Curitiba: Secretaria de Tecnologia da Informação (STI), [s.d.]. Disponível em: https://www.trt9.jus.br/pds/index.htm. Acesso em: 22 out. 2025.
 
 OSTERWALDER, Alexander; PIGNEUR, Yves; SMITH, Alan. Value proposition design: how to create products and services customers want. Hoboken, NJ: John Wiley & Sons, 2014\.
