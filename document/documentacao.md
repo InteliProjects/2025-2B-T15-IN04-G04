@@ -50,10 +50,33 @@ _Descreva as etapas da metodologia RM-ODP que foram utilizadas para o desenvolvi
 _Link para os templates de negócios: https://drive.google.com/drive/folders/1lTqisJ_gxxtc5J5aXM8ula2kQ4MsII_M?usp=sharing_
 
 ### 3.1.1. Contexto da Indústria (sprint 1)
+#### Análise Competitiva e Estratégica da Renault do Brasil (Setor Automotivo)
 
-_O aluno deve fornecer informações sobre a concorrência (mínimo 3 competidores - 1 parágrafo; modelo de negócio - 1 parágrafo, e tendências - 1 parágrafo). Considere o setor do parceiro. Por exemplo, se o parceiro for a Rede Gazeta, o setor de Televisão.<br>
-<br>
-A análise de 5 forças deve ser feita considerando também o parceiro, o aluno deve preencher o template disponibilizado. No link a seguir há indicações de como avaliar as 5 forças: https://rockcontent.com/br/blog/5-forcas-de-porter/_
+##### Concorrência (Mínimo 3 Competidores)
+
+O setor automotivo brasileiro é marcado por uma **rivalidade intensa**. A Renault do Brasil compete com **grandes montadoras globais e locais** com forte capacidade de investimento. Seus principais concorrentes incluem a **Volkswagen**, com modelos como o Nivus e o futuro Tera, que rivalizam diretamente com lançamentos da Renault como o Kardian. Outros concorrentes chave são a **Fiat**, notadamente com o Pulse e outros SUVs compactos, a **Chevrolet**, com o Tracker, a **Hyundai**, com o Creta, e a **Jeep**, com o Renegade. A competição é particularmente acirrada no segmento de SUVs compactos, onde a Renault tem focado. A rivalidade é constantemente intensificada pelos **lançamentos, inovações** e pela **entrada de montadoras chinesas**, especialmente no segmento de veículos elétricos, o que representa uma "ameaça real" para os *players* estabelecidos.
+
+##### Modelo de Negócio
+
+O modelo de negócio da Renault do Brasil está focado na **produção e comercialização de veículos de passeio, utilitários e SUVs**. A empresa opera o Complexo Industrial Ayrton Senna, no Paraná, e é um **hub exportador consolidado para a América Latina**, destinando aproximadamente 30% de sua produção a países como Argentina, Chile e México. A Renault demonstra **pioneirismo e um foco crescente na mobilidade elétrica e tecnologias E-Tech** no país. A estratégia envolve investimentos na modernização das fábricas e no desenvolvimento de novos produtos adaptados ao mercado. Recentemente, o modelo de negócio foi expandido por meio de uma **parceria estratégica com a chinesa Geely Holding Group**, que se tornará acionista minoritária, permitindo a produção de veículos da Geely na fábrica brasileira, o que busca alavancar diferenciais tecnológicos e expandir a gama de produtos de baixa e zero emissão.
+
+##### Tendências
+
+As tendências futuras para o setor automotivo brasileiro, a partir de 2025, apontam para a **digitalização** e a **sustentabilidade**. Há uma forte tendência de **digitalização da jornada de compra**, priorizando a agilidade e a personalização. A demanda por **veículos elétricos (EVs) e híbridos** está em crescimento contínuo, com projeção de que as vendas de carros elétricos devam **superar 200 mil unidades no Brasil em 2025**. Inovações como a **Inteligência Artificial (IA), a Internet das Coisas (IoT)** e o desenvolvimento de **veículos autônomos** são esperadas para impactar a indústria. Essas transformações exigem altos investimentos em tecnologia e segurança por parte das montadoras. A **transição energética** e a busca por soluções de mobilidade mais sustentáveis estão alinhadas com o ODS 12 (Consumo e Produção Sustentáveis) e são tendências cruciais para o futuro do setor.
+
+***
+
+##### Análise das 5 Forças de Porter (Setor Automotivo)
+
+A Análise das 5 Forças de Porter (também conhecida como FOFA, ou TOWS, quando cruzada) é uma ferramenta que avalia a intensidade competitiva e a atratividade de um setor. Para a Renault do Brasil no setor Automotivo, a análise é a seguinte:
+
+| Força Competitiva | Intensidade | Justificativa (Fatores-chave para a Renault/Setor) |
+| :--- | :--- | :--- |
+| **1. Rivalidade entre Concorrentes Existentes** | **Alta** | O setor é caracterizado por um **alto número de grandes *players*** globais (Fiat, VW, GM, Hyundai, Toyota) com produtos frequentemente semelhantes. A competição é intensa em **preço, lançamento de modelos e inovação** (eletrificação). As **altas barreiras de saída** (ativos fixos como fábricas) mantêm as empresas competindo ferozmente. A entrada de montadoras chinesas intensifica ainda mais essa rivalidade. |
+| **2. Ameaça de Novos Entrantes** | **Baixa a Média** | As barreiras são **significativas** devido ao **elevado investimento de capital** para P&D, construção de fábricas e aquisição de maquinário. A **complexidade tecnológica** e a necessidade de **acesso a canais de distribuição** (rede de concessionárias) protegem *players* estabelecidos. Contudo, a ameaça aumenta com a **entrada de montadoras chinesas** e a popularidade de EVs, que podem reduzir barreiras para *players* focados em nichos. |
+| **3. Poder de Barganha dos Compradores (Clientes)** | **Alto** | Os clientes possuem **vasta gama de opções** de veículos de diversas montadoras. Há **alta sensibilidade ao preço** e facilidade de comparação de preços e características *online*. **Grandes frotistas e locadoras** adquirem volume significativo, o que lhes confere um poder de negociação ainda maior. |
+| **4. Poder de Barganha dos Fornecedores** | **Alto/Significativo** | O poder é alto, especialmente para fornecedores de **componentes críticos e tecnologias avançadas**. Isso inclui fornecedores de **baterias para EVs** (dominadas por *players* globais como a CATL) e **semicondutores**. Os fornecedores de Nível 1, que entregam sistemas e módulos completos, têm alta competitividade e poder de negociação. |
+| **5. Ameaça de Produtos Substitutos** | **Média a Alta** | A ameaça cresce com a popularização de **aplicativos de transporte** (Uber, 99) e serviços de *car-sharing*, que oferecem alternativas à posse do carro. A **micromobilidade** (bicicletas e patinetes elétricos) surge como substituto para deslocamentos urbanos curtos. Além disso, a **durabilidade** dos veículos modernos e a oferta de veículos usados de boa qualidade também reduzem a frequência de compra de novos veículos. |
 
 ### 3.1.2. Análise SWOT (sprint 1)
 
