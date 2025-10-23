@@ -33,7 +33,8 @@ _Descreva os objetivos gerais e específicos do seu parceiro de negócios, sem e
 
 ## 1.2 Proposta da solução
 
-_Descreva resumidamente sua proposta de solução (em alto nível) e como essa solução pretende resolver o problema, atendendo os objetivos listados na seção anterior._
+Nossa proposta consiste no desenvolvimento de um sistema IoT embarcado para monitoramento contínuo de sinais dinâmicos em veículos da Renault, com foco na análise de Squeak and Rattle. O sistema é projetado para coletar dados em tempo real de aceleração e força em diferentes perfis de pista, utilizando sensores piezoelétricos e acelerômetros conectados a um microcontrolador. Esses dados serão transmitidos via protocolo MQTT para uma plataforma digital, onde serão armazenados e organizados em uma base de dados acessível para análises posteriores.
+
 
 ## 1.3 Justificativa
 
