@@ -142,7 +142,7 @@ _A Matriz de Risco deve ser desenhada considerando o projeto que os alunos estã
 
 #### 3.1.6.1 Informações gerais sobre a empresa / organização
 
-&emsp; Esta política é aplicada ao projeto, desenvolvida pelo grupo Sqkwid, composto por alunos do Inteli - Instituto de Tecnologia e Liderança, em parceria com a empresa automobilística Renault e a faculdade Inteli. O projeto compreende a criação de um sistema de monitoramento IoT com o objetivo de analisar as vibrações e ruídos (Squeak and Rattle) em automóveis durante os testes de qualidade, por meio da aferição das métricas de aceleração e força.
+&emsp; Esta política é aplicada ao projeto, desenvolvida pelo grupo Skwid, composto por alunos do Inteli - Instituto de Tecnologia e Liderança, em parceria com a empresa automobilística Renault e a faculdade Inteli. O projeto compreende a criação de um sistema de monitoramento IoT com o objetivo de analisar as vibrações e ruídos (Squeak and Rattle) em automóveis durante os testes de qualidade, por meio da aferição das métricas de aceleração e força.
 
 #### 3.1.6.2 Informações sobre o tratamento de dados
 
@@ -176,7 +176,7 @@ _A Matriz de Risco deve ser desenhada considerando o projeto que os alunos estã
 
 #### 3.1.6.9 Com quem esses dados são compartilhados (parceiros, fornecedores, subcontratados)
 
-&emsp; Os dados coletados serão compartilhados exclusivamente com os integrantes da equipe Sqkwid, os desenvolvedores do projeto; a Renault do Brasil, empresa parceira; e o Inteli, a instituição acadêmica responsável pela definição do projeto acadêmico.
+&emsp; Os dados coletados serão compartilhados exclusivamente com os integrantes da equipe Skwid, os desenvolvedores do projeto; a Renault do Brasil, empresa parceira; e o Inteli, a instituição acadêmica responsável pela definição do projeto acadêmico.
 
 #### 3.1.6.10 Informações sobre medidas de segurança adotadas pela empresa
 
