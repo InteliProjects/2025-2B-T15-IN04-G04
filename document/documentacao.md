@@ -34,12 +34,12 @@ _Descreva os objetivos gerais e específicos do seu parceiro de negócios, sem e
 ## 1.2 Proposta da solução
 
 &emsp;Nossa proposta consiste no desenvolvimento de um sistema IoT embarcado para monitoramento contínuo de sinais dinâmicos em veículos da Renault, com foco nos testes de Squeak and Rattle. O sistema é projetado para coletar dados em tempo real de aceleração e força em diferentes perfis de pista, utilizando sensores piezoelétricos e acelerômetros conectados a um microcontrolador. Esses dados serão transmitidos via protocolo MQTT para a plataforma Ubidots, onde serão armazenados e organizados em uma base de dados acessível para análises posteriores.
-A principal vantagem da solução é permitir a geração automatizada de sinais de entrada para testes e-line, com maior precisão e padronização. Isso reduzirá o tempo de análise, aumentará a confiabilidade dos dados e facilitará a integração com metodologias de simulação e inteligência artificial. Com a adoção desse sistema, espera-se uma melhoria significativa na eficiência dos processos de validação da Renault, com menor dependência de medições manuais e maior rastreabilidade dos dados coletados.
+
+&emsp;A principal vantagem da solução é permitir a geração automatizada de sinais de entrada para testes e-line, com maior precisão e padronização. Isso reduzirá o tempo de análise, aumentará a confiabilidade dos dados e facilitará a integração com metodologias de simulação e inteligência artificial. Com a adoção desse sistema, espera-se uma melhoria significativa na eficiência dos processos de validação da Renault, com menor dependência de medições manuais e maior rastreabilidade dos dados coletados.
 
 ## 1.3 Justificativa
 
-&emsp;A solução proposta visa resolver a ausência de um sistema padronizado e automatizado para aquisição de dados de squeak and rattle em veículos durante os testes. Ao integrar sensores a um sistema embarcado com conectividade IoT, será possível monitorar variáveis críticas como aceleração e força em tempo real, transmitindo os dados para a plataforma Ubidots.
-Isso permitirá a detecção antecipada de padrões de ruído, a construção de sinais genéricos para simulações e a redução de tempo e custo nos processos de análise. O sistema também se destaca por sua modularidade e baixo custo, podendo ser facilmente instalado em diferentes veículos e adaptado a múltiplos cenários de teste.
+&emsp;A solução proposta visa resolver a ausência de um sistema padronizado e automatizado para aquisição de dados de squeak and rattle em veículos durante os testes. Ao integrar sensores a um sistema embarcado com conectividade IoT, será possível monitorar variáveis críticas como aceleração e força em tempo real, transmitindo os dados para a plataforma Ubidots. Isso permitirá a detecção antecipada de padrões de ruído, a construção de sinais genéricos para simulações e a redução de tempo e custo nos processos de análise. O sistema também se destaca por sua modularidade e baixo custo, podendo ser facilmente instalado em diferentes veículos e adaptado a múltiplos cenários de teste.
 
 # <a name="c2"></a>2. Metodologia (sprint 3)
 
@@ -133,22 +133,27 @@ O modelo da Renault do Brasil é centrado na produção local e exportação (Co
 
 #### 3.1.3.2 Qual a solução proposta (visão de negócios)
 &emsp;A proposta envolve o desenvolvimento de um dispositivo IoT embarcado de baixo custo, capaz de coletar dados de sensores em tempo real e transmiti-los via MQTT para a plataforma Ubidots. O sistema permitirá a geração de uma base de dados estruturada, com informações confiáveis e organizadas para análises técnicas e simulações futuras. Do ponto de vista de negócio, isso representa ganho de eficiência, redução de custos operacionais e criação de um ativo de dados reutilizável para projetos futuros.
+
 #### 3.1.3.3 Como a solução proposta deverá ser utilizada
 &emsp;O sistema será instalado em um veículo de teste, com sensores conectados a um microcontrolador embarcado. Durante os ensaios, os dados de aceleração e força serão coletados continuamente, processados localmente e enviados via MQTT para a Ubidots. A plataforma armazenará os dados, gerará relatórios e permitirá visualizações em tempo real.
+
 #### 3.1.3.4 Quais os benefícios trazidos pela solução proposta
-- Redução de custos operacionais com menor necessidade de medições manuais
-- Aumento da eficiência nas análises de Squeak and Rattle
-- Maior disponibilidade de dados confiáveis para simulações e IA
-- Padronização e rastreabilidade dos ensaios
-- Melhoria na tomada de decisão técnica com base em dados reais
-- Facilidade de replicação e escalabilidade para outros projetos
+  - Redução de custos operacionais com menor necessidade de medições manuais
+  - Aumento da eficiência nas análises de Squeak and Rattle
+  - Maior disponibilidade de dados confiáveis para simulações e IA
+  - Padronização e rastreabilidade dos ensaios
+  - Melhoria na tomada de decisão técnica com base em dados reais
+  - Facilidade de replicação e escalabilidade para outros projetos
+
 #### 3.1.3.5 Qual será o critério de sucesso e qual medida será utilizada para o avaliar
 &emsp;O sucesso será medido pela capacidade do sistema de coletar e transmitir dados com alta integridade, gerar uma base de dados com sessões válidas em diferentes perfis de pista, e permitir a análise técnica dos sinais com qualidade suficiente para uso em simulações.
+
 Indicadores principais:
-- Taxa de integridade de frames MQTT
-- Latência média de transmissão
-- Satisfação da equipe técnica da Renault
-- Utilização dos dados em relatórios e simulações CAE
+  - Taxa de integridade de frames MQTT
+  - Latência média de transmissão
+  - Satisfação da equipe técnica da Renault
+  - Utilização dos dados em relatórios e simulações CAE
+
 Esses indicadores serão monitorados por logs automáticos e validações em campo, garantindo que a solução atenda aos requisitos técnicos e operacionais definidos no projeto.
 
 ### 3.1.4. Value Proposition Canvas (sprint 1)
@@ -216,7 +221,7 @@ _A Matriz de Risco deve ser desenhada considerando o projeto que os alunos estã
 
 ### 3.1.6. Política de Privacidade de acordo com a LGPD (sprint 1)
 
-&emsp; A política de privacidade é um documento com o objetivo de apresentar de forma clara e transparente, como ocorre a coleta, o armazenamento e a segurança dos dados sensíveis usados durante o projeto. 
+&emsp; A política de privacidade é um documento com o objetivo de apresentar de forma clara e transparente, como ocorre a coleta, o armazenamento e a segurança dos dados sensíveis usados durante o projeto.
 
 &emsp; Segundo a Lei Geral de Proteção dos Dados (LGPD, 2018), no Brasil, os princípios de finalidade, necessidade, transparência e segurança devem está explícitos em todo processo de tratamento dos dados pessoais em meio físico e digital.
 
@@ -234,7 +239,7 @@ _A Matriz de Risco deve ser desenhada considerando o projeto que os alunos estã
 
 &emsp; Destaca-se que os dados dos operadores, usuários finais, motoristas de teste ou qualquer outra pessoa envolvida no projeto não serão tratados. Caso haja alguma coleta específica dessas informações, eles serão anonimizados antes de serem armazenados.
 
-#### 3.1.6.4 Onde os dados são coletados 
+#### 3.1.6.4 Onde os dados são coletados
 
 &emsp; Os dados mencionados serão coletados de sensores instalados no automóvel, durante a realização dos testes, podendo ser realizados em diferentes pistas. Em relação ao posicionamento dos sensores, eles poderão ser colocados em diferentes locais do carro, interno ou externo, com o objetivo de estarem próximos ao local que gera os ruídos ou chocalhos do carro.
 
@@ -242,9 +247,9 @@ _A Matriz de Risco deve ser desenhada considerando o projeto que os alunos estã
 
 &emsp; Os dados serão utilizados com a finalidade de iniciar a criação de uma base de dados inicial, para melhorar os testes de Squeak and Rattle; desenvolver o mínimo produto viável de um sistema IoT, para monitorar dos dados de velocidade e força obtidos durante o teste dos veículos; além de servir como base para melhorar as avaliações dos carros da Renault.
 
-#### 3.1.6.6 Onde os dados ficam armazenados 
+#### 3.1.6.6 Onde os dados ficam armazenados
 
-&emsp; Os dados ficarão armazenados em um banco de dados definidos pela Renault ou Inteli, sendo de escolha da instituições os aspectos técnicos, relacionado a natureza relacional ou não relaciona, além da definição do local de hospedagem na AWS ou Supabase. Vale ressaltar, que o grupo se responsabiliza em garantir a devida segurança das ferramentas que serão utilizadas, permitindo o acesso somente aos integrantes da equipe de desenvolvimento, professores do Inteli e representantes da Renault.  
+&emsp; Os dados ficarão armazenados em um banco de dados definidos pela Renault ou Inteli, sendo de escolha da instituições os aspectos técnicos, relacionado a natureza relacional ou não relaciona, além da definição do local de hospedagem na AWS ou Supabase. Vale ressaltar, que o grupo se responsabiliza em garantir a devida segurança das ferramentas que serão utilizadas, permitindo o acesso somente aos integrantes da equipe de desenvolvimento, professores do Inteli e representantes da Renault.
 
 #### 3.1.6.7 Qual o período de armazenamento dos dados (retenção)
 
