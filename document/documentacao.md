@@ -328,14 +328,28 @@ _Nesta seção, detalhe a especificação da solução, de acordo com o disposto
 
 ### 3.3.1. Requisitos Funcionais (sprint 1)
 
-_Descreva quais são os requisitos funcionais e sua relação com as demandas e problemas de negócios (visão de funcionalidades). Evolua estes requisitos conforme o desenvolvimento do projeto._
+&emsp; Conforme o Tribunal Regional do Trabalho da 9ª Região, um requisito funcional pode ser entendido como a definição documentada de uma funcionalidade ou comportamento que o sistema deve atender. Esse conceito estabelece o que precisa ser desenvolvido e fornece um foco claro para a equipe responsável pelo projeto(TRIBUNAL REGIONAL DO TRABALHO, [s.d.], Navegação: PDS - OpenUP / Disciplinas do PDS - TRT9).
 
-_Atente-se as regras de negócios. Caso necessário, as aponte nos cenários dos requisitos funcionais._
+&emsp; Dessa forma, os requisitos funcionais consideram as necessidades do usuário, as exigências do negócio e os objetivos da empresa, garantindo que o sistema entregue as funcionalidades essenciais de forma eficaz. No contexto deste projeto, os requisitos funcionais foram definidos para permitir a aquisição de dados de sensores piezoelétricos e acelerômetros, sua transmissão via MQTT, armazenamento local, monitoramento em tempo real e análise por meio de relatórios e gráficos, assegurando rastreabilidade, integridade e gestão dos dispositivos conectados.
 
-| **RF#** | **Descrição**                                                        | **Regra de negócio**                                               |
-| ------- | -------------------------------------------------------------------- | ------------------------------------------------------------------ |
-| RF01    | Ex. O dispositivo deve permitir acionamento por botão liga e desliga | Ex. A solução deve funcionar apenas durante seu uso por operadores |
-| RF02    | Preencha aqui seus requisitos                                        | Preencha aqui as regras de negócio relacionadas                    |
+&emsp; Para garantir que cada requisito funcional seja implementado de acordo com as regras de negócio, cada RF está acompanhado de sua respectiva RN, detalhando restrições ou critérios específicos para seu correto funcionamento. Esses requisitos foram evoluindo ao longo do desenvolvimento do projeto, de forma a priorizar funcionalidades essenciais (MVP) e permitir expansão futura, alinhando-se com as necessidades do parceiro e a visão estratégica do projeto.
+
+| RF | Descrição (Requisito Funcional) | RN (Regra de Negócio) |
+| ----- | ----- | ----- |
+| **RF01** | O sistema deve realizar aquisição de dados de sensores piezoelétricos e acelerômetros em tempo real. | **RN01:** A taxa de amostragem deve ser suficiente para capturar sinais dinâmicos relevantes de Squeak and Rattle (mínimo 1 kHz). |
+| **RF02** | O sistema embarcado deve armazenar temporariamente os dados coletados em memória local (ex: SD card) antes da transmissão. | **RN02:** Em caso de falha na comunicação IoT, os dados devem ser preservados localmente até o reestabelecimento da conexão. |
+| **RF03** | O sistema deve transmitir os dados coletados via protocolo MQTT para a plataforma. | **RN03:** A comunicação deve seguir o padrão MQTT, com autenticação e integridade dos pacotes. |
+| **RF04** | O sistema deve permitir monitoramento em tempo real das medições através da plataforma de visualização. | **RN04:** A plataforma deve atualizar os dados em intervalos de até 1 segundo. |
+| **RF05** | O sistema deve gerar e armazenar automaticamente uma base de dados de medições (A x t e F x t), organizada por teste e perfil de pista. | **RN05:** Cada sessão de teste deve conter metadados obrigatórios (data, local, tipo de pista, veículo e sensor). |
+| **RF06** | O sistema deve permitir a seleção do tipo de teste e perfil de pista antes do início da aquisição. | **RN06:** Alterações de parâmetros só podem ser feitas antes do início do teste e por usuários autorizados do dispositivo. |
+| **RF07** | O sistema deve validar e registrar os dados recebidos garantindo sua integridade e rastreabilidade. | **RN07:** Todo dado armazenado deve conter checksum ou assinatura digital. |
+| **RF08** | A plataforma deve permitir a exportação dos dados para análise externa. | **RN08:** A exportação de dados só pode ser realizada durante a sessão ativa do sistema embarcado, utilizando dispositivos previamente autorizados (sem necessidade de cadastro de usuários). |
+| **RF09** | O sistema deve apresentar relatórios e gráficos básicos de aceleração e força ao longo do tempo. | **RN09:** As visualizações devem exibir unidades padronizadas (m/s² e N). |
+| **RF10** | O sistema deve registrar logs de operação (início/fim de teste, erros, falhas de conexão). | **RN10:** Logs devem ser mantidos por no mínimo 6 meses. |
+| **RF11** | O sistema deve permitir a configuração remota de parâmetros de aquisição (faixa de leitura, frequência, tipo de pista). | **RN11:** Alterações de parâmetros só podem ser feitas antes do início do teste. |
+| **RF12** | O sistema deve ser compatível com diferentes sensores piezoelétricos e acelerômetros comerciais. | **RN12:** O sistema deve seguir padrões elétricos e de comunicação compatíveis com sensores comerciais. |
+| **RF13** | O sistema deve permitir identificação única de cada dispositivo conectado à plataforma. | **RN13:** Cada dispositivo deve possuir uma chave única de identificação para comunicação segura e rastreável via MQTT. |
+| **RF14** | O sistema deve permitir a definição e gerenciamento de devices dentro da plataforma. | **RN14:** O usuário deve conseguir cadastrar, renomear e desativar devices na plataforma de forma intuitiva e segura. |
 
 ### 3.3.2. Requisitos Não Funcionais (sprint 2)
 
@@ -442,5 +456,7 @@ Também inclua figuras da versão final do protótipo físico e dashboards, alé
 _Escreva, de forma resumida, sobre os principais resultados do seu projeto e faça recomendações formais ao seu parceiro de projeto em relação ao uso dessa solução. Você pode aproveitar este espaço para comentar sobre possíveis materiais extras._
 
 ## <a name="c5"></a>5. Referências
+
+TRIBUNAL REGIONAL DO TRABALHO (9. Região). PDS – Processo de Desenvolvimento de Software do TRT 9ª Região. Curitiba: Secretaria de Tecnologia da Informação (STI), [s.d.]. Disponível em: https://www.trt9.jus.br/pds/index.htm. Acesso em: 22 out. 2025.
 
 OSTERWALDER, Alexander; PIGNEUR, Yves; SMITH, Alan. Value proposition design: how to create products and services customers want. Hoboken, NJ: John Wiley & Sons, 2014\.
