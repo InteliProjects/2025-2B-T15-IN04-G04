@@ -195,9 +195,90 @@ O modelo da Renault do Brasil é centrado na produção local e exportação (Co
 * Gera uma **base de dados consistente** que é o insumo principal para o desenvolvimento futuro de um sinal de entrada genérico para o S\&R.
 * O resultado é um **sistema escalável e reprodutível**, criando a base tecnológica necessária para futuras expansões com IA e automação da classificação dos ruídos.
 
-### 3.1.5. Matriz de Riscos (sprint 1)
+## 3.1.5. Matriz de Riscos (Sprint 1)
 
-_A Matriz de Risco deve ser desenhada considerando o projeto que os alunos estão criando. Deve ser entregue no template disponível no drive da turma. Os alunos devem enumerar os riscos, distribuí-los na matriz e justificar suas decisões._
+&nbsp;&nbsp;&nbsp;A elaboração de uma matriz de riscos e oportunidades é uma etapa fundamental para o gerenciamento estratégico de projetos, pois permite antecipar possíveis ameaças e identificar oportunidades de crescimento ou ganho de eficiência. Segundo o *Project Management Institute* (PMBOK® Guide, 2021), a gestão de riscos compreende processos sistemáticos de identificação, análise, planejamento de resposta e monitoramento contínuo, contribuindo para reduzir incertezas e potencializar o valor entregue.
+
+&nbsp;&nbsp;&nbsp;No contexto do projeto **“Sistema IoT para Aquisição e Análise de Dados de Squeak and Rattle”**, desenvolvido em parceria com a **Renault do Brasil**, a matriz de riscos foi estruturada considerando fatores técnicos, operacionais e estratégicos que podem impactar a execução do MVP. A análise foi realizada com base na relação entre a probabilidade de ocorrência e o impacto no projeto, conforme ilustrado nas Figuras X (riscos) e Y (oportunidades).
+
+
+![Matriz de Riscos](../assets/riscos.jpg)
+
+
+### Riscos Identificados
+
+1. **Interferência de ruído ambiental**  
+   - Descrição: Ruídos externos podem comprometer a precisão dos dados coletados pelos sensores.  
+   - Impacto: Muito alto  
+   - Probabilidade: 70%  
+   - Plano de ação: Implementar filtragem de sinais e realizar testes em ambientes controlados.
+
+2. **Perda de dados durante a coleta**  
+   - Descrição: Falhas na transmissão ou armazenamento podem causar perda parcial ou total dos dados.  
+   - Impacto: Muito alto  
+   - Probabilidade: 50%  
+   - Plano de ação: Utilizar buffer local, redundância de rede e checagem automática de consistência.
+
+3. **Não cumprir com os prazos**  
+   - Descrição: Atrasos nas entregas podem comprometer o cronograma e a integração de etapas.  
+   - Impacto: Alto  
+   - Probabilidade: 30%  
+   - Plano de ação: Reforçar comunicação interna, estabelecer marcos intermediários e acompanhamento semanal.
+
+4. **Falha na aquisição de dados dos sensores**  
+   - Descrição: Problemas técnicos em sensores podem prejudicar a qualidade e continuidade da coleta.  
+   - Impacto: Moderado  
+   - Probabilidade: 30%  
+   - Plano de ação: Testes prévios, equipamentos reserva e logs de contingência.
+
+5. **Condições de pista inadequadas**  
+   - Descrição: Fatores climáticos ou estruturais da pista podem afetar os testes e gerar ruídos adicionais.  
+   - Impacto: Alto  
+   - Probabilidade: 50%  
+   - Plano de ação: Verificar condições climáticas e infraestrutura antes de cada teste, prever datas alternativas.
+
+
+![Matriz de Oportunidades](../assets/oportunidades.jpg)
+
+
+### Oportunidades Identificadas
+
+1. **Trabalhar junto à Renault**  
+   - Descrição: Contato direto com uma grande empresa do setor automotivo, fortalecendo networking e experiência prática.  
+   - Impacto: Muito alto  
+   - Probabilidade: 90%  
+   - Plano de ação: Manter comunicação ativa com a equipe parceira e buscar alinhamento contínuo.
+
+2. **Geração de base de dados para futuros modelos de IA**  
+   - Descrição: Dados coletados poderão ser utilizados para treinar modelos futuros, ampliando o valor do projeto.  
+   - Impacto: Muito alto  
+   - Probabilidade: 70%  
+   - Plano de ação: Padronizar a coleta e armazenar dados com metadados ricos para aplicações futuras.
+
+3. **Capacitação em IoT e dados**  
+   - Descrição: Desenvolvimento de habilidades técnicas práticas com sensores e análise de dados.  
+   - Impacto: Alto  
+   - Probabilidade: 50%  
+   - Plano de ação: Promover experimentação prática e treinamentos técnicos.
+
+4. **Escalabilidade para outros segmentos automotivos**  
+   - Descrição: A arquitetura da solução pode ser adaptada a outros contextos automotivos além do piloto atual.  
+   - Impacto: Alto  
+   - Probabilidade: 30%  
+   - Plano de ação: Documentar e modularizar a solução para permitir expansão.
+
+5. **Integração com plataformas da Renault**  
+   - Descrição: Alinhar a solução com sistemas internos da Renault pode facilitar futuras implementações industriais.  
+   - Impacto: Muito alto  
+   - Probabilidade: 50%  
+   - Plano de ação: Desenvolver comunicação compatível com padrões de integração já utilizados.
+
+### Considerações Finais
+
+&nbsp;&nbsp;&nbsp;A análise evidencia que os riscos críticos estão principalmente relacionados à interferência de ruído e à confiabilidade na coleta de dados, que impactam diretamente a integridade dos testes e a precisão do sistema. Em contrapartida, as oportunidades se concentram no fortalecimento da parceria com a Renault, no desenvolvimento técnico da equipe e na escalabilidade futura da solução.
+
+&nbsp;&nbsp;&nbsp;O monitoramento contínuo dessas variáveis permitirá que a equipe antecipe problemas, execute ações de mitigação com agilidade e maximize os benefícios estratégicos e operacionais do projeto.
+
 
 ### 3.1.6. Política de Privacidade de acordo com a LGPD (sprint 1)
 
