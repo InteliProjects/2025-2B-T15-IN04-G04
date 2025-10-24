@@ -175,8 +175,6 @@ Esses indicadores serão monitorados por logs automáticos e validações em cam
 
 ### 3.1.4. Value Proposition Canvas (sprint 1)
 
-### 3.1.4. Value Proposition Canvas (sprint 1)
-
 &emsp; O Canvas de Proposta de Valor é uma ferramenta visual que ajuda a alinhar, de forma prática e objetiva, o que uma solução oferece com o que o cliente realmente precisa. Desenvolvido por Alexander Osterwalder, Yves Pigneur e Alan Smith, ele organiza a análise em dois blocos complementares: o Perfil do Cliente e o Mapa de Valor, visando o "encaixe" entre oferta e demanda.
 
 <div align="center">
@@ -404,9 +402,9 @@ Esses indicadores serão monitorados por logs automáticos e validações em cam
 &nbsp; &nbsp; &nbsp; &nbsp;Segundo a Tecnicon (2022), a Bill of Material (BOM), ou Lista de Materiais, pode ser definida como uma lista completa e estruturada que detalha todos os itens necessários para construir, fabricar ou reparar um produto. Essa lista também pode ser chamada de estrutura de produto, lista de componentes de montagem ou receita de produção. A BOM abrange matérias-primas, conjuntos, subconjuntos, peças, componentes e as quantidades necessárias para fabricar um produto.<br>
 &nbsp; &nbsp; &nbsp; &nbsp;De acordo com a mesma fonte, a lista de materiais desempenha um papel fundamental no planejamento e controle da produção, servindo como base para diversos processos empresariais. Ela auxilia as empresas a planejar compras de matérias-primas, estimar custos de material, controlar estoque, rastrear e planejar os requisitos de material, manter registros precisos e garantir a constância do fornecimento, reduzindo o desperdício. Ademais, a BOM encontra amplo uso em departamentos além da fabricação, como engenharia, design, vendas, gerenciamento de materiais e gerenciamento de fábrica (TECNICON, 2022).<br>
 &nbsp; &nbsp; &nbsp; &nbsp;Uma lista de materiais bem estruturada geralmente é hierárquica, com o produto acabado no topo, incluindo códigos de produtos, descrições de peças, quantidades, custos e especificações adicionais. Conforme explicitado pela Tecnicon (2022), uma BOM eficiente deve documentar todos os itens que serão usados na produção, incluindo elementos que podem parecer irrelevantes, como etiquetas, cola, fiação e caixas. Além disso, deve anexar todos os documentos e arquivos importantes para consulta, e levar em consideração quem irá consultar a BOM, incluindo o máximo possível de detalhes para evitar confusões, problemas de qualidade ou atrasos.<br>
-&nbsp; &nbsp; &nbsp; &nbsp;No contexto deste projeto, a BOM apresentada na Figura 4 detalha todos os componentes necessários para a construção do protótipo desenvolvido, incluindo microcontroladores, sensores, dispositivos de comunicação e demais elementos eletrônicos. Esta documentação é essencial para garantir a replicabilidade do projeto, facilitar a gestão de custos e assegurar que todos os componentes necessários estejam disponíveis durante o processo de desenvolvimento e montagem.
+&nbsp; &nbsp; &nbsp; &nbsp;No contexto deste projeto, a BOM apresentada na Figura 6 detalha todos os componentes necessários para a construção do protótipo desenvolvido, incluindo microcontroladores, sensores, dispositivos de comunicação e demais elementos eletrônicos. Esta documentação é essencial para garantir a replicabilidade do projeto, facilitar a gestão de custos e assegurar que todos os componentes necessários estejam disponíveis durante o processo de desenvolvimento e montagem.
 
-<p align = "center"> Figura 4 - Bill of Materials do Projeto</p>
+<p align = "center"> Figura 6 - Bill of Materials do Projeto</p>
 
 <img src= "../assets/BOM.jpg"></img>
 
@@ -421,11 +419,11 @@ Segundo Page Laubheimer, especialista sênior em Experiência do Usuário no Nie
 ---
 ### Persona 1 — Piloto de teste: Carlos Montan
 
-<div align="center">
-  <sub>Figura X: Persona do Piloto de Teste </sub>
-  <img src="../assets/piloto_persona.png" alt="piloto"/>
-  <sup>Fonte: Imagem produzida pelos autores(2025)</sup>
-</div>
+<p align = "center"> Figura 7 - Persona do Piloto de Teste </p>
+
+<img src="../assets/piloto_persona.png" alt="piloto"/>
+
+<p align= "center"> Fonte: material produzido pelos autores (2025).</p>
 
 Perfil
 - Nome: Carlos Montan
@@ -465,11 +463,12 @@ Cenários de uso
 
 ---
 ### Persona 2 — Motorista: Jorge Pinto
-<div align="center">
-  <sub>Figura X: Persona do Motorista </sub>
-  <img src="../assets/motorista_persona.png" alt="piloto"/>
-  <sup>Fonte: Imagem produzida pelos autores(2025)</sup>
-</div>
+
+<p align = "center"> Figura 8 - Persona do Motorista </p>
+
+<img src="../assets/motorista_persona.png" alt="motorista"/>
+
+<p align= "center"> Fonte: material produzido pelos autores (2025).</p>
 
 Perfil
 - Nome: Jorge Pinto
@@ -507,11 +506,12 @@ Cenários de uso
 
 ---
 ### Persona 3 — Analista de Dados: Lemuel Bacco
-<div align="center">
-  <sub>Figura X: Persona do Analista de Dados </sub>
-  <img src="../assets/analista_persona.png" alt="piloto"/>
-  <sup>Fonte: Imagem produzida pelos autores(2025)</sup>
-</div>
+
+<p align = "center"> Figura 9 - Persona do Analista de Dados </p>
+
+<img src="../assets/analista_persona.png" alt="analista"/>
+
+<p align= "center"> Fonte: material produzido pelos autores (2025).</p>
 
 Perfil
 - Nome: Lemuel Bacco
@@ -665,7 +665,7 @@ _Nesta seção, detalhe os resultados obtidos com a implementação, de acordo c
 
 <div align="center">
 
-  <sub>Figura 5: Protótipo Wokwi sprint 1 </sub>
+  <sub>Figura 10 - Protótipo Wokwi sprint 1 </sub>
 
   <div align="center">
     <img src="../assets/wokwiSprint1.png" width = "40%">
@@ -712,7 +712,7 @@ _Nesta seção, detalhe os resultados obtidos com a implementação, de acordo c
     - 0.5–1.2 V → BAIXA
     - 1.2–2.0 V → MÉDIA
     - 2.0–2.8 V → ALTA
-    - > 2.8 V → CRÍTICA
+    - 2.8 V → CRÍTICA
 
 - LEDs e LCD refletem em tempo real a condição de aceleração e vibração.
 - Quando a aceleração ou vibração ultrapassam limites críticos, o sistema pisca os LEDs e exibe **“ALERTA!”**.
