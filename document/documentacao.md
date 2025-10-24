@@ -85,6 +85,8 @@ O modelo da Renault do Brasil é centrado na produção local e exportação (Co
 
 ### Análise das 5 Forças de Porter Setor Automotivo Brasileiro
 
+&emsp; Segundo Porter (1980), o modelo das Cinco Forças é uma estrutura de análise competitiva que permite compreender a atratividade de um setor e o nível de rivalidade existente entre as empresas. Essa ferramenta examina cinco dimensões **(ameaça de novos entrantes, poder de barganha dos fornecedores, poder de barganha dos clientes, ameaça de produtos substitutos e rivalidade entre concorrentes)** com o objetivo de identificar as pressões externas que moldam a rentabilidade e as estratégias de mercado.
+
 <div align="center">
 
   <sub>Figura 1 - 5 forças de Porter </sub>
@@ -425,41 +427,41 @@ Segundo Page Laubheimer, especialista sênior em Experiência do Usuário no Nie
   <sup>Fonte: Imagem produzida pelos autores(2025)</sup>
 </div>
 
-Perfil  
-- Nome: Carlos Montan  
-- Gênero: Masculino  
-- Idade: 32 anos  
-- Cidade: Curitiba, PR  
-- Formação: Engenharia Mecânica  
-- Posição: Piloto de teste / Engenheiro de campo  
-- Estado civil: Solteiro  
+Perfil
+- Nome: Carlos Montan
+- Gênero: Masculino
+- Idade: 32 anos
+- Cidade: Curitiba, PR
+- Formação: Engenharia Mecânica
+- Posição: Piloto de teste / Engenheiro de campo
+- Estado civil: Solteiro
 - Hobby: Fotografia automotiva e trilhas
 
-Biografia  
+Biografia
 Carlos é engenheiro mecânico e piloto de testes residente em Curitiba. Trabalha em pista identificando ruídos e comportamentos dinâmicos do veículo; no tempo livre viaja, faz trilhas e registra detalhes automotivos em fotos e notas. Busca precisão e clareza nas evidências para que problemas sejam compreendidos e resolvidos com eficiência.
 
-Frase marcante  
+Frase marcante
 “Se não consigo reproduzir, não consigo provar.”
 
-Frustrações (dores)  
-- Registros subjetivos que não permitem reprodução técnica do problema  
-- Ferramentas fragmentadas que dispersam áudio, vídeo e telemetria  
-- Perda de tempo em explicar sensações que não ficam evidentes para técnicos à distância  
+Frustrações (dores)
+- Registros subjetivos que não permitem reprodução técnica do problema
+- Ferramentas fragmentadas que dispersam áudio, vídeo e telemetria
+- Perda de tempo em explicar sensações que não ficam evidentes para técnicos à distância
 - Retrabalho por falta de evidências padronizadas
 
-Motivações  
-- Entregar relatórios reproduzíveis e acionáveis  
-- Reduzir incertezas entre percepção humana e análise técnica  
-- Automatizar captura de contexto durante testes  
+Motivações
+- Entregar relatórios reproduzíveis e acionáveis
+- Reduzir incertezas entre percepção humana e análise técnica
+- Automatizar captura de contexto durante testes
 - Passar mais tempo com a família e projetos pessoais, reduzindo retrabalhos
 
-Interesses  
-- Testes dinâmicos e metodologias de reprodução de falhas;  
-- Ferramentas móveis confiáveis;  
+Interesses
+- Testes dinâmicos e metodologias de reprodução de falhas;
+- Ferramentas móveis confiáveis;
 - Fotografia e documentação técnica.
 
 Cenários de uso
-- Durante corrida de testes, registra vídeo+áudio+marca temporal; ao enviar ao time, o problema é reproduzido e resolvido sem necessidade de novo teste.  
+- Durante corrida de testes, registra vídeo+áudio+marca temporal; ao enviar ao time, o problema é reproduzido e resolvido sem necessidade de novo teste.
 
 ---
 ### Persona 2 — Motorista: Jorge Pinto
@@ -469,38 +471,38 @@ Cenários de uso
   <sup>Fonte: Imagem produzida pelos autores(2025)</sup>
 </div>
 
-Perfil  
-- Nome: Jorge Pinto  
-- Gênero: Masculino  
-- Idade: 33 anos  
-- Cidade: São Paulo, SP  
-- Formação: Administração/Finanças (Analista financeiro)  
-- Posição: Usuário/motorista frequente  
-- Estado civil: Casado  
+Perfil
+- Nome: Jorge Pinto
+- Gênero: Masculino
+- Idade: 33 anos
+- Cidade: São Paulo, SP
+- Formação: Administração/Finanças (Analista financeiro)
+- Posição: Usuário/motorista frequente
+- Estado civil: Casado
 - Hobby: Viagens de carro e passeios de fim de semana
 
-Biografia  
+Biografia
 Jorge é analista financeiro que usa o carro diariamente como espaço de relaxamento. Valoriza conforto, silêncio e previsibilidade nas viagens. Ruídos e vibrações interrompem sua experiência, gerando frustração e insegurança sobre a condição do veículo.
 
-Frase marcante  
+Frase marcante
 “Quero dirigir em paz, não ficar adivinhando o que o carro está me dizendo.”
 
-Frustrações (dores)  
-- Ruídos constantes que comprometem o conforto  
-- Dificuldade em descrever problemas às oficinas  
+Frustrações (dores)
+- Ruídos constantes que comprometem o conforto
+- Dificuldade em descrever problemas às oficinas
 - Tempo perdido em idas e vindas para consertos mal diagnosticados
 
-Motivações  
-- Ter um carro silencioso e confiável  
-- Receber diagnósticos claros e rápidos  
+Motivações
+- Ter um carro silencioso e confiável
+- Receber diagnósticos claros e rápidos
 - Minimizar tempo e esforço com manutenção corretiva
 
-Interesses  
-- Conforto e ergonomia;  
-- Soluções práticas e sem complicação;  
+Interesses
+- Conforto e ergonomia;
+- Soluções práticas e sem complicação;
 - Tecnologia que facilite diagnósticos do veículo.
 
-Cenários de uso 
+Cenários de uso
 - Antes de uma viagem, checa relatório do veículo via app; vê que o ruído identificado foi corrigido e viaja tranquilo com a esposa.
 
 ---
@@ -511,50 +513,50 @@ Cenários de uso
   <sup>Fonte: Imagem produzida pelos autores(2025)</sup>
 </div>
 
-Perfil  
-- Nome: Lemuel Bacco  
-- Gênero: Homem trans  
-- Idade: 26 anos  
-- Cidade: Paraná (região metropolitana)  
-- Formação: Engenharia da Computação  
-- Posição: Analista de Dados Automotivos  
-- Estado civil: Solteiro  
+Perfil
+- Nome: Lemuel Bacco
+- Gênero: Homem trans
+- Idade: 26 anos
+- Cidade: Paraná (região metropolitana)
+- Formação: Engenharia da Computação
+- Posição: Analista de Dados Automotivos
+- Estado civil: Solteiro
 - Hobby: Projetos de machine learning e dashboards interativos
 
-Biografia  
+Biografia
 Lemuel é analista de dados que transforma telemetria, vídeos e registros de pilotos em insights acionáveis. Trabalha em estreita colaboração com pilotos e engenheiros para correlacionar padrões de ruído com condições de teste, propondo hipóteses e priorizações técnicas.
 
-Frase marcante  
+Frase marcante
 “Dados bem alinhados salvam horas de teste.”
 
-Frustrações (dores)  
-- Dados fragmentados ou sem metadados, impedindo correlações precisas  
-- Registros não padronizados entre pilotos  
-- Falta de reconhecimento sobre o impacto das análises  
+Frustrações (dores)
+- Dados fragmentados ou sem metadados, impedindo correlações precisas
+- Registros não padronizados entre pilotos
+- Falta de reconhecimento sobre o impacto das análises
 - Episódios pontuais de desrespeito à sua identidade em ambientes técnicos
 
-Motivações  
-- Automatizar correlações entre ruído e condições de teste  
-- Ver suas análises direcionando decisões de engenharia  
-- Criar pipelines de dados confiáveis que reduzam retrabalho  
+Motivações
+- Automatizar correlações entre ruído e condições de teste
+- Ver suas análises direcionando decisões de engenharia
+- Criar pipelines de dados confiáveis que reduzam retrabalho
 - Atuar em ambiente inclusivo e respeitoso
 
-Interesses  
-- Modelagem estatística e visualização;  
-- Integração de multimídia com telemetria;  
+Interesses
+- Modelagem estatística e visualização;
+- Integração de multimídia com telemetria;
 - Boas práticas de governança e qualidade de dados.
 
-Cenários de uso 
+Cenários de uso
 - Após um teste, processa registros sincronizados e identifica padrão de ruído relacionado à suspensão traseira em baixa velocidade; propõe ajuste priorizado que evita várias reiterações de projeto.
 
 ---
 
-Conclusão  
-Essas três personas, o piloto prático e detalhista (Carlos), o motorista que busca conforto e previsibilidade (Jorge) e o analista de dados técnico e colaborativo (Lemuel), oferecem um quadro integrado dos usuários que interagem com o sistema de captura e análise de ruídos. Utilizar esses perfis ajuda a priorizar funcionalidades como sincronização multimídia, templates padronizados de registro, dashboards de correlação para garantir eficácia técnica e adesão humana.  
+Conclusão
+Essas três personas, o piloto prático e detalhista (Carlos), o motorista que busca conforto e previsibilidade (Jorge) e o analista de dados técnico e colaborativo (Lemuel), oferecem um quadro integrado dos usuários que interagem com o sistema de captura e análise de ruídos. Utilizar esses perfis ajuda a priorizar funcionalidades como sincronização multimídia, templates padronizados de registro, dashboards de correlação para garantir eficácia técnica e adesão humana.
 
 
-### 3.2.2. Jornada do Usuário e Storyboard (sprint 2)	
- 
+### 3.2.2. Jornada do Usuário e Storyboard (sprint 2)
+
 _Coloque aqui seu Mapa de Jornada do Usuário:_
 
 - _Ferramenta visual da sequência de interações do usuário._
@@ -756,4 +758,8 @@ OSTERWALDER, Alexander; PIGNEUR, Yves; SMITH, Alan. Value proposition design: ho
 
 LAUBHEIMER, Page. Personas: representações fictícias, porém fundamentadas em características reais do público-alvo. Nielsen Norman Group, 2013. Disponível em: https://www.nngroup.com/articles/personas/. Acesso em: 22 out. 2025.
 
+ROTHER, Mike; SHOOK, John. Aprendendo a Enxergar: mapeando o fluxo de valor para agregar valor e eliminar o desperdício. 1. ed. São Paulo: Lean Institute Brasil, 2003.
+
 TECNICON. **O que é Bill of Materials (BOM), para que serve e como usar na manufatura**. Tecnicon Blog, 14 out. 2022. Disponível em: https://www.tecnicon.com.br/blog/534-O_que_e_Bill_of_Materials_BOM_para_que_serve_e_como_usar_na_manufatura. Acesso em: 23 out. 2025.
+
+PORTER, Michael E. Competitive Strategy: Techniques for Analyzing Industries and Competitors. New York: Free Press, 1980.
