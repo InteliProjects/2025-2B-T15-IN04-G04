@@ -63,12 +63,14 @@ _Link para os templates de negócios: https://drive.google.com/drive/folders/1lT
 O setor automotivo brasileiro é marcado por alta competitividade, rápidas transformações tecnológicas e crescente demanda por soluções sustentáveis. Nesse cenário, a Renault do Brasil busca consolidar sua presença e elevar participação em segmentos de maior valor agregado, como SUVs compactos e veículos eletrificados. Inovação, eficiência operacional e capacidade de adaptação às tendências globais são fatores determinantes para a competitividade da marca no país.
 
 ### Concorrência
+
 A Renault do Brasil enfrenta rivalidade alta no segmento de veículos de passeio e SUVs compactos; a competição ocorre por preço, design, rede de pós‑venda, financiamento e digitalização da jornada de compra.
-  - **Volkswagen:** forte em volume e portfólio de SUVs compactos (ex.: Nivus; futuro Tera) que disputam diretamente com lançamentos da Renault.
-  - **Fiat (Stellantis):** presença massiva em compactos e SUVs com estratégias de preço agressivas e grande capilaridade de rede.
-  - **Chevrolet (GM):** concorrência em segmentos populares e médios; aposta em SUVs e custos competitivos.
-  - **Jeep (Stellantis):** forte posicionamento em SUVs e apelo de marca que pressiona margens nas categorias superiores.
-  - **Montadoras chinesas (varias):** entrada crescente especialmente em EVs e modelos de custo-competitivo, elevando a pressão por preço e variedade.
+
+- **Volkswagen:** forte em volume e portfólio de SUVs compactos (ex.: Nivus; futuro Tera) que disputam diretamente com lançamentos da Renault.
+- **Fiat (Stellantis):** presença massiva em compactos e SUVs com estratégias de preço agressivas e grande capilaridade de rede.
+- **Chevrolet (GM):** concorrência em segmentos populares e médios; aposta em SUVs e custos competitivos.
+- **Jeep (Stellantis):** forte posicionamento em SUVs e apelo de marca que pressiona margens nas categorias superiores.
+- **Montadoras chinesas (varias):** entrada crescente especialmente em EVs e modelos de custo-competitivo, elevando a pressão por preço e variedade.
 
 ### Modelo de Negócio
 
@@ -76,10 +78,10 @@ O modelo da Renault do Brasil é centrado na produção local e exportação (Co
 
 ### Tendências
 
-  - **Digitalização da jornada de compra:** vendas online, personalização, realidade aumentada e test drives virtuais.
-  - **Crescimento da mobilidade elétrica:** aumento da frota eletrificada e maior demanda por infraestrutura de recarga.
-  - **Avanços em IA, IoT e automação veicular:** novos serviços e modelos de negócio baseados em dados.
-  - **Transição energética e ESG:** foco em eficiência energética, redução de emissões e alinhamento com metas de consumo e produção sustentáveis.
+- **Digitalização da jornada de compra:** vendas online, personalização, realidade aumentada e test drives virtuais.
+- **Crescimento da mobilidade elétrica:** aumento da frota eletrificada e maior demanda por infraestrutura de recarga.
+- **Avanços em IA, IoT e automação veicular:** novos serviços e modelos de negócio baseados em dados.
+- **Transição energética e ESG:** foco em eficiência energética, redução de emissões e alinhamento com metas de consumo e produção sustentáveis.
 
 ### Análise das 5 Forças de Porter Setor Automotivo Brasileiro
 
@@ -89,7 +91,7 @@ O modelo da Renault do Brasil é centrado na produção local e exportação (Co
 
   <img src="../assets/fPorter.png">
 
-  <sup>Fonte: Imagem produzida pelos autores(2025)</sup>
+<sup>Fonte: Imagem produzida pelos autores(2025)</sup>
 
 </div>
 
@@ -103,35 +105,41 @@ O modelo da Renault do Brasil é centrado na produção local e exportação (Co
 
   <img src="../assets/swot.png">
 
-  <sup>Fonte: Imagem produzida pelos autores(2025)</sup>
+<sup>Fonte: Imagem produzida pelos autores(2025)</sup>
 
 </div>
 
 #### Aspectos internos
+
 ##### Forças (Strengths)
-*   Posição pioneira e ator significativo no segmento de veículos elétricos (como o Kwid E-Tech) e foco em neutralidade de carbono.
-*   Opera um Complexo Industrial robusto (PR) que é um hub exportador (mais de 1 milhão de veículos exportados), destinando cerca de 30% da produção para a América Latina.
-*   Reconhecida pelo Fórum Econômico Mundial e implementa soluções avançadas, como o Metaverso Industrial, IA e IoT na produção.
-*   Forte compromisso com práticas ESG (relatórios GRI, certificação Lixo Zero) e reconhecimento consistente pela satisfação do cliente (Selo RA1000).
+
+- Posição pioneira e ator significativo no segmento de veículos elétricos (como o Kwid E-Tech) e foco em neutralidade de carbono.
+- Opera um Complexo Industrial robusto (PR) que é um hub exportador (mais de 1 milhão de veículos exportados), destinando cerca de 30% da produção para a América Latina.
+- Reconhecida pelo Fórum Econômico Mundial e implementa soluções avançadas, como o Metaverso Industrial, IA e IoT na produção.
+- Forte compromisso com práticas ESG (relatórios GRI, certificação Lixo Zero) e reconhecimento consistente pela satisfação do cliente (Selo RA1000).
 
 ##### Fraquezas (Weaknesses)
-*   Linha de produtos criticada por ser envelhecida e por ter lacunas (como a provável aposentadoria do Stepway), limitando a competitividade.
-*   Histórico recente de recalls (Kwid e Duster) e insatisfação reportada entre os concessionários, que pode impactar a rede de vendas.
-*   Metas de margem operacional revisadas para baixo (para cerca de 6,5%) devido ao cenário desafiador e planos de corte de empregos globalmente para redução de custos.
-*   Falta de dados específicos sobre laboratórios ou equipamentos dedicados localmente para P&D e aquisição de dados físicos (contexto relevante para o Projeto IoT).
+
+- Linha de produtos criticada por ser envelhecida e por ter lacunas (como a provável aposentadoria do Stepway), limitando a competitividade.
+- Histórico recente de recalls (Kwid e Duster) e insatisfação reportada entre os concessionários, que pode impactar a rede de vendas.
+- Metas de margem operacional revisadas para baixo (para cerca de 6,5%) devido ao cenário desafiador e planos de corte de empregos globalmente para redução de custos.
+- Falta de dados específicos sobre laboratórios ou equipamentos dedicados localmente para P&D e aquisição de dados físicos (contexto relevante para o Projeto IoT).
 
 #### Aspectos externos
+
 ##### Oportunidades (Opportunities)
-*   Crescimento da demanda por EVs no Brasil (projeção de superar 200 mil unidades em 2025) e alinhamento com o ODS 12 (consumo sustentável).
-*   Parcerias com empresas de tecnologia (Google Cloud, Atos) para acelerar a Indústria 4.0 e joint venture com a Geely para veículos de baixa/zero emissão.
-*   O mercado automotivo da América do Sul está projetado para atingir US$ 36,90 bilhões até 2029, oferecendo potencial para o hub exportador da Renault.
-*   O Programa MOVER oferece incentivos fiscais para eficiência energética, segurança e P&D no setor automotivo brasileiro, favorecendo o investimento em inovação.
+
+- Crescimento da demanda por EVs no Brasil (projeção de superar 200 mil unidades em 2025) e alinhamento com o ODS 12 (consumo sustentável).
+- Parcerias com empresas de tecnologia (Google Cloud, Atos) para acelerar a Indústria 4.0 e joint venture com a Geely para veículos de baixa/zero emissão.
+- O mercado automotivo da América do Sul está projetado para atingir US$ 36,90 bilhões até 2029, oferecendo potencial para o hub exportador da Renault.
+- O Programa MOVER oferece incentivos fiscais para eficiência energética, segurança e P&D no setor automotivo brasileiro, favorecendo o investimento em inovação.
 
 ##### Ameaças (Threats)
-*   O setor é altamente competitivo e a entrada de montadoras chinesas (especialmente em EVs) representa uma "ameaça real" e aumenta a pressão sobre o mercado.
-*   O poder dos fornecedores é significativo, especialmente para componentes críticos (como baterias para EVs, dominadas por players globais como a CATL, e semicondutores).
-*   A dependência de mercados regionais torna os ganhos vulneráveis à desvalorização cambial em mercados emergentes.
-*   O aumento gradual dos impostos de importação para veículos elétricos e híbridos pode afetar a estratégia de portfólio e precificação da empresa.
+
+- O setor é altamente competitivo e a entrada de montadoras chinesas (especialmente em EVs) representa uma "ameaça real" e aumenta a pressão sobre o mercado.
+- O poder dos fornecedores é significativo, especialmente para componentes críticos (como baterias para EVs, dominadas por players globais como a CATL, e semicondutores).
+- A dependência de mercados regionais torna os ganhos vulneráveis à desvalorização cambial em mercados emergentes.
+- O aumento gradual dos impostos de importação para veículos elétricos e híbridos pode afetar a estratégia de portfólio e precificação da empresa.
 
 ### 3.1.3. Descrição da Solução a ser Desenvolvida (sprint 1)
 
@@ -185,47 +193,145 @@ Esses indicadores serão monitorados por logs automáticos e validações em cam
 
 - Engenheiros de simulação (CAE) e Squeak and Rattle (S\&R) precisam **coletar dados dinâmicos** (Aceleração x Tempo e Força x Tempo) em diferentes perfis de pista para:
 
-* Alimentar e validar modelos de simulação "e-line".
-* Identificar e quantificar a severidade das excitações veiculares em condições de rodagem real.
-* Estabelecer uma metodologia padronizada de aquisição de sinais.
+- Alimentar e validar modelos de simulação "e-line".
+- Identificar e quantificar a severidade das excitações veiculares em condições de rodagem real.
+- Estabelecer uma metodologia padronizada de aquisição de sinais.
 
 ##### **Dores**
 
-* A análise do tipo “e-line” exige sinais de entrada precisos (deslocamento/força x tempo), mas é **difícil obter esses sinais de forma padronizada** e representativa para diversas pistas.
-* A **aquisição de dados é manual** e exige a integração e tratamento de informações coletadas por diferentes equipamentos de teste, resultando em esforço excessivo e risco de inconsistência.
-* **Falta uma base de dados** organizada, consistente e rastreável para análises comparativas e futuras aplicações de Inteligência Artificial em S\&R.
+- A análise do tipo “e-line” exige sinais de entrada precisos (deslocamento/força x tempo), mas é **difícil obter esses sinais de forma padronizada** e representativa para diversas pistas.
+- A **aquisição de dados é manual** e exige a integração e tratamento de informações coletadas por diferentes equipamentos de teste, resultando em esforço excessivo e risco de inconsistência.
+- **Falta uma base de dados** organizada, consistente e rastreável para análises comparativas e futuras aplicações de Inteligência Artificial em S\&R.
 
 ##### **Ganhos**
 
-* Alcançar **maior precisão e confiabilidade** nas análises de S\&R e simulações "e-line" executadas nos projetos Renault.
-* Criar um **sinal de entrada genérico** e robusto para S\&R, baseado em dados de rodagem real.
-* **Reduzir o tempo** gasto na preparação e tratamento de dados para alimentar os modelos de simulação.
-* Gerar uma base de dados que **suporte a futura criação de metodologias** de IA para classificação e interpretação automatizada de sinais de S\&R.
+- Alcançar **maior precisão e confiabilidade** nas análises de S\&R e simulações "e-line" executadas nos projetos Renault.
+- Criar um **sinal de entrada genérico** e robusto para S\&R, baseado em dados de rodagem real.
+- **Reduzir o tempo** gasto na preparação e tratamento de dados para alimentar os modelos de simulação.
+- Gerar uma base de dados que **suporte a futura criação de metodologias** de IA para classificação e interpretação automatizada de sinais de S\&R.
 
 #### **Mapa de Valor:**
 
 ##### **Produtos e Serviços**
 
-* **Protótipo Operacional IoT Embarcado:** Hardware (Arduino/equivalente) integrado a sensores (piezoelétricos e acelerômetros) para coleta de dados A x t e F x t em tempo real.
-* **Transmissão de Dados:** Módulo de comunicação que envia os sinais coletados via protocolo MQTT.
-* **Plataforma de Armazenamento:** Estrutura básica de banco de dados para armazenamento e visualização dos sinais.
-* **Entregáveis de Documentação:** Manuais técnicos da arquitetura, metodologia de aquisição, e protocolo de transmissão.
+- **Protótipo Operacional IoT Embarcado:** Hardware (Arduino/equivalente) integrado a sensores (piezoelétricos e acelerômetros) para coleta de dados A x t e F x t em tempo real.
+- **Transmissão de Dados:** Módulo de comunicação que envia os sinais coletados via protocolo MQTT.
+- **Plataforma de Armazenamento:** Estrutura básica de banco de dados para armazenamento e visualização dos sinais.
+- **Entregáveis de Documentação:** Manuais técnicos da arquitetura, metodologia de aquisição, e protocolo de transmissão.
 
 ##### **Aliviam as Dores**
 
-* O sistema realiza a **aquisição automatizada e padronizada** dos sinais dinâmicos durante os ensaios, reduzindo drasticamente as checagens manuais e a variabilidade.
-* A transmissão via MQTT e o armazenamento centralizado **eliminam a necessidade de juntar dados** de múltiplas fontes e garantem a rastreabilidade e integridade da base.
-* O protótipo permite a **validação em condições reais de rodagem** (MVP), garantindo que os sinais adquiridos sejam representativos das diferentes excitações da pista.
+- O sistema realiza a **aquisição automatizada e padronizada** dos sinais dinâmicos durante os ensaios, reduzindo drasticamente as checagens manuais e a variabilidade.
+- A transmissão via MQTT e o armazenamento centralizado **eliminam a necessidade de juntar dados** de múltiplas fontes e garantem a rastreabilidade e integridade da base.
+- O protótipo permite a **validação em condições reais de rodagem** (MVP), garantindo que os sinais adquiridos sejam representativos das diferentes excitações da pista.
 
 ##### **Criadores de Ganho**
 
-* Fornece **sinais dinâmicos robustos (A x t e F x t)** para alimentar as simulações "e-line", consolidando informações quantitativas (espectros de frequência e indicadores de criticidade).
-* Gera uma **base de dados consistente** que é o insumo principal para o desenvolvimento futuro de um sinal de entrada genérico para o S\&R.
-* O resultado é um **sistema escalável e reprodutível**, criando a base tecnológica necessária para futuras expansões com IA e automação da classificação dos ruídos.
+- Fornece **sinais dinâmicos robustos (A x t e F x t)** para alimentar as simulações "e-line", consolidando informações quantitativas (espectros de frequência e indicadores de criticidade).
+- Gera uma **base de dados consistente** que é o insumo principal para o desenvolvimento futuro de um sinal de entrada genérico para o S\&R.
+- O resultado é um **sistema escalável e reprodutível**, criando a base tecnológica necessária para futuras expansões com IA e automação da classificação dos ruídos.
 
-### 3.1.5. Matriz de Riscos (sprint 1)
+## 3.1.5. Matriz de Riscos (Sprint 1)
 
-_A Matriz de Risco deve ser desenhada considerando o projeto que os alunos estão criando. Deve ser entregue no template disponível no drive da turma. Os alunos devem enumerar os riscos, distribuí-los na matriz e justificar suas decisões._
+&nbsp;&nbsp;&nbsp;A elaboração de uma matriz de riscos e oportunidades é uma etapa fundamental para o gerenciamento estratégico de projetos, pois permite antecipar possíveis ameaças e identificar oportunidades de crescimento ou ganho de eficiência. Segundo o _Project Management Institute_ (PMBOK® Guide, 2021), a gestão de riscos compreende processos sistemáticos de identificação, análise, planejamento de resposta e monitoramento contínuo, contribuindo para reduzir incertezas e potencializar o valor entregue.
+
+&nbsp;&nbsp;&nbsp;No contexto do projeto **“Sistema IoT para Aquisição e Análise de Dados de Squeak and Rattle”**, desenvolvido em parceria com a **Renault do Brasil**, a matriz de riscos foi estruturada considerando fatores técnicos, operacionais e estratégicos que podem impactar a execução do MVP. A análise foi realizada com base na relação entre a probabilidade de ocorrência e o impacto no projeto, conforme ilustrado nas Figuras X (riscos) e Y (oportunidades).
+
+<div align="center">
+ <sub>Figura 4 - Matriz de Riscos</sub>
+
+![Matriz de Riscos](../assets/riscos.jpg)
+
+<sup>Fonte: Material produzido pelos autores (2025)</sup>
+
+</div>
+
+### Riscos Identificados
+
+1. **Interferência de ruído ambiental**
+
+   - Descrição: Ruídos externos podem comprometer a precisão dos dados coletados pelos sensores.
+   - Impacto: Muito alto
+   - Probabilidade: 70%
+   - Plano de ação: Implementar filtragem de sinais e realizar testes em ambientes controlados.
+
+2. **Perda de dados durante a coleta**
+
+   - Descrição: Falhas na transmissão ou armazenamento podem causar perda parcial ou total dos dados.
+   - Impacto: Muito alto
+   - Probabilidade: 50%
+   - Plano de ação: Utilizar buffer local, redundância de rede e checagem automática de consistência.
+
+3. **Não cumprir com os prazos**
+
+   - Descrição: Atrasos nas entregas podem comprometer o cronograma e a integração de etapas.
+   - Impacto: Alto
+   - Probabilidade: 30%
+   - Plano de ação: Reforçar comunicação interna, estabelecer marcos intermediários e acompanhamento semanal.
+
+4. **Falha na aquisição de dados dos sensores**
+
+   - Descrição: Problemas técnicos em sensores podem prejudicar a qualidade e continuidade da coleta.
+   - Impacto: Moderado
+   - Probabilidade: 30%
+   - Plano de ação: Testes prévios, equipamentos reserva e logs de contingência.
+
+5. **Condições de pista inadequadas**
+   - Descrição: Fatores climáticos ou estruturais da pista podem afetar os testes e gerar ruídos adicionais.
+   - Impacto: Alto
+   - Probabilidade: 50%
+   - Plano de ação: Verificar condições climáticas e infraestrutura antes de cada teste, prever datas alternativas.
+
+<div align="center">
+ <sub>Figura 5 - Matriz de Oportunidades</sub>
+
+![Matriz de Oportunidades](../assets/oportunidades.jpg)
+
+<sup>Fonte: Material produzido pelos autores (2025)</sup>
+
+</div>
+
+### Oportunidades Identificadas
+
+1. **Trabalhar junto à Renault**
+
+   - Descrição: Contato direto com uma grande empresa do setor automotivo, fortalecendo networking e experiência prática.
+   - Impacto: Muito alto
+   - Probabilidade: 90%
+   - Plano de ação: Manter comunicação ativa com a equipe parceira e buscar alinhamento contínuo.
+
+2. **Geração de base de dados para futuros modelos de IA**
+
+   - Descrição: Dados coletados poderão ser utilizados para treinar modelos futuros, ampliando o valor do projeto.
+   - Impacto: Muito alto
+   - Probabilidade: 70%
+   - Plano de ação: Padronizar a coleta e armazenar dados com metadados ricos para aplicações futuras.
+
+3. **Capacitação em IoT e dados**
+
+   - Descrição: Desenvolvimento de habilidades técnicas práticas com sensores e análise de dados.
+   - Impacto: Alto
+   - Probabilidade: 50%
+   - Plano de ação: Promover experimentação prática e treinamentos técnicos.
+
+4. **Escalabilidade para outros segmentos automotivos**
+
+   - Descrição: A arquitetura da solução pode ser adaptada a outros contextos automotivos além do piloto atual.
+   - Impacto: Alto
+   - Probabilidade: 30%
+   - Plano de ação: Documentar e modularizar a solução para permitir expansão.
+
+5. **Integração com plataformas da Renault**
+   - Descrição: Alinhar a solução com sistemas internos da Renault pode facilitar futuras implementações industriais.
+   - Impacto: Muito alto
+   - Probabilidade: 50%
+   - Plano de ação: Desenvolver comunicação compatível com padrões de integração já utilizados.
+
+### Considerações Finais
+
+&nbsp;&nbsp;&nbsp;A análise evidencia que os riscos críticos estão principalmente relacionados à interferência de ruído e à confiabilidade na coleta de dados, que impactam diretamente a integridade dos testes e a precisão do sistema. Em contrapartida, as oportunidades se concentram no fortalecimento da parceria com a Renault, no desenvolvimento técnico da equipe e na escalabilidade futura da solução.
+
+&nbsp;&nbsp;&nbsp;O monitoramento contínuo dessas variáveis permitirá que a equipe antecipe problemas, execute ações de mitigação com agilidade e maximize os benefícios estratégicos e operacionais do projeto.
 
 ### 3.1.6. Política de Privacidade de acordo com a LGPD (sprint 1)
 
@@ -385,7 +491,6 @@ O diagrama de arquitetura deve:\_
 - _Mostrar atuadores, caso existam na solução, incluindo descrições do que irão acionar (por exemplo, "Ligar motor de irrigação durante x minutos")_
 - _Mostrar o broker MQTT e o dashboard que é a interface do usuário_
 - _Mostrar ligações entre os elementos (com fio ou sem fio) – incluindo conexões com sensores e atuadores, conexão com WiFi, entre outros_
-
 
 ### 3.3.4. Arquitetura do Protótipo(sprint 4)
 
