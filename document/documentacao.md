@@ -657,16 +657,63 @@ A revisão deverá incluir comentários sobre cada ponto levantado, mostrando co
 
 _Nesta seção, detalhe os resultados obtidos com a implementação, de acordo com o disposto nas subseções._
 
-### 3.4.1.Protótipo Inicial do Projeto usando o Simulador Wokwi (sprint 1)
+### 3.4.1.Protótipo Inicial do Projeto usando o Simulador Wokwi
 
-_Preencha aqui o link para o protótipo inicial no Wokwi_
+[**Link protótipo wokwi sprint 1**](https://wokwi.com/projects/445651508462628865) - _Para acessar a versâo mais recente, rode a simulação do wokwi no vscode._
 
-_Abaixo você deve registrar diversas situações de teste, indicando exemplos de leitura (entrada) e escrita (saída) apresentadas pelo seu sistema no simulador. Estes registros serão utilizados para testar seus componentes, portanto, descreva várias situações, incluindo não apenas casos de sucesso, mas também de possíveis falhas nas leituras de entradas e saídas. <br>
-Siga as nomenclaturas e convenções já utilizadas anteriormente, e não se esqueça dos alinhamentos de negócios e experiência do usuário para pensar em situações representativas. Inclua figuras do simulador e descreva os testes realizados para ilustrar o funcionamento do protótipo simulado. A tabela a seguir serve como exemplo._
+<div align="center">
 
-| **#** | **Bloco**                             | **Componente de entrada**    | **Leitura da entrada** | **Componente de saída** | **Leitura da saída**        | **Descrição**                                    |
-| ----- | ------------------------------------- | ---------------------------- | ---------------------- | ----------------------- | --------------------------- | ------------------------------------------------ |
-| 01    | ex. medidor de umidade relativa do ar | ex. “sensor de umidade XPTO” | < 100                  | ex. led amarelo         | piscante em intervalo de 1s | quando a umidade está baixa, o led amarelo pisca |
+  <sub>Figura 5: Protótipo Wokwi sprint 1 </sub>
+
+  <div align="center">
+    <img src="../assets/wokwiSprint1.png" width = "40%">
+  </div>
+
+  <sup>Fonte: Imagem produzida pelos autores(2025)</sup>
+
+</div>
+
+| **#** | **Bloco** | **Componente de entrada** | **Leitura da entrada** | **Componente de saída** | **Leitura da saída** | **Descrição do comportamento observado** |
+|------|------------|----------------------------|------------------------|-------------------------|----------------------|------------------------------------------|
+| 01 | MPU6050 | Aceleração X = 0 g | 0.00 m/s² | LEDs (6 unid.) | ⚫⚫⚫⚫⚫⚫ | Sistema inicial, sem movimento detectado. |
+| 02 | MPU6050 | Aceleração X = 0.1 g | 0.98 m/s² | LEDs | 🟢🟢⚫⚫⚫⚫ | Início de movimento leve, sem vibração relevante. |
+| 03 | MPU6050 | Aceleração X = 0.6 g | 5.88 m/s² | LEDs | 🟢🟢🟡🟡⚫⚫ | Faixa intermediária, sistema estável. |
+| 04 | MPU6050 | Aceleração X = 1.05 g | 10.3 m/s² | LEDs | 🟢🟢🟡🟡🔴🔴 | Aproxima-se do limite de alerta. |
+| 05 | MPU6050 | Aceleração X = 1.35 g | 13.24 m/s² | LEDs | ALERTA (piscando) | Excesso de aceleração — LEDs piscam em todas as cores. |
+| 06 | Potenciômetro (piezo simulado) | Tensão = 0.05 V | Leitura ADC = 60 / 4095 | LCD | “Vibr: NENHUMA” | Ausência total de vibração. |
+| 07 | Potenciômetro | Tensão = 0.88 V | ADC = 1093 | LCD | “Vibr: BAIXA” | Vibrações fracas; sinal analógico detectado. |
+| 08 | Potenciômetro | Tensão = 1.64 V | ADC = 2033 | LCD | “Vibr: MÉDIA” | Vibração moderada; variação crescente. |
+| 09 | Potenciômetro | Tensão = 2.42 V | ADC = 3002 | LCD | “Vibr: ALTA” | Vibração intensa detectada. |
+| 10 | Potenciômetro | Tensão = 3.03 V | ADC = 3763 | LCD | “Vibr: CRÍTICA” | Nível máximo antes da saturação do sensor. |
+| 11 | Potenciômetro | Tensão = 3.30 V | ADC = 4095 | LCD | “CRÍTICA” / ALERTA | Saturação completa, vibração máxima. |
+| 12 | MPU6050 + Potenciômetro | Aceleração X = 2 g / ADC = 4095 | 19.61 m/s² / 3.3 V | LEDs piscando + LCD “CRÍTICA” | Alerta simultâneo de aceleração e vibração. |
+| 13 | MPU6050 | Aceleração X constante = 0.3 g | 2.94 m/s² | LCD | “Vibr: NENHUMA” a “ALTA” | Permite testar faixa completa de vibração mantendo aceleração estável. |
+| 14 | MPU6050 | Aceleração X > 1.3 g | > 13 m/s² | LEDs (todas as cores) | piscando alternadamente | Falha simulada – movimento excessivo. |
+| 15 | Sistema completo | Entradas constantes (x=0.3 g, 1.65 V) | Leitura estável | LEDs e LCD | comportamento contínuo e coerente | Valida estabilidade e ausência de ruído nas leituras. |
+
+
+#### **Resumo do diagrama**
+- **Microcontrolador:** ESP32 DevKitC V4.
+- **Sensores:** MPU6050 (aceleração e giroscópio), potenciômetro simulando sensor piezoelétrico.
+- **Saídas:**
+  - 6 LEDs (verde, amarelo e vermelho) conectados via **74HC595** (registrador de deslocamento).
+  - **LCD 16x2 (I2C)** exibindo mensagens de status.
+- **Resistores:** 6 × 220 Ω em série com cada LED.
+
+
+#### **Lógica implementada no código (sketch.ino)**
+  - O **MPU6050** mede aceleração no eixo X e converte para m/s².
+  - O **potenciômetro (sensor piezo)** gera uma leitura analógica (0–4095), mapeada para tensão e nível de vibração.
+
+  - Faixas de vibração (tensão simulada):
+    - 0–0.5 V → NENHUMA
+    - 0.5–1.2 V → BAIXA
+    - 1.2–2.0 V → MÉDIA
+    - 2.0–2.8 V → ALTA
+    - > 2.8 V → CRÍTICA
+
+- LEDs e LCD refletem em tempo real a condição de aceleração e vibração.
+- Quando a aceleração ou vibração ultrapassam limites críticos, o sistema pisca os LEDs e exibe **“ALERTA!”**.
 
 ### 3.4.2. Protótipo Físico do Projeto (offline) (sprint 2)
 
