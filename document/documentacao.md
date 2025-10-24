@@ -436,18 +436,23 @@ _Nesta seção, detalhe os resultados obtidos com a implementação, de acordo c
 
 </div>
 
-| **#** | **Bloco**                     | **Componente de entrada**       | **Leitura da entrada**                     | **Componente de saída** | **Leitura da saída**                                    | **Descrição** |
-|------:|-------------------------------|----------------------------------|--------------------------------------------|--------------------------|----------------------------------------------------------|----------------|
-| 01 | Sensor de aceleração (MPU6050) | Eixo X (aceleração) | 0.00 m/s² | LEDs indicadores (6 unid.) | Todos desligados (⚫⚫⚫⚫⚫⚫) | Sistema em repouso — sem vibração ou aceleração detectada. |
-| 02 | Sensor de aceleração (MPU6050) | Eixo X = 0.6 g | 5.88 m/s² | LEDs | 🟢🟢🟡🟡⚫⚫ | Faixa de aceleração intermediária; sistema estável, sem alerta. |
-| 03 | Sensor de aceleração (MPU6050) | Eixo X = 1.05 g | 10.30 m/s² | LEDs | 🟢🟢🟡🟡🔴🔴 | Aceleração acima do limite de operação normal; alerta luminoso. |
-| 04 | Sensor de aceleração (MPU6050) | Eixo X = 1.35 g | 13.24 m/s² | LEDs | Piscando em vermelho | Estado de alerta — vibração crítica detectada. |
-| 05 | Sensor piezoelétrico (simulado por potenciômetro) | 0.05 V | ADC = 60 / 4095 | LCD + LEDs | “Vibr: NENHUMA” / 🟢🟢⚫⚫⚫⚫ | Nenhuma vibração perceptível — nível estável. |
-| 06 | Sensor piezoelétrico (potenciômetro) | 1.15 V | ADC = 1425 / 4095 | LCD + LEDs | “Vibr: BAIXA” / 🟢🟢⚫⚫⚫⚫ | Vibração baixa — faixa normal de operação. |
-| 07 | Sensor piezoelétrico (potenciômetro) | 1.64 V | ADC = 2033 / 4095 | LCD + LEDs | “Vibr: MÉDIA” / 🟢🟢⚫⚫⚫⚫ | Vibração moderada — sistema acompanha variação de entrada. |
-| 08 | Sensor piezoelétrico (potenciômetro) | 2.42 V | ADC = 3002 / 4095 | LCD + LEDs | “Vibr: ALTA” / 🟢🟢⚫⚫⚫⚫ | Vibração elevada — indica aumento brusco detectado. |
-| 09 | Sensor piezoelétrico (potenciômetro) | 3.03 V | ADC = 3763 / 4095 | LCD + LEDs | “Vibr: CRÍTICA” / 🟢🟢⚫⚫⚫⚫ | Vibração muito intensa — alerta máximo de intensidade. |
-| 10 | Aceleração + vibração máximas | Aceleração X = 19.61 m/s² / 3.30 V | ADC = 4095 / 4095 | LEDs + LCD | ALERTA! / “Vibr: CRÍTICA” | Situação crítica combinada — sistema em modo de segurança. |
+| **#** | **Bloco** | **Componente de entrada** | **Leitura da entrada** | **Componente de saída** | **Leitura da saída** | **Descrição do comportamento observado** |
+|------|------------|----------------------------|------------------------|-------------------------|----------------------|------------------------------------------|
+| 01 | MPU6050 | Aceleração X = 0 g | 0.00 m/s² | LEDs (6 unid.) | ⚫⚫⚫⚫⚫⚫ | Sistema inicial, sem movimento detectado. |
+| 02 | MPU6050 | Aceleração X = 0.1 g | 0.98 m/s² | LEDs | 🟢🟢⚫⚫⚫⚫ | Início de movimento leve, sem vibração relevante. |
+| 03 | MPU6050 | Aceleração X = 0.6 g | 5.88 m/s² | LEDs | 🟢🟢🟡🟡⚫⚫ | Faixa intermediária, sistema estável. |
+| 04 | MPU6050 | Aceleração X = 1.05 g | 10.3 m/s² | LEDs | 🟢🟢🟡🟡🔴🔴 | Aproxima-se do limite de alerta. |
+| 05 | MPU6050 | Aceleração X = 1.35 g | 13.24 m/s² | LEDs | ALERTA (piscando) | Excesso de aceleração — LEDs piscam em todas as cores. |
+| 06 | Potenciômetro (piezo simulado) | Tensão = 0.05 V | Leitura ADC = 60 / 4095 | LCD | “Vibr: NENHUMA” | Ausência total de vibração. |
+| 07 | Potenciômetro | Tensão = 0.88 V | ADC = 1093 | LCD | “Vibr: BAIXA” | Vibrações fracas; sinal analógico detectado. |
+| 08 | Potenciômetro | Tensão = 1.64 V | ADC = 2033 | LCD | “Vibr: MÉDIA” | Vibração moderada; variação crescente. |
+| 09 | Potenciômetro | Tensão = 2.42 V | ADC = 3002 | LCD | “Vibr: ALTA” | Vibração intensa detectada. |
+| 10 | Potenciômetro | Tensão = 3.03 V | ADC = 3763 | LCD | “Vibr: CRÍTICA” | Nível máximo antes da saturação do sensor. |
+| 11 | Potenciômetro | Tensão = 3.30 V | ADC = 4095 | LCD | “CRÍTICA” / ALERTA | Saturação completa, vibração máxima. |
+| 12 | MPU6050 + Potenciômetro | Aceleração X = 2 g / ADC = 4095 | 19.61 m/s² / 3.3 V | LEDs piscando + LCD “CRÍTICA” | Alerta simultâneo de aceleração e vibração. |
+| 13 | MPU6050 | Aceleração X constante = 0.3 g | 2.94 m/s² | LCD | “Vibr: NENHUMA” a “ALTA” | Permite testar faixa completa de vibração mantendo aceleração estável. |
+| 14 | MPU6050 | Aceleração X > 1.3 g | > 13 m/s² | LEDs (todas as cores) | piscando alternadamente | Falha simulada – movimento excessivo. |
+| 15 | Sistema completo | Entradas constantes (x=0.3 g, 1.65 V) | Leitura estável | LEDs e LCD | comportamento contínuo e coerente | Valida estabilidade e ausência de ruído nas leituras. |
 
 
 #### **Resumo do diagrama**
@@ -458,17 +463,18 @@ _Nesta seção, detalhe os resultados obtidos com a implementação, de acordo c
   - **LCD 16x2 (I2C)** exibindo mensagens de status.
 - **Resistores:** 6 × 220 Ω em série com cada LED.
 
----
 
 #### **Lógica implementada no código (sketch.ino)**
-- O **MPU6050** mede aceleração no eixo X e converte para m/s².
-- O **potenciômetro (sensor piezo)** gera uma leitura analógica (0–4095), mapeada para tensão e nível de vibração.
-- O código classifica vibração em:
-  - NENHUMA (0–0.3 V)
-  - BAIXA (0.8–1.2 V)
-  - MÉDIA (1.5–2.0 V)
-  - ALTA (2.3–2.8 V)
-  - CRÍTICA (≥3.0 V)
+  - O **MPU6050** mede aceleração no eixo X e converte para m/s².
+  - O **potenciômetro (sensor piezo)** gera uma leitura analógica (0–4095), mapeada para tensão e nível de vibração.
+
+  - Faixas de vibração (tensão simulada):
+    - 0–0.5 V → NENHUMA
+    - 0.5–1.2 V → BAIXA
+    - 1.2–2.0 V → MÉDIA
+    - 2.0–2.8 V → ALTA
+    - > 2.8 V → CRÍTICA
+
 - LEDs e LCD refletem em tempo real a condição de aceleração e vibração.
 - Quando a aceleração ou vibração ultrapassam limites críticos, o sistema pisca os LEDs e exibe **“ALERTA!”**.
 
