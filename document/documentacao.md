@@ -24,19 +24,29 @@
 
 # <a name="c1"></a>1. Introdução (sprint 1)
 
-_Apresente de forma sucinta o parceiro de negócio, seu porte, local, área de atuação e posicionamento no mercado. Maiores detalhes deverão ser descritos na seção 4. Descreva resumidamente o problema a ser resolvido (sem ainda mencionar a solução)._
+&emsp;A Renault do Brasil é uma das principais montadoras da América Latina. A empresa têm alta relevância no mercado automobilístico, localizada em São José dos Pinhais, desde 1998, tem como destaques a inovação em tecnologia e o desenvolvimento em mobilidade elétrica.
+O problema a ser solucionado pela equipe é a identificação e processamento de dados Squeak and Rattle–ruído dos componentes e interiores automotivos. Atualmente, a análise depende do comportamento das peças quando estão em movimento ao longo de um período ou o impacto delas com o solo ou outros componentes ao longo do tempo, o que acaba não contemplando todas as condições reais de rodagem. É essencial explorar o desempenho em diferentes tipos de pistas para que os dados coletados representem melhor a performance do veículo.
 
 ## 1.1 Objetivos
 
-_Descreva os objetivos gerais e específicos do seu parceiro de negócios, sem entrar em méritos técnicos ou especificações de tecnologia. Aqui importa o objetivo em si, não os meios para se chegar até lá._
+&emsp;O objetivo fundamental da Renault do Brasil é o desenvolvimento de um sistema capaz de coletar, armazenar e expor dados de aceleração e força em veículos durante os testes, formando uma base de dados para estudos de Squeak and Rattle.
+
+### 1.1.1 Objetivos Específicos:
+
+- **Automatização da coleta de dados:** Ao implementar sensores e o sistema IoT, a coleta de dados se torna automática, contínua e precisa–em diferentes tipos de solo.
+- **Melhoria da precisão das análises Squeak and Rattle:** Com dados completos e realistas, os engenheiros da Renault conseguirão simular ambientes de teste de maneira mais fiel à realidade, identificando com mais facilidade a presença de ruídos e como reduzi-los.
+
+&emsp;Tais objetivos alinham-se à inovação tecnológica, eficácia e qualidade que a Renault do Brasil busca com a prototipagem do projeto.
 
 ## 1.2 Proposta da solução
 
-_Descreva resumidamente sua proposta de solução (em alto nível) e como essa solução pretende resolver o problema, atendendo os objetivos listados na seção anterior._
+&emsp;Nossa proposta consiste no desenvolvimento de um sistema IoT embarcado para monitoramento contínuo de sinais dinâmicos em veículos da Renault, com foco nos testes de Squeak and Rattle. O sistema é projetado para coletar dados em tempo real de aceleração e força em diferentes perfis de pista, utilizando sensores piezoelétricos e acelerômetros conectados a um microcontrolador. Esses dados serão transmitidos via protocolo MQTT para a plataforma Ubidots, onde serão armazenados e organizados em uma base de dados acessível para análises posteriores.
+
+&emsp;A principal vantagem da solução é permitir a geração automatizada de sinais de entrada para testes e-line, com maior precisão e padronização. Isso reduzirá o tempo de análise, aumentará a confiabilidade dos dados e facilitará a integração com metodologias de simulação e inteligência artificial. Com a adoção desse sistema, espera-se uma melhoria significativa na eficiência dos processos de validação da Renault, com menor dependência de medições manuais e maior rastreabilidade dos dados coletados.
 
 ## 1.3 Justificativa
 
-_Faça uma breve defesa de sua proposta de solução, escreva sobre seus potenciais, seus benefícios e como ela se diferencia._
+&emsp;A solução proposta visa resolver a ausência de um sistema padronizado e automatizado para aquisição de dados de squeak and rattle em veículos durante os testes. Ao integrar sensores a um sistema embarcado com conectividade IoT, será possível monitorar variáveis críticas como aceleração e força em tempo real, transmitindo os dados para a plataforma Ubidots. Isso permitirá a detecção antecipada de padrões de ruído, a construção de sinais genéricos para simulações e a redução de tempo e custo nos processos de análise. O sistema também se destaca por sua modularidade e baixo custo, podendo ser facilmente instalado em diferentes veículos e adaptado a múltiplos cenários de teste.
 
 # <a name="c2"></a>2. Metodologia (sprint 3)
 
@@ -48,7 +58,7 @@ _Descreva as etapas da metodologia RM-ODP que foram utilizadas para o desenvolvi
 
 _Link para os templates de negócios: https://drive.google.com/drive/folders/1lTqisJ_gxxtc5J5aXM8ula2kQ4MsII_M?usp=sharing_
 
-### 3.1.1 Contexto da Indústria Sprint 1
+### 3.1.1. Contexto da Indústria (sprint 1)
 
 O setor automotivo brasileiro é marcado por alta competitividade, rápidas transformações tecnológicas e crescente demanda por soluções sustentáveis. Nesse cenário, a Renault do Brasil busca consolidar sua presença e elevar participação em segmentos de maior valor agregado, como SUVs compactos e veículos eletrificados. Inovação, eficiência operacional e capacidade de adaptação às tendências globais são fatores determinantes para a competitividade da marca no país.
 
@@ -77,7 +87,7 @@ O modelo da Renault do Brasil é centrado na produção local e exportação (Co
 
 <div align="center">
 
-<sub>Figura : 5 forças de Porter </sub>
+  <sub>Figura 1 - 5 forças de Porter </sub>
 
   <img src="../assets/fPorter.png">
 
@@ -91,7 +101,7 @@ O modelo da Renault do Brasil é centrado na produção local e exportação (Co
 
 <div align="center">
 
-<sub>Figura : Análise SWOT </sub>
+  <sub>Figura 2 - Análise SWOT </sub>
 
   <img src="../assets/swot.png">
 
@@ -134,14 +144,34 @@ O modelo da Renault do Brasil é centrado na produção local e exportação (Co
 ### 3.1.3. Descrição da Solução a ser Desenvolvida (sprint 1)
 
 #### 3.1.3.1 Qual é o problema a ser resolvido
+&emsp;A Renault enfrenta dificuldades na coleta padronizada de sinais dinâmicos (aceleração e força) durante testes de rodagem, o que limita a precisão das análises e-line e dificulta a identificação de causas de ruídos do tipo squeak and rattle. A ausência de um sistema automatizado gera dependência de medições manuais, baixa rastreabilidade e limitações na reprodutibilidade dos dados.
 
 #### 3.1.3.2 Qual a solução proposta (visão de negócios)
+&emsp;A proposta envolve o desenvolvimento de um dispositivo IoT embarcado de baixo custo, capaz de coletar dados de sensores em tempo real e transmiti-los via MQTT para a plataforma Ubidots. O sistema permitirá a geração de uma base de dados estruturada, com informações confiáveis e organizadas para análises técnicas e simulações futuras. Do ponto de vista de negócio, isso representa ganho de eficiência, redução de custos operacionais e criação de um ativo de dados reutilizável para projetos futuros.
 
 #### 3.1.3.3 Como a solução proposta deverá ser utilizada
+&emsp;O sistema será instalado em um veículo de teste, com sensores conectados a um microcontrolador embarcado. Durante os ensaios, os dados de aceleração e força serão coletados continuamente, processados localmente e enviados via MQTT para a Ubidots. A plataforma armazenará os dados, gerará relatórios e permitirá visualizações em tempo real.
 
 #### 3.1.3.4 Quais os benefícios trazidos pela solução proposta
+  - Redução de custos operacionais com menor necessidade de medições manuais
+  - Aumento da eficiência nas análises de Squeak and Rattle
+  - Maior disponibilidade de dados confiáveis para simulações e IA
+  - Padronização e rastreabilidade dos ensaios
+  - Melhoria na tomada de decisão técnica com base em dados reais
+  - Facilidade de replicação e escalabilidade para outros projetos
 
 #### 3.1.3.5 Qual será o critério de sucesso e qual medida será utilizada para o avaliar
+&emsp;O sucesso será medido pela capacidade do sistema de coletar e transmitir dados com alta integridade, gerar uma base de dados com sessões válidas em diferentes perfis de pista, e permitir a análise técnica dos sinais com qualidade suficiente para uso em simulações.
+
+Indicadores principais:
+  - Taxa de integridade de frames MQTT
+  - Latência média de transmissão
+  - Satisfação da equipe técnica da Renault
+  - Utilização dos dados em relatórios e simulações CAE
+
+Esses indicadores serão monitorados por logs automáticos e validações em campo, garantindo que a solução atenda aos requisitos técnicos e operacionais definidos no projeto.
+
+### 3.1.4. Value Proposition Canvas (sprint 1)
 
 ### 3.1.4. Value Proposition Canvas (sprint 1)
 
@@ -149,7 +179,7 @@ O modelo da Renault do Brasil é centrado na produção local e exportação (Co
 
 <div align="center">
 
-<sub>Figura : Canvas Proposta de valor </sub>
+<sub>Figura 3 - Canvas Proposta de valor </sub>
 
   <img src="../assets/canvas.png">
 
@@ -369,7 +399,16 @@ O modelo da Renault do Brasil é centrado na produção local e exportação (Co
 
 ### 3.1.7. Bill of Material (BOM) (sprint 1)
 
-\_BOM (Bill of Material) pode ser definido como uma lista completa de materiais, que detalha todos os itens necessários para construir, fabricar ou reparar um produto. Deve-se preencher o template fornecido.
+&nbsp; &nbsp; &nbsp; &nbsp;Segundo a Tecnicon (2022), a Bill of Material (BOM), ou Lista de Materiais, pode ser definida como uma lista completa e estruturada que detalha todos os itens necessários para construir, fabricar ou reparar um produto. Essa lista também pode ser chamada de estrutura de produto, lista de componentes de montagem ou receita de produção. A BOM abrange matérias-primas, conjuntos, subconjuntos, peças, componentes e as quantidades necessárias para fabricar um produto.<br>
+&nbsp; &nbsp; &nbsp; &nbsp;De acordo com a mesma fonte, a lista de materiais desempenha um papel fundamental no planejamento e controle da produção, servindo como base para diversos processos empresariais. Ela auxilia as empresas a planejar compras de matérias-primas, estimar custos de material, controlar estoque, rastrear e planejar os requisitos de material, manter registros precisos e garantir a constância do fornecimento, reduzindo o desperdício. Ademais, a BOM encontra amplo uso em departamentos além da fabricação, como engenharia, design, vendas, gerenciamento de materiais e gerenciamento de fábrica (TECNICON, 2022).<br>
+&nbsp; &nbsp; &nbsp; &nbsp;Uma lista de materiais bem estruturada geralmente é hierárquica, com o produto acabado no topo, incluindo códigos de produtos, descrições de peças, quantidades, custos e especificações adicionais. Conforme explicitado pela Tecnicon (2022), uma BOM eficiente deve documentar todos os itens que serão usados na produção, incluindo elementos que podem parecer irrelevantes, como etiquetas, cola, fiação e caixas. Além disso, deve anexar todos os documentos e arquivos importantes para consulta, e levar em consideração quem irá consultar a BOM, incluindo o máximo possível de detalhes para evitar confusões, problemas de qualidade ou atrasos.<br>
+&nbsp; &nbsp; &nbsp; &nbsp;No contexto deste projeto, a BOM apresentada na Figura 4 detalha todos os componentes necessários para a construção do protótipo desenvolvido, incluindo microcontroladores, sensores, dispositivos de comunicação e demais elementos eletrônicos. Esta documentação é essencial para garantir a replicabilidade do projeto, facilitar a gestão de custos e assegurar que todos os componentes necessários estejam disponíveis durante o processo de desenvolvimento e montagem.
+
+<p align = "center"> Figura 4 - Bill of Materials do Projeto</p>
+
+<img src= "../assets/BOM.jpg"></img>
+
+<p align= "center"> Fonte: material produzido pelos autores (2025).</p>
 
 ## 3.2. Domínio de Fundamentos de Experiência de Usuário
 
@@ -404,14 +443,28 @@ _Nesta seção, detalhe a especificação da solução, de acordo com o disposto
 
 ### 3.3.1. Requisitos Funcionais (sprint 1)
 
-_Descreva quais são os requisitos funcionais e sua relação com as demandas e problemas de negócios (visão de funcionalidades). Evolua estes requisitos conforme o desenvolvimento do projeto._
+&emsp; Conforme o Tribunal Regional do Trabalho da 9ª Região, um requisito funcional pode ser entendido como a definição documentada de uma funcionalidade ou comportamento que o sistema deve atender. Esse conceito estabelece o que precisa ser desenvolvido e fornece um foco claro para a equipe responsável pelo projeto(TRIBUNAL REGIONAL DO TRABALHO, [s.d.], Navegação: PDS - OpenUP / Disciplinas do PDS - TRT9).
 
-_Atente-se as regras de negócios. Caso necessário, as aponte nos cenários dos requisitos funcionais._
+&emsp; Dessa forma, os requisitos funcionais consideram as necessidades do usuário, as exigências do negócio e os objetivos da empresa, garantindo que o sistema entregue as funcionalidades essenciais de forma eficaz. No contexto deste projeto, os requisitos funcionais foram definidos para permitir a aquisição de dados de sensores piezoelétricos e acelerômetros, sua transmissão via MQTT, armazenamento local, monitoramento em tempo real e análise por meio de relatórios e gráficos, assegurando rastreabilidade, integridade e gestão dos dispositivos conectados.
 
-| **RF#** | **Descrição**                                                        | **Regra de negócio**                                               |
-| ------- | -------------------------------------------------------------------- | ------------------------------------------------------------------ |
-| RF01    | Ex. O dispositivo deve permitir acionamento por botão liga e desliga | Ex. A solução deve funcionar apenas durante seu uso por operadores |
-| RF02    | Preencha aqui seus requisitos                                        | Preencha aqui as regras de negócio relacionadas                    |
+&emsp; Para garantir que cada requisito funcional seja implementado de acordo com as regras de negócio, cada RF está acompanhado de sua respectiva RN, detalhando restrições ou critérios específicos para seu correto funcionamento. Esses requisitos foram evoluindo ao longo do desenvolvimento do projeto, de forma a priorizar funcionalidades essenciais (MVP) e permitir expansão futura, alinhando-se com as necessidades do parceiro e a visão estratégica do projeto.
+
+| RF | Descrição (Requisito Funcional) | RN (Regra de Negócio) |
+| ----- | ----- | ----- |
+| **RF01** | O sistema deve realizar aquisição de dados de sensores piezoelétricos e acelerômetros em tempo real. | **RN01:** A taxa de amostragem deve ser suficiente para capturar sinais dinâmicos relevantes de Squeak and Rattle (mínimo 1 kHz). |
+| **RF02** | O sistema embarcado deve armazenar temporariamente os dados coletados em memória local (ex: SD card) antes da transmissão. | **RN02:** Em caso de falha na comunicação IoT, os dados devem ser preservados localmente até o reestabelecimento da conexão. |
+| **RF03** | O sistema deve transmitir os dados coletados via protocolo MQTT para a plataforma. | **RN03:** A comunicação deve seguir o padrão MQTT, com autenticação e integridade dos pacotes. |
+| **RF04** | O sistema deve permitir monitoramento em tempo real das medições através da plataforma de visualização. | **RN04:** A plataforma deve atualizar os dados em intervalos de até 1 segundo. |
+| **RF05** | O sistema deve gerar e armazenar automaticamente uma base de dados de medições (A x t e F x t), organizada por teste e perfil de pista. | **RN05:** Cada sessão de teste deve conter metadados obrigatórios (data, local, tipo de pista, veículo e sensor). |
+| **RF06** | O sistema deve permitir a seleção do tipo de teste e perfil de pista antes do início da aquisição. | **RN06:** Alterações de parâmetros só podem ser feitas antes do início do teste e por usuários autorizados do dispositivo. |
+| **RF07** | O sistema deve validar e registrar os dados recebidos garantindo sua integridade e rastreabilidade. | **RN07:** Todo dado armazenado deve conter checksum ou assinatura digital. |
+| **RF08** | A plataforma deve permitir a exportação dos dados para análise externa. | **RN08:** A exportação de dados só pode ser realizada durante a sessão ativa do sistema embarcado, utilizando dispositivos previamente autorizados (sem necessidade de cadastro de usuários). |
+| **RF09** | O sistema deve apresentar relatórios e gráficos básicos de aceleração e força ao longo do tempo. | **RN09:** As visualizações devem exibir unidades padronizadas (m/s² e N). |
+| **RF10** | O sistema deve registrar logs de operação (início/fim de teste, erros, falhas de conexão). | **RN10:** Logs devem ser mantidos por no mínimo 6 meses. |
+| **RF11** | O sistema deve permitir a configuração remota de parâmetros de aquisição (faixa de leitura, frequência, tipo de pista). | **RN11:** Alterações de parâmetros só podem ser feitas antes do início do teste. |
+| **RF12** | O sistema deve ser compatível com diferentes sensores piezoelétricos e acelerômetros comerciais. | **RN12:** O sistema deve seguir padrões elétricos e de comunicação compatíveis com sensores comerciais. |
+| **RF13** | O sistema deve permitir identificação única de cada dispositivo conectado à plataforma. | **RN13:** Cada dispositivo deve possuir uma chave única de identificação para comunicação segura e rastreável via MQTT. |
+| **RF14** | O sistema deve permitir a definição e gerenciamento de devices dentro da plataforma. | **RN14:** O usuário deve conseguir cadastrar, renomear e desativar devices na plataforma de forma intuitiva e segura. |
 
 ### 3.3.2. Requisitos Não Funcionais (sprint 2)
 
@@ -518,4 +571,8 @@ _Escreva, de forma resumida, sobre os principais resultados do seu projeto e fa�
 
 ## <a name="c5"></a>5. Referências
 
+TRIBUNAL REGIONAL DO TRABALHO (9. Região). PDS – Processo de Desenvolvimento de Software do TRT 9ª Região. Curitiba: Secretaria de Tecnologia da Informação (STI), [s.d.]. Disponível em: https://www.trt9.jus.br/pds/index.htm. Acesso em: 22 out. 2025.
+
 OSTERWALDER, Alexander; PIGNEUR, Yves; SMITH, Alan. Value proposition design: how to create products and services customers want. Hoboken, NJ: John Wiley & Sons, 2014\.
+
+TECNICON. **O que é Bill of Materials (BOM), para que serve e como usar na manufatura**. Tecnicon Blog, 14 out. 2022. Disponível em: https://www.tecnicon.com.br/blog/534-O_que_e_Bill_of_Materials_BOM_para_que_serve_e_como_usar_na_manufatura. Acesso em: 23 out. 2025.
