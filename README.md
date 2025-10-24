@@ -6,9 +6,9 @@
 
 <br>
 
-# Nome do projeto
+# RenaIOT
 
-## Skiwd
+## Skwid
 
 ## 👨‍🎓 Integrantes:
 - <a href="https://www.linkedin.com/in/diegofigueiredos/">Diego Figueiredo </a>
@@ -31,7 +31,7 @@
 
 ## 📜 Descrição
 
-O projeto **Skiwd** tem como objetivo desenvolver um **protótipo IoT** voltado à coleta e análise de dados de **Squeak and Rattle** em veículos automotivos.
+O projeto **RenaIOT** tem como objetivo desenvolver um **protótipo IoT** voltado à coleta e análise de dados de **Squeak and Rattle** em veículos automotivos.
 
 A proposta consiste em integrar **sensores piezoelétricos e acelerômetros** a um sistema embarcado baseado em **Arduino**, capaz de transmitir os dados via **protocolo MQTT** para uma **plataforma em nuvem**. Essa arquitetura assegura confiabilidade, rastreabilidade e integridade nas medições realizadas durante os testes.
 
@@ -61,16 +61,16 @@ Posicione aqui um link para o Manual de Instruções. (Link do Template: https:/
 
 ## 🗃 Histórico de lançamentos
 
-* 0.5.0 - XX/XX/2023
+* 0.5.0 - XX/XX/2025
     *
-* 0.4.0 - XX/XX/2023
+* 0.4.0 - XX/XX/2025
     *
-* 0.3.0 - XX/XX/2023
+* 0.3.0 - XX/XX/2025
     *
-* 0.2.0 - XX/XX/2023
+* 0.2.0 - XX/XX/2025
     *
-* 0.1.0 - XX/XX/2023
+* 0.1.0 - 24/10/2025 - Primeiro prototipo usando simulaçâo
     *
 
 ## 📋 Licença/License
-<img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/cc.svg?ref=chooser-v1"><img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/by.svg?ref=chooser-v1"><p xmlns:cc="http://creativecommons.org/ns#" xmlns:dct="http://purl.org/dc/terms/"><a property="dct:title" rel="cc:attributionURL" href="https://github.com/Inteli-College/2025-2B-T15-IN04-G04">SKIWD</a> by Inteli, Yuri Boczar, Messias Olivindo, Henrique Diniz, Antonio André, Diego Fiqueiredo, Breno Silva e Reimar Filho is licensed under <a href="http://creativecommons.org/licenses/by/4.0/?ref=chooser-v1" target="_blank" rel="license noopener noreferrer" style="display:inline-block;">Attribution 4.0 International</a>.</p>
+<img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/cc.svg?ref=chooser-v1"><img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/by.svg?ref=chooser-v1"><p xmlns:cc="http://creativecommons.org/ns#" xmlns:dct="http://purl.org/dc/terms/"><a property="dct:title" rel="cc:attributionURL" href="https://github.com/Inteli-College/2025-2B-T15-IN04-G04">Skwid</a> by Inteli, Yuri Boczar, Messias Olivindo, Henrique Diniz, Antonio André, Diego Fiqueiredo, Breno Silva e Reimar Filho is licensed under <a href="http://creativecommons.org/licenses/by/4.0/?ref=chooser-v1" target="_blank" rel="license noopener noreferrer" style="display:inline-block;">Attribution 4.0 International</a>.</p>
