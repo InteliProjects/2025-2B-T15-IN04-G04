@@ -602,12 +602,22 @@ _Nesta seção, detalhe a especificação da solução, de acordo com o disposto
 
 ### 3.3.2. Requisitos Não Funcionais (sprint 2)
 
-_Descreva quais são os requisitos não funcionais e sua relação com aspectos de qualidade seguindo a norma ISO25010 (visão de aspectos de qualidade). Evolua estes requisitos conforme o desenvolvimento do projeto._
+&emsp; Os requisitos não funcionais orientam a qualidade do sistema, garantindo confiabilidade, eficiência, segurança, usabilidade e outras propriedades essenciais para o correto funcionamento da solução IoT. No contexto deste projeto, os RNFs foram definidos com base na norma ISO/IEC 25010 (ISO25000, 2025), priorizando atributos que asseguram performance adequada na aquisição/transmissão de dados sensoriais, segurança no acesso à plataforma e disponibilidade contínua para testes de campo.
 
-| **RNF#** | **Descrição**                                             | **Aspecto de qualidade**             |
-| -------- | --------------------------------------------------------- | ------------------------------------ |
-| RNF01    | Ex. O painel dashboard deve estar disponível 99% do tempo | Ex. Disponibilidade                  |
-| RNF02    | Preencha aqui seus requisitos                             | Preencha aqui o aspecto de qualidade |
+&emsp; À medida que o desenvolvimento evolui do MVP para versões futuras, esses critérios de qualidade devem ser ampliados — incluindo maior robustez, automação e escalabilidade para cenários reais de uso automotivo.
+
+| RNF\# | Descrição | Aspecto de Qualidade |
+| ----- | ----- | ----- |
+| RNF01 | O sistema deve garantir 99% de disponibilidade durante janelas de teste e monitoramento. | Disponibilidade  |
+| RNF02 | O tempo de envio dos dados do sensor ao servidor deve ter latência ≤ 200 ms em ambiente de testes controlado. | Eficiência de Desempenho  |
+| RNF03 | O protótipo deve armazenar dados localmente em caso de perda de conexão e reenviar ao restabelecer o link. | Tolerância a Falhas |
+| RNF04 | A aplicação deve utilizar autenticação via token para publicar dados no broker MQTT. | Controle de Acesso |
+| RNF05 | Os dados transmitidos devem ser enviados em formato padronizado, garantindo interoperabilidade com diferentes plataformas. | Compatibilidade |
+| RNF06 | O sistema deve ser capaz de escalar para múltiplos dispositivos IoT transmitindo dados simultaneamente. | Escalabilidade  |
+| RNF07 | A interface de visualização deve proporcionar leitura clara dos dados | Usabilidade |
+| RNF08 | O software embarcado deve ser modular, permitindo atualizações sem necessidade de reprogramar toda a solução. | Manutenibilidade |
+| RNF09 | O sistema deve assegurar a integridade dos dados, evitando perdas ou duplicações durante a transmissão e armazenamento. | Integridade da Informação |
+| RNF10 | A solução deve suportar operação contínua em testes de rodagem, sem superaquecimento ou travamentos. | Maturidade Operacional |
 
 ### 3.3.3. Arquitetura da Solução (sprint 3)
 
@@ -763,3 +773,5 @@ ROTHER, Mike; SHOOK, John. Aprendendo a Enxergar: mapeando o fluxo de valor para
 TECNICON. **O que é Bill of Materials (BOM), para que serve e como usar na manufatura**. Tecnicon Blog, 14 out. 2022. Disponível em: https://www.tecnicon.com.br/blog/534-O_que_e_Bill_of_Materials_BOM_para_que_serve_e_como_usar_na_manufatura. Acesso em: 23 out. 2025.
 
 PORTER, Michael E. Competitive Strategy: Techniques for Analyzing Industries and Competitors. New York: Free Press, 1980.
+
+ISO25000. ISO/IEC 25010 - System and Software Quality Models. Disponível em: https://iso25000.com/index.php/en/iso-25000-standards/iso-25010. Acesso em: 27 out. 2025.
