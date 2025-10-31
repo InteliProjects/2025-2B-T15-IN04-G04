@@ -557,13 +557,10 @@ Essas três personas, o piloto prático e detalhista (Carlos), o motorista que b
 
 ### 3.2.2. Jornada do Usuário e Storyboard (sprint 2)
 
-_Coloque aqui seu Mapa de Jornada do Usuário:_
-
-- _Ferramenta visual da sequência de interações do usuário._
-- _Retrata sentimentos, obstáculos e satisfação ao longo de um processo._
-- _Identifica oportunidades de melhoria na experiência._
-- _Fazer pelo menos um mapa de jornada do usuário_
-
+<p align="center"> Figura 10 - Jornada de Usuário do Analista de Dados </p>
+<img src="../assets/analiste.jpg" alt="jornada do analista"/>
+<p align="center">Fonte: Material produzido pelos autores (2025)
+</p>
 _Coloque aqui seu Storyboard:_
 
 - _Ilustração sequencial da interação do usuário com a solução._
