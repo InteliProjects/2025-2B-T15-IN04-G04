@@ -1,7 +1,10 @@
+#include <Arduino.h>
 #include <Adafruit_MPU6050.h>
 #include <Adafruit_Sensor.h>
 #include <Wire.h>
 #include <LiquidCrystal_I2C.h>
+
+#include "mqtt.h"
 
 // ===== CONFIGURAÇÃO I2C =====
 // Usar pinos customizados para o barramento I2C
@@ -158,6 +161,9 @@ void lerPiezoeletrico() {
 void setup(void) {
   Serial.begin(115200);
 
+  iniciarWiFi(); // Rede WIFI   
+  iniciarMQTT(); //  Conexão MQTT
+
   // ===== INICIALIZAR BARRAMENTO I2C =====
   // Usar pinos customizados (SDA=16, SCL=15)
   Wire.begin(SDA_PIN, SCL_PIN);
@@ -187,7 +193,7 @@ void setup(void) {
 
   Serial.println("MPU6050 conectado com sucesso!");
 
-  mpu.setAccelerometerRange(MPU6050_RANGE_8_G);
+  mpu.setAccelerometerRange(MPU6050_RANGE_4_G);
   mpu.setFilterBandwidth(MPU6050_BAND_21_HZ);
 
   // Mensagem de inicialização no LCD
@@ -200,49 +206,38 @@ void setup(void) {
 }
 
 void loop() {
-  sensors_event_t accel, gyro, temp;
+   sensors_event_t accel, gyro, temp;
   mpu.getEvent(&accel, &gyro, &temp);
 
-  // Usar apenas aceleração no eixo X (horizontal)
   float aceleracaoX = abs(accel.acceleration.x);
-
-  // Atualizar LEDs em tempo real usando a classe
   gerenciadorLEDs.atualizar(aceleracaoX);
 
-  // Monitor serial - MPU6050
-  Serial.print("Aceleração X: ");
-  Serial.print(aceleracaoX, 2);
-  Serial.print(" m/s² | Status LEDs: ");
-  
-  // Usar o método da classe para obter o status
-  Serial.println(gerenciadorLEDs.obterStatus(aceleracaoX));
-
-  // Ler e exibir dados do piezoelétrico simulado
-  lerPiezoeletrico();
-
-  // Ler o potenciômetro (piezo simulado)
+  // Ler piezo
   int leituraPiezo = analogRead(PIN_PIEZO);
-
-  // Atualizar LCD com dados da aceleração e vibração
-  lcd.clear();
-  lcd.setCursor(0, 0);
-  lcd.print("Acel: ");
-  lcd.print(aceleracaoX, 1);
-  lcd.print(" m/s2");
-
-  lcd.setCursor(0, 1);
-  lcd.print("Vibr: ");
+  
+  // Determinar nível de vibração
+  String nivelVibracao;
   if (leituraPiezo < PIEZO_BAIXO) {
-    lcd.print("NENHUMA");
+    nivelVibracao = "NENHUMA";
   } else if (leituraPiezo < PIEZO_MEDIO) {
-    lcd.print("BAIXA");
+    nivelVibracao = "BAIXA";
   } else if (leituraPiezo < PIEZO_ALTO) {
-    lcd.print("MEDIA");
+    nivelVibracao = "MEDIA";
   } else if (leituraPiezo < PIEZO_CRITICO) {
-    lcd.print("ALTA");
+    nivelVibracao = "ALTA";
   } else {
-    lcd.print("CRITICA");
+    nivelVibracao = "CRITICA";
   }
 
-  delay(500);  // Atualização rápida (10 vezes por segundo)
+  // Atualizar LCD
+  lcd.clear();
+  lcd.setCursor(0,0);
+  lcd.print("Acel: "); lcd.print(aceleracaoX,1); lcd.print(" m/s2");
+  lcd.setCursor(0,1);
+  lcd.print("Vibr: "); lcd.print(nivelVibracao);
+
+  // ===== Enviar dados para MQTT =====
+  enviarDadosMQTT(aceleracaoX, leituraPiezo, nivelVibracao);
+
+  delay(500); // Atualiza 2x por segundo
 }
