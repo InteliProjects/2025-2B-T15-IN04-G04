@@ -557,12 +557,29 @@ Essas três personas, o piloto prático e detalhista (Carlos), o motorista que b
 
 ### 3.2.2. Jornada do Usuário e Storyboard (sprint 2)
 
-_Coloque aqui seu Mapa de Jornada do Usuário:_
+&emsp; Para garantir que um sistema IoT resolva problemas reais e seja verdadeiramente intuitivo, a análise da experiência do usuário é fundamental. Deve-se focar na funcionalidade técnica e se concentrar em como o produto se encaixa no cotidiano do público. Nesta sprint, duas ferramentas foram aplicadas para traduzir a pesquisa em design: a Jornada do Usuário e o Storyboard.
 
-- _Ferramenta visual da sequência de interações do usuário._
-- _Retrata sentimentos, obstáculos e satisfação ao longo de um processo._
-- _Identifica oportunidades de melhoria na experiência._
-- _Fazer pelo menos um mapa de jornada do usuário_
+#### 3.2.2.1 Jornada do Usuários
+
+&emsp; A Jornada do Usuário funciona como um diagnóstico da persona da solução IoT (GIBBONS, 2018). Ela visualiza, de forma cronológica, a experiência completa de uma persona ao interagir com o sistema para atingir um objetivo específico. Mapeando as fases, ações, pensamentos, emoções e pontos de contato, a jornada expõe os "vales" da experiência — os pontos de fricção e as dores que precisam ser solucionados, garantindo que o design seja focado em resolver os problemas corretos.
+
+##### 3.2.2.1.1. Jornada de Carlos Montan - Piloto de teste
+
+&emsp; No que diz respeito à persona do piloto de teste, Carlos Montan, foi realizada uma análise de sua jornada de trabalho na figura X. O mapeamento, estruturado em cinco fases, inicia com o modo de trabalho atual para entender seus sentimentos, pensamentos e as ferramentas analógicas utilizadas. Esta análise expõe as dores e oportunidades do processo manual e na Fase 5, demonstra como a inserção da solução IoT transforma a experiência de Carlos, demonstrando como o projeto será utilizado por ele.
+
+<div align="center">
+<sup>Figura X: Jornada de usuário - Carlos Montan</sup>
+<img src="../assets/jornada_carlos.png">
+<sub>Fonte: Material produzido pelos autores</sub>
+</div>
+
+&emsp; A análise da jornada de Carlos Montan, detalhada na Figura X, revela uma narrativa de cinco fases que expõe as limitações do seu processo de trabalho atual e valida a introdução da solução IoT.
+
+&emsp; Inicialmente, nas fases de Planejamento e Escolha de Dados, Carlos apresenta sentimentos de neutralidade e reflexão. Suas ações são focadas na organização: ele utiliza sua agenda digital para o cronograma e uma prancheta de informações para definir os parâmetros do teste. A jornada progride para a Fase 3 (Realização), onde ele se sente ligeiramente satisfeito por executar o plano. Contudo, é aqui que o principal ponto de interação, uma planilha no papel, e seu pensamento ("Vou anotar somente nos momentos necessários") introduzem a falha crucial do processo: a coleta de dados depende de sua percepção manual e limitada.
+
+&emsp; Este método analógico leva diretamente ao ponto mais baixo da experiência, o vale emocional na Fase 4 (Verificação). Ao tentar digitalizar e analisar os dados em seu computador, Carlos sente-se frustrado ao constatar que o esforço foi em vão e que os dados obtidos são imprecisos, pois dependiam da falha "percepção humana". Este momento de frustração é o principal insight da jornada.
+
+&emsp; O final da jornada (Fase 5) demonstra a resolução completa deste problema, representando o pico de satisfação do piloto. Ao utilizar o dispositivo IoT e o computador com a nova solução, suas ações são focadas na análise, e não mais na coleta manual. Seus pensamentos ("Consigo visualizar totalmente os dados", "Meus testes agora são mais efetivos") confirmam o sucesso da nova abordagem. As "Oportunidades" identificadas, como "Automatizar a aferição", são, portanto, a resposta direta à necessidade de confiabilidade que Carlos demonstrou em sua jornada.
 
 _Coloque aqui seu Storyboard:_
 
