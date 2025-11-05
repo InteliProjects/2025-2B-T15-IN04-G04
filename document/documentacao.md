@@ -556,13 +556,144 @@ Essas três personas, o piloto prático e detalhista (Carlos), o motorista que b
 
 
 ### 3.2.2. Jornada do Usuário e Storyboard (sprint 2)
+### Jornada de Usúario  do Lemuel Bacco – Analista de Dados (Antes da Solução)
+<p align="center"> Figura 10 - Jornada de usuário do analista de dados antes da solução </p>
+<img src="../assets/antesANA.jpg" alt="jornada do analista"/>
+<p align="center">Fonte: Material produzido pelos autores (2025)
+</p>
 
-_Coloque aqui seu Mapa de Jornada do Usuário:_
 
-- _Ferramenta visual da sequência de interações do usuário._
-- _Retrata sentimentos, obstáculos e satisfação ao longo de um processo._
-- _Identifica oportunidades de melhoria na experiência._
-- _Fazer pelo menos um mapa de jornada do usuário_
+#### Expectativas  
+Lemuel espera que os testes de Squeak and Rattle permitam identificar com precisão os pontos do veículo que geram ruídos e vibrações indesejadas. Sem o apoio de soluções tecnológicas avançadas, ele deseja que o processo seja conduzido com organização e atenção aos detalhes, mesmo que isso exija mais tempo e esforço manual. Seu objetivo é garantir que os dados coletados sejam úteis para orientar ajustes no projeto do veículo.
+
+---
+
+#### Fase 1: Definição do teste e escolha dos sensores
+Atividades: Define os objetivos do teste, escolhe manualmente os sensores e equipamentos, além de organizar o cronograma com a equipe
+
+Necessidades: Ter clareza sobre os pontos críticos a serem avaliados, garantir que os sensores estejam corretamente posicionados e alinhar expectativas com os engenheiros
+
+Emoções: Foco e responsabilidade ao preparar o teste e leve ansiedade por depender de processos manuais
+
+Oportunidades: Criar checklists físicos de preparação e padronizar o plano de teste para facilitar a execução
+
+
+---
+
+#### Fase 2: Escolha dos dados para análise  
+Atividades: Seleciona variáveis relevantes como velocidade, força, etc. Define manualmente os parâmetros de coleta
+
+Necessidades: Saber quais dados realmente indicam falhas, evitar excesso de informações irrelevantes e garantir que os registros sejam feitos corretamente
+
+Emoções: Atenção aos detalhes e preocupação com possíveis erros humanos
+
+Oportunidades: Criar formulários de apoio para seleção de variáveis e registrar boas práticas com base em testes anteriores
+
+---
+
+#### Fase 3: Execução do teste  
+Atividades: Realiza o teste em ambiente controlado, monitora os sensores com ferramentas convencionais e coleta dados manualmente
+
+Necessidades: Garantir que os dados sejam captados sem interferências, manter a estabilidade dos equipamentos e seguir o protocolo de segurança
+
+Emoções: Concentração total durante o teste e tensão ao depender da precisão humana
+
+Oportunidades: Treinar operadores para reduzir falhas e documentar o ambiente e as condições do teste com mais rigor
+
+
+---
+
+#### Fase 4: Verificação dos dados  
+Atividades: Analisa os dados coletados, identifica inconsistências ou ruídos externos e valida os registros com apoio da equipe
+
+Necessidades: Ter critérios claros de verificação, saber distinguir ruídos reais de interferências e garantir que os dados sejam confiáveis
+
+Emoções: Postura crítica e analítica; Cansaço por realizar validações manuais
+
+Oportunidades: Criar planilhas padronizadas para verificação e desenvolver protocolos de validação colaborativa
+
+---
+
+####  Fase 5: Uso da solução IoT  
+Atividades: Compila os dados em relatórios, compartilha os achados com a equipe técnica e sugere ajustes no projeto com base nos resultados
+
+Necessidades: Apresentar os dados de forma clara e objetiva, garantir que os relatórios sejam compreendidos por todos e manter rastreabilidade dos testes
+
+Emoções: Satisfação ao ver os dados gerarem impacto e orgulho por contribuir com melhorias mesmo sem tecnologia avançada
+
+Oportunidades: Criar modelos simples de relatório e promover reuniões de alinhamento com foco nos dados coletados
+
+
+---
+
+### Jornada de Usúario  do Lemuel Bacco – Analista de Dados (Depois da Solução)
+
+<p align="center"> Figura 10 - Jornada de usuário do analista de dados depois da solução </p>
+<img src="../assets/depoisANA.jpg" alt="jornada do analista"/>
+<p align="center">Fonte: Material produzido pelos autores (2025)
+</p>
+
+
+
+#### Expectativas  
+Lemuel espera que os testes de Squeak and Rattle permitam identificar com precisão os pontos do veículo que geram ruídos e vibrações indesejadas. Ele deseja que os dados coletados sejam confiáveis e que a análise seja rápida e intuitiva, permitindo à equipe técnica tomar decisões assertivas sem depender de interpretações complexas. O Lemuel acredita que o uso de soluções iot pode acelerar esse processo e garantir mais segurança e conforto ao usuário final.
+
+---
+
+#### Fase 1: Definição das metas para o teste 
+Atividades: Define os objetivos do teste; seleciona sensores e sistemas de aquisição; elabora o plano de execução com a equipe técnica.
+
+Necessidades: Ter clareza sobre os pontos críticos a serem avaliados; garantir que os sensores estejam corretamente posicionados; alinhar expectativas com os engenheiros.
+
+Emoções: Foco e responsabilidade ao preparar o teste; leve ansiedade por querer que tudo funcione como planejado.  
+
+Oportunidades: Criar checklists de preparação; oferecer simulações prévias para validar o plano de teste.
+
+---
+
+#### Fase 2: Escolha dos dados para análise  
+Atividades: Seleciona variáveis relevantes como velocidade, aceleração e força; configura os parâmetros de coleta.  
+
+Necessidades: Saber quais dados realmente indicam falhas; evitar excesso de informações irrelevantes; garantir que o sistema registre os dados certos.  
+
+Emoções: Atenção aos detalhes; curiosidade para entender o comportamento do veículo.  
+
+Oportunidades: Criar filtros automáticos para destacar dados críticos; oferecer sugestões de variáveis com base em testes anteriores.
+
+---
+
+#### Fase 3: Realização do teste e captura de dados 
+Atividades: Realiza o teste em ambiente controlado; monitora os sensores em tempo real; coleta dados de velocidade, força, aceleraçãp, etc.  
+
+Necessidades: Garantir que os dados sejam captados sem interferências; manter a estabilidade dos equipamentos; seguir o protocolo de segurança.  
+
+Emoções: Concentração total durante o teste; leve tensão ao esperar os primeiros resultados.  
+
+Oportunidades: Implementar alertas em tempo real para falhas de sensores; registrar automaticamente as condições do ambiente durante o teste.
+
+---
+
+#### Fase 4: Verificação dos dados  
+Atividades: Analisa os dados coletados; identifica inconsistências ou ruídos externos; valida a integridade dos registros.  
+
+Necessidades: Ter critérios claros de verificação; saber distinguir ruídos reais de interferências; garantir que os dados sejam confiáveis.  
+
+Emoções: Postura crítica e analítica; satisfação ao encontrar dados limpos e úteis.  
+
+Oportunidades: Criar relatórios automáticos de validação; destacar visualmente os pontos de falha detectados.
+
+---
+
+####  Fase 5: Uso da solução IoT  
+Atividades: Aplica ferramentas IoT para visualizar os dados; compartilha insights com a equipe; propõe ajustes no projeto do veículo.  
+
+Necessidades: Ter acesso a dashboards intuitivos; integrar os dados com o sistema de engenharia; garantir segurança e rastreabilidade das informações.  
+
+Emoções: Confiança ao ver os dados se transformarem em decisões; entusiasmo por contribuir com melhorias reais no produto.  
+
+Oportunidades: Criar modelos preditivos com base nos testes; integrar os insights com o ciclo de desenvolvimento do veículo.
+
+---
 
 _Coloque aqui seu Storyboard:_
 
