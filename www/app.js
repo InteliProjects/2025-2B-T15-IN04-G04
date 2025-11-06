@@ -1,13 +1,13 @@
 async function sendTrackType(trackType) {
   try {
     const device = await navigator.bluetooth.requestDevice({
-      filters: [{ name: 'ESP32-Pista' }],
-      optionalServices: ['12345678-1234-5678-1234-56789abcdef0']
+      filters: [{ name: 'ESP32-CarSensor' }],
+      optionalServices: ['181A']
     });
 
     const server = await device.gatt.connect();
-    const service = await server.getPrimaryService('12345678-1234-5678-1234-56789abcdef0');
-    const characteristic = await service.getCharacteristic('abcdefab-1234-5678-1234-56789abcdef1');
+    const service = await server.getPrimaryService('181A');
+    const characteristic = await service.getCharacteristic('2A57');
 
     const encoder = new TextEncoder();
     await characteristic.writeValue(encoder.encode(trackType));
