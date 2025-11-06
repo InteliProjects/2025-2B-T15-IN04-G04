@@ -702,6 +702,30 @@ _Coloque aqui seu Storyboard:_
 - _Destaca pontos de atrito ou oportunidades na experiência._
 - _Criar ao menos um storyboard._
 
+#### 3.2.2.2 Storyboards
+
+&emsp; Complementar à jornada, o Storyboard foca em visualizar o *contexto* de uso através de uma narrativa (DAM, 2019). Como uma história em quadrinhos, ele ilustra o cenário, o gatilho (a necessidade do usuário) e a sequência de interações para resolver um problema. Essa técnica torna a interação, muitas vezes abstrata no IoT, em algo concreto, permitindo que a equipe visualize *como* a solução funcionará no mundo real e alinhe a visão do produto antes do desenvolvimento.
+
+##### 3.2.2.2.1. Storyboard - Piloto de teste
+
+&emsp;O storyboard a seguir (Figura X) ilustra como o piloto de teste, Carlos Montan, interage com a solução IoT durante um cenário real de pista:
+
+<div align="center"> <sup>Figura X: Storyboard - piloto de teste</sup> <img src="../assets/storyboard_piloto.png"> <sup>Fonte: Material produzido pelos autores (2025)</sup> </div>
+
+&emsp; O storyboard de Carlos Montan inicia com o motorista posicionado na pista, dentro do automóvel de teste. O quadro foca em suas ações preparatórias, como o ajuste do cinto e a observação da pista. A sua expressão de "foco total" ilustra seu estado mental, indicando que a decisão de iniciar o teste já foi tomada. Esta cena serve como o início do uso do sistema IoT, fazendo a transição suave para a ativação do sistema no próximo quadro.
+
+&emsp; Dando sequência, o segundo quadro foca na reação do sistema. A cena muda para um close no painel, destacando o ambiente digital. A tela do dispositivo é ativada, indicando o seu pleno funcionamento. Este passo confirma para Carlos que a ferramenta está operacional, fazendo a transição da preparação humana (quadro 1) para a prontidão da tecnologia (quadro 2).
+
+&emsp; O terceiro quadro detalha o início dos sensores posicionados no carro, demonstrando os diferentes locais onde essas ferramentas estão dispostas no automóvel. Durante esse processo, o sistema é inicializado e "sincroniza os dados de vibração e aceleração", indicando que as métricas aferidas serão guardadas de forma centralizada. Esta transição, que foca na prontidão da máquina, prepara o cenário para o início efetivo do teste no próximo quadro.
+
+&emsp; O quarto quadro marca o início da fase de execução do teste. A cena foca na interação de Carlos com o computador, que exibe a interface de monitoramento, enquanto o veículo já está posicionado na pista. A legenda "O teste começa" demonstra o início da corrida de teste com o preparo finalizado. O sistema IoT, pronto para registrar os dados, passa do estado de preparação do automóvel para a coleta ativa, iniciando o monitoramento do desempenho em tempo real.
+
+&emsp; O quinto quadro foca na ação principal, juntando as ações do usuário e do sistema. A cena representa o piloto dirigindo o carro, mostrando o veículo em movimento na pista de testes. A ação de Carlos é "pilotar o veículo em diferentes condições", simulando corridas que ocorreriam com os clientes. Enquanto ele se concentra no circuito, a legenda informa o funcionamento do sistema. Este quadro representa o funcionamento do sistema de acordo com as ações do motorista, onde a direção humana e a coleta de dados da máquina ocorrem simultaneamente, validando o propósito dos quadros de preparação anteriores.
+
+&emsp; O sexto quadro conclui a corrida de teste, mudando o foco da pilotagem para o resultado da coleta de dados. A cena retorna para o sistema IoT, apresentando a plataforma web onde os dados agora são visualizados. Este quadro não ilustra uma nova ação de Carlos, mas sim o resultado obtido pelo sistema a partir da corrida que o motorista concluiu. A legenda detalha o processo ("dados são coletados e enviados ao banco de dados") e apresenta o resultado ("disponibilizados na plataforma web para análise"). Esta cena encerra a narrativa do storyboard, confirmando o sucesso da coleta automatizada e servindo como transição para a etapa de verificação, que é o pico de satisfação na jornada do usuário.
+
+&emsp; Portanto, a narrativa visual do storyboard cumpre o objetivo de demonstrar a aplicação prática da solução. A sequência de etapas é lógica e fluida, guiando o observador desde o contexto inicial de preparação (o ambiente da pista e do carro) até o resultado final na plataforma digital. As transições entre os quadros são claras, alternando o foco between as ações do usuário (preparar, pilotar) e as reações do sistema (ativação da tela, coleta de dados). O detalhamento foca na parte principal de cada interação, demonstrando como o fluxo proposto elimina as dores do piloto de teste antes da implementação do dispositivo e melhora sua experiência com um processo automatizado de coleta de dados.
+
 ## 3.3. Solução Técnica
 
 _Nesta seção, detalhe a especificação da solução, de acordo com o disposto nas subseções._
@@ -892,6 +916,8 @@ Também inclua figuras da versão final do protótipo físico e dashboards, alé
 _Escreva, de forma resumida, sobre os principais resultados do seu projeto e faça recomendações formais ao seu parceiro de projeto em relação ao uso dessa solução. Você pode aproveitar este espaço para comentar sobre possíveis materiais extras._
 
 ## <a name="c5"></a>5. Referências
+
+DAM, Rikke Friis. Storyboards Visualize Ideas. Nielsen Norman Group, 13 jan. 2019. Disponível em: https://www.nngroup.com/articles/storyboards-visualize-ideas/. Acesso em: 30 out. 2025.
 
 TRIBUNAL REGIONAL DO TRABALHO (9. Região). PDS – Processo de Desenvolvimento de Software do TRT 9ª Região. Curitiba: Secretaria de Tecnologia da Informação (STI), [s.d.]. Disponível em: https://www.trt9.jus.br/pds/index.htm. Acesso em: 22 out. 2025.
 
