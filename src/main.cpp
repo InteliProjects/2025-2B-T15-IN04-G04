@@ -4,6 +4,7 @@
 #include <Wire.h>
 #include <LiquidCrystal_I2C.h>
 
+#include "mqtt.h"
 #include "ble_service.h"
 
 // ===== CONFIGURAÇÃO I2C =====
@@ -161,6 +162,9 @@ void lerPiezoeletrico() {
 void setup(void) {
   Serial.begin(115200);
 
+  iniciarWiFi(); // Rede WIFI   
+  iniciarMQTT(); //  Conexão MQTT
+
   // ===== INICIALIZAR BARRAMENTO I2C =====
   // Usar pinos customizados (SDA=16, SCL=15)
   Wire.begin(SDA_PIN, SCL_PIN);
@@ -190,9 +194,8 @@ void setup(void) {
 
   Serial.println("MPU6050 conectado com sucesso!");
 
-  mpu.setAccelerometerRange(MPU6050_RANGE_8_G);
+  mpu.setAccelerometerRange(MPU6050_RANGE_4_G);
   mpu.setFilterBandwidth(MPU6050_BAND_21_HZ);
-
 
   // Mensagem de inicialização no LCD
   lcd.clear();
@@ -240,19 +243,23 @@ void loop() {
   lcd.print(aceleracaoX, 1);
   lcd.print(" m/s2");
 
-  lcd.setCursor(0, 1);
-  lcd.print("Vibr: ");
+ // Determinar nível de vibração
+  String nivelVibracao;
   if (leituraPiezo < PIEZO_BAIXO) {
-    lcd.print("NENHUMA");
+    nivelVibracao = "NENHUMA";
   } else if (leituraPiezo < PIEZO_MEDIO) {
-    lcd.print("BAIXA");
+    nivelVibracao = "BAIXA";
   } else if (leituraPiezo < PIEZO_ALTO) {
-    lcd.print("MEDIA");
+    nivelVibracao = "MEDIA";
   } else if (leituraPiezo < PIEZO_CRITICO) {
-    lcd.print("ALTA");
+    nivelVibracao = "ALTA";
   } else {
-    lcd.print("CRITICA");
+    nivelVibracao = "CRITICA";
   }
 
+  // ===== Enviar dados para MQTT =====
+  enviarDadosMQTT(aceleracaoX, leituraPiezo, nivelVibracao);
+
   delay(500);  // Atualização rápida (10 vezes por segundo)
+
 }
