@@ -65,7 +65,7 @@
   <div class="btn-container">
     <button onclick="sendTrackType('asfalto')">Asfalto</button>
     <button onclick="sendTrackType('terra')">Terra</button>
-    <button onclick="sendTrackType('chuva')">Cascalho</button>
+    <button onclick="sendTrackType('cascalho')">Cascalho</button>
   </div>
 
   <footer>© 2025 Reniot</footer>
@@ -75,11 +75,12 @@
       try {
         console.log("Procurando ESP32 BLE...");
         const device = await navigator.bluetooth.requestDevice({
-          filters: [{ services: ['0000181a-0000-1000-8000-00805f9b34fb'] }]
+        filters: [{ services: ['0000181a-0000-1000-8000-00805f9b34fb'] }]
         });
+
         const server = await device.gatt.connect();
-        const service = await server.getPrimaryService("181a");
-        const characteristic = await service.getCharacteristic("2a57");
+        const service = await server.getPrimaryService('0000181a-0000-1000-8000-00805f9b34fb');
+        const characteristic = await service.getCharacteristic('00002a57-0000-1000-8000-00805f9b34fb');
         const encoder = new TextEncoder();
         await characteristic.writeValue(encoder.encode(track));
         alert(`Tipo de pista enviado: ${track}`);
