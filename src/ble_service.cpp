@@ -4,14 +4,16 @@
 NimBLEServer* pServer;
 NimBLECharacteristic* pTrackTypeCharacteristic;
 
-std::string currentTrack = "asfalto"; // valor inicial
+std::string currentTrack = ""; // Começa vazio, aguardando seleção
+bool trackSelected = false;
 
 class TrackCallbacks : public NimBLECharacteristicCallbacks {
   void onWrite(NimBLECharacteristic* pCharacteristic) override {
     std::string value = pCharacteristic->getValue();
     if (!value.empty()) {
       currentTrack = value;
-      Serial.print("Tipo de pista atualizado via BLE: ");
+      trackSelected = true;
+      Serial.print("✓ Tipo de pista selecionado via BLE: ");
       Serial.println(currentTrack.c_str());
     }
   }
@@ -39,4 +41,8 @@ void setupBLE() {
 
 std::string getCurrentTrack() {
   return currentTrack;
+}
+
+bool isTrackSelected() {
+  return trackSelected;
 }
