@@ -556,13 +556,61 @@ Essas três personas, o piloto prático e detalhista (Carlos), o motorista que b
 
 
 ### 3.2.2. Jornada do Usuário e Storyboard (sprint 2)
+&emsp; Para garantir que um sistema IoT resolva problemas reais e seja verdadeiramente intuitivo, a análise da experiência do usuário é fundamental. Deve-se focar na funcionalidade técnica e se concentrar em como o produto se encaixa no cotidiano do público. Nesta sprint, duas ferramentas foram aplicadas para traduzir a pesquisa em design: a Jornada do Usuário e o Storyboard.
 
-_Coloque aqui seu Mapa de Jornada do Usuário:_
+#### 3.2.2.1 Jornada do Usuários
 
-- _Ferramenta visual da sequência de interações do usuário._
-- _Retrata sentimentos, obstáculos e satisfação ao longo de um processo._
-- _Identifica oportunidades de melhoria na experiência._
-- _Fazer pelo menos um mapa de jornada do usuário_
+&emsp; A Jornada do Usuário funciona como um diagnóstico da persona da solução IoT (GIBBONS, 2018). Ela visualiza, de forma cronológica, a experiência completa de uma persona ao interagir com o sistema para atingir um objetivo específico. Mapeando as fases, ações, pensamentos, emoções e pontos de contato, a jornada expõe os "vales" da experiência — os pontos de fricção e as dores que precisam ser solucionados, garantindo que o design seja focado em resolver os problemas corretos.
+
+##### 3.2.2.1.1. Jornada de Carlos Montan - Piloto de teste
+
+&emsp; Para a persona do piloto de teste, Carlos Montan, foi realizada uma análise comparativa da jornada de trabalho em duas etapas: uma antes da implementação da solução IoT e outra após sua adoção. A primeira jornada demonstra como o fluxo atual é marcado pela insatisfação, evidenciando a fragilidade do processo manual de coleta de dados, que depende da percepção e intervenção humana. Por outro lado, a segunda jornada ilustra a transformação desse fluxo, agora marcado pela satisfação com os resultados, que passam a ser obtidos em maior volume, de maneira organizada e com esforço significativamente reduzido.
+
+- **Jornada de Carlos Montan antes da solução IoT**
+
+&emsp; A jornada do piloto de teste antes da solução (Figura X) é dividida em cinco etapas. Inicia com o Planejamento da Corrida, onde Carlos identifica a necessidade de testar os veículos. Segue para a Escolha dos Dados, fase em que a persona analisa quais métricas são prioritárias para os testes, como os de Squeak and Rattle. A terceira etapa é a Realização da Corrida de Teste, na qual ele executa o plano para obter as métricas definidas. O principal ponto de dor ocorre na Verificação dos Dados: após a corrida, o piloto percebe a desorganização nas anotações manuais e sente-se frustrado. Por fim, na Entrega dos Dados, mesmo insatisfeito com a qualidade do material, ele envia o que foi coletado apenas para não perder o prazo de entrega.
+
+<div align="center">
+<sup>Figura X: Jornada de usuário antes da solução IoT - Carlos Montan</sup>
+<img src="../assets/jornada_carlos_antes.png">
+<sub>Fonte: Material produzido pelos autores (2025)</sub>
+</div>
+
+&emsp; Na primeira fase, de planejamento da corrida, as ações de Carlos é focada na organização: ele identifica a necessidade de testes de qualidade, analisa e seleciona os veículos da Renault e planeja os dias e pistas para a execução. O principal touchpoint identificado nesta etapa é a sua agenda digital, onde ele centraliza todo o cronograma. O sentimento de Carlos é neutro, indicando uma atividade rotineira, e seu pensamento ("Preciso realizar um corrida de teste") reflete apenas o início da tarefa. Embora esta fase inicial funcione, ela dá início ao fluxo manual que, como visto no final da jornada, apresenta claras oportunidades para automatizar e melhorar a eficiência geral dos testes.
+
+&emsp; Na segunda fase, de escolha dos dados para analisar, Carlos escolhe o método de coleta. Ele define quais dados são cruciais e como irá aferi-los, seja por sensores existentes ou por anotações pontuais. O touchpoint chave aqui é sua prancheta de informações, uma ferramenta analógica onde ele organiza esse planejamento. O sentimento de Carlos torna-se reflexivo, e seus pensamentos ("Trei escolher os melhores dados", "Preciso decidir como eu vou anotar estes dados") revelam um ponto crítico de decisão manual. É nesta fase que a oportunidade de melhoria se torna clara: a definição de dados é subjetiva e depende do piloto, criando a base para a frustração futura com a coleta imprecisa.
+
+&emsp; Na terceira fase, de realização da corrida de teste, inicia a execução do teste de qualidade, na qual Carlos prepara o veículo, inicia o trajeto planejado e começa a coleta de dados. O touchpoint crítico desta etapa é a planilha no papel, uma ferramenta manual para registrar as métricas durante o percurso. O sentimento dele é de satisfação, pois o planejamento está sendo executado, mas seus pensamentos revelam a falha central do processo. Ao pensar "Vou anotar somente nos momentos necessários", ele admite a limitação humana de não conseguir capturar todos os dados. Esta é a origem da principal oportunidade detectada: a necessidade de automatizar a aferição para superar a imprecisão da coleta manual.
+
+&emsp; Na quarta fase, de verificação dos dados, a descrição se concentra no pós-teste, onde o fluxo de trabalho manual revela sua maior falha. Carlos digitaliza suas anotações no touchpoint do computador, mas percebe que, apesar de toda a preparação, os dados obtidos são imprecisos. O sentimento dele muda para frustração, pois entende que a coleta foi ineficaz por depender da "percepção e capacidade humana". Seus pensamentos ("Apesar do planejamento, não obteve dados eficientes", "Queira aproveitar melhor os meus teste") confirmam essa frustração. Esta é a fase de maior dor, que expõe a principal oportunidade do projeto: a necessidade de um sistema que garanta a precisão dos dados, eliminando a dependência do esforço e percepção manual do piloto.
+
+&emsp; Na quinta fase, de entrega dos dados, a descrição chega no ponto mais baixo da jornada. Carlos, após tentar organizar os dados sem sucesso, decide enviá-los aos engenheiros da Renault. O touchpoint utilizado é o e-mail. O sentimento é de total insatisfação com o trabalho, e seus pensamentos ("Não tenho como melhorar, vou enviar assim mesmo", "Não consigo organizar os dados") refletem sua frustração. Ele envia os dados não por qualidade, mas para "cumprir os prazos", reconhecendo que os erros eram "inevitáveis" devido à limitação da coleta manual. Este ato de entrega forçada é a confirmação final das oportunidades de automatizar a aferição e melhorar a eficiência de todo o processo.
+
+&emsp; A jornada de Carlos, portanto, termina em seu ponto mais baixo. O processo, que começa neutro, acaba em um vale emocional de frustração nas Fases 4 e 5, onde o piloto constata que o método de coleta manual é ineficaz e seus dados são imprecisos. O insight claro é que a dor do usuário reside na dependência da percepção humana e nas ferramentas analógicas (prancheta e papel). Esta falha demonstra a necessidade de uma intervenção tecnológica, cuja transformação positiva é detalhada na jornada a seguir, após a implementação da solução IoT.
+
+- **Jornada de Carlos Montan com a solução IoT**
+
+&emsp; A jornada do piloto de teste após a solução (Figura Y) também é dividida em cinco etapas, demonstrando a transformação do fluxo de trabalho. A jornada inicia com o mesmo Planejamento da Corrida. A mudança começa na Configuração do Dispositivo IoT, onde Carlos deixa de usar a prancheta e passa a usar a plataforma web em seu computador para examinar e validar as métricas. A terceira etapa, Realização da Corrida de Teste, é otimizada: o dispositivo IoT coleta automaticamente os dados em um banco de dados. O principal ponto de satisfação ocorre na Verificação dos Dados: após a corrida, o piloto acessa a plataforma web e fica muito feliz ao constatar a grande quantidade e qualidade dos dados obtidos. Por fim, na Entrega dos Dados, ele envia os resultados por e-mail aos engenheiros, satisfeito por ter obtido um material organizado e com muito menos esforço.
+
+<div align="center">
+<sup>Figura X: Jornada de usuário depois da solução IoT - Carlos Montan</sup>
+<img src="../assets/jornada_carlos_depois.png">
+<sub>Fonte: Material produzido pelos autores (2025)</sub>
+</div>
+
+&emsp; Na primeira fase, de planejamento da corrida, as ações de Carlos permanece inalterada: ele percebe a necessidade de testes, analisa os carros da Renault e seleciona os veículos. O touchpoint continua sendo sua agenda digital, que ele usa para planejar os dias e pistas dos testes. O sentimento dele é neutro, e seus pensamentos ("Preciso realizar um corrida de teste", "Vou organizar os testes dos carros") refletem uma atividade de rotina. Esta fase não apresenta oportunidades de mudança, pois o núcleo da solução IoT não está no agendamento, mas sim na coleta e análise de dados que começarão na próxima fase.
+
+&emsp; Na segunda fase, de configuração do dispositivo IoT, há a primeria troca do processo manual de escolha dos dados para a plataforma do sistema IoT. Carlos examina as configurações do dispositivo, toma conhecimento das métricas que serão coletadas e se certifica de como o processo ocorrerá corretamente. Por fim, ele instala o dispositivo fisicamente no carro. Os touchpoints saem da prancheta e do papel e entram o computador e a plataforma web para a configuração. O sentimento de Carlos é de satisfação, e seus pensamentos ("Vou analisar quais dados...", "Vou usar a plataforma web...") refletem agilidade e confiança. A oportunidade aqui é a garantia da qualidade dos dados desde o início, eliminando a subjetividade da "escolha" manual da fase anterior.
+
+&emsp; Na terceira fase, da realização da corrida de teste, a etapa mostra as principais mudanças que ocorreram com a inserção do dispositivo IoT. Carlos prepara o carro, define a pista no dispositivo IoT e inicia a corrida. Enquanto ele pilota focado nas condições planejadas, o touchpoint principal, o dispositivo IoT, assume toda a responsabilidade pela coleta, reunindo os dados automaticamente em um banco de dados. O sentimento de Carlos é de satisfação, pois ele não precisa mais dividir sua atenção. Seus pensamentos ("Vou obter o máximo de dados possível!", "Vou usar o dispositivo para anotar os dados!") refletem a confiança na ferramenta. A oportunidade é a garantia de dados monitorados com muito mais volume e qualidade, pois elimina a anotação manual.
+
+&emsp; Na quarta fase, da verificação dos dados, nessa etpa ocorre o momento de maior impacto positivo, onde o "vale" da jornada anterior se torna o principal "pico" desta. Carlos verifica os dados obtidos diretamente no touchpoint da plataforma web. O sentimento dele é de "muito feliz" com o próprio desempenho, pois percebe que conseguiu uma "grande quantidade de dados" e que suas corridas foram "mais produtivas com menos esforço". Seus pensamentos ("Meu planejamento teve bons resultados!", "Consegui aproveitar bem os meus teste.") confirmam a validação do novo processo. A oportunidade realizada aqui é a garantia da qualidade e quantidade dos dados, graças ao monitoramento automatizado, resolvendo a principal dor do usuário.
+
+&emsp; Na última fase, de entrega dos dados, ocorre a conclusão bem-sucedida do fluxo de trabalho. Após verificar a alta qualidade dos dados na plataforma, Carlos os envia para os engenheiros da Renault usando o touchpoint do e-mail. O sentimento é de total satisfação com o trabalho, pois ele conseguiu obter uma "grande quantidade de dados de maneira organizada e sem muito esforço". Seus pensamentos ("Vou enviar os dados organizados que eu obtive!", "Foi uma boa corrida de teste e estou feliz com isso!") confirmam o sucesso da entrega. As oportunidades de "Garantir a qualidade dos dados" e "Garantir a organização" foram plenamente atendidas, transformando o ponto de maior frustração da jornada anterior no desfecho positivo desta.
+
+&emsp; A jornada de Carlos após a solução conclui uma transformação completa da experiência. O fluxo elimina os vales emocionais e converte o antigo ponto de frustração no principal pico de satisfação, onde o piloto se sente "muito feliz" e "satisfeito". O feedback implícito é que suas corridas são "mais produtivas com menos esforço", e o insight principal é que ele deixa de ser um coletor manual para se tornar um analista eficiente. Os ganhos com a solução são: a coleta automatizada, organizada, e a garantia de um maior volume e qualidade dos dados, resolvendo todas as dores do processo anterior.
+
+---
 
 _Coloque aqui seu Storyboard:_
 

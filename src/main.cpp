@@ -5,6 +5,7 @@
 #include <LiquidCrystal_I2C.h>
 
 #include "mqtt.h"
+#include "ble_service.h"
 
 // ===== CONFIGURAÇÃO I2C =====
 // Usar pinos customizados para o barramento I2C
@@ -203,19 +204,46 @@ void setup(void) {
   lcd.setCursor(0, 1);
   lcd.print("Iniciando...");
   delay(2000);
+
+  setupBLE();
+  Serial.println("BLE iniciado. Pronto para receber tipo de pista");
+  String pistaAtual = String(getCurrentTrack().c_str());
+  Serial.print("Pista atual (BLE): ");
+  Serial.println(pistaAtual);
 }
 
 void loop() {
-   sensors_event_t accel, gyro, temp;
+  sensors_event_t accel, gyro, temp;
   mpu.getEvent(&accel, &gyro, &temp);
 
+  // Usar apenas aceleração no eixo X (horizontal)
   float aceleracaoX = abs(accel.acceleration.x);
+
+  // Atualizar LEDs em tempo real usando a classe
   gerenciadorLEDs.atualizar(aceleracaoX);
 
-  // Ler piezo
-  int leituraPiezo = analogRead(PIN_PIEZO);
+  // Monitor serial - MPU6050
+  Serial.print("Aceleração X: ");
+  Serial.print(aceleracaoX, 2);
+  Serial.print(" m/s² | Status LEDs: ");
   
-  // Determinar nível de vibração
+  // Usar o método da classe para obter o status
+  Serial.println(gerenciadorLEDs.obterStatus(aceleracaoX));
+
+  // Ler e exibir dados do piezoelétrico simulado
+  lerPiezoeletrico();
+
+  // Ler o potenciômetro (piezo simulado)
+  int leituraPiezo = analogRead(PIN_PIEZO);
+
+  // Atualizar LCD com dados da aceleração e vibração
+  lcd.clear();
+  lcd.setCursor(0, 0);
+  lcd.print("Acel: ");
+  lcd.print(aceleracaoX, 1);
+  lcd.print(" m/s2");
+
+ // Determinar nível de vibração
   String nivelVibracao;
   if (leituraPiezo < PIEZO_BAIXO) {
     nivelVibracao = "NENHUMA";
@@ -229,15 +257,9 @@ void loop() {
     nivelVibracao = "CRITICA";
   }
 
-  // Atualizar LCD
-  lcd.clear();
-  lcd.setCursor(0,0);
-  lcd.print("Acel: "); lcd.print(aceleracaoX,1); lcd.print(" m/s2");
-  lcd.setCursor(0,1);
-  lcd.print("Vibr: "); lcd.print(nivelVibracao);
-
   // ===== Enviar dados para MQTT =====
   enviarDadosMQTT(aceleracaoX, leituraPiezo, nivelVibracao);
 
-  delay(500); // Atualiza 2x por segundo
+  delay(500);  // Atualização rápida (10 vezes por segundo)
+
 }
