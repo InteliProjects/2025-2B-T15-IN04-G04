@@ -1,7 +1,10 @@
+#include <Arduino.h>
 #include <Adafruit_MPU6050.h>
 #include <Adafruit_Sensor.h>
 #include <Wire.h>
 #include <LiquidCrystal_I2C.h>
+
+#include "ble_service.h"
 
 // ===== CONFIGURAÇÃO I2C =====
 // Usar pinos customizados para o barramento I2C
@@ -190,6 +193,7 @@ void setup(void) {
   mpu.setAccelerometerRange(MPU6050_RANGE_8_G);
   mpu.setFilterBandwidth(MPU6050_BAND_21_HZ);
 
+
   // Mensagem de inicialização no LCD
   lcd.clear();
   lcd.setCursor(0, 0);
@@ -197,6 +201,12 @@ void setup(void) {
   lcd.setCursor(0, 1);
   lcd.print("Iniciando...");
   delay(2000);
+
+  setupBLE();
+  Serial.println("BLE iniciado. Pronto para receber tipo de pista");
+  String pistaAtual = String(getCurrentTrack().c_str());
+  Serial.print("Pista atual (BLE): ");
+  Serial.println(pistaAtual);
 }
 
 void loop() {
