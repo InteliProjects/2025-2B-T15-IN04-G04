@@ -556,7 +556,6 @@ Essas três personas, o piloto prático e detalhista (Carlos), o motorista que b
 
 
 ### 3.2.2. Jornada do Usuário e Storyboard (sprint 2)
-&emsp; Para garantir que um sistema IoT resolva problemas reais e seja verdadeiramente intuitivo, a análise da experiência do usuário é fundamental. Deve-se focar na funcionalidade técnica e se concentrar em como o produto se encaixa no cotidiano do público. Nesta sprint, duas ferramentas foram aplicadas para traduzir a pesquisa em design: a Jornada do Usuário e o Storyboard.
 
 #### 3.2.2.1 Jornada do Usuários
 
@@ -609,6 +608,67 @@ Essas três personas, o piloto prático e detalhista (Carlos), o motorista que b
 &emsp; Na última fase, de entrega dos dados, ocorre a conclusão bem-sucedida do fluxo de trabalho. Após verificar a alta qualidade dos dados na plataforma, Carlos os envia para os engenheiros da Renault usando o touchpoint do e-mail. O sentimento é de total satisfação com o trabalho, pois ele conseguiu obter uma "grande quantidade de dados de maneira organizada e sem muito esforço". Seus pensamentos ("Vou enviar os dados organizados que eu obtive!", "Foi uma boa corrida de teste e estou feliz com isso!") confirmam o sucesso da entrega. As oportunidades de "Garantir a qualidade dos dados" e "Garantir a organização" foram plenamente atendidas, transformando o ponto de maior frustração da jornada anterior no desfecho positivo desta.
 
 &emsp; A jornada de Carlos após a solução conclui uma transformação completa da experiência. O fluxo elimina os vales emocionais e converte o antigo ponto de frustração no principal pico de satisfação, onde o piloto se sente "muito feliz" e "satisfeito". O feedback implícito é que suas corridas são "mais produtivas com menos esforço", e o insight principal é que ele deixa de ser um coletor manual para se tornar um analista eficiente. Os ganhos com a solução são: a coleta automatizada, organizada, e a garantia de um maior volume e qualidade dos dados, resolvendo todas as dores do processo anterior.
+
+### 3.2.2.1.2. Jornada de Lemuel Bacco – Analista de Dados
+
+Para a persona do analista de dados, Lemuel Bacco, foi realizada uma análise da jornada de trabalho antes da implementação de uma solução tecnológica para testes de vibração (*Squeak and Rattle*). A jornada revela como o fluxo atual é marcado por dúvidas, insegurança e esforço manual excessivo, evidenciando a fragilidade do processo tradicional de análise. A ausência de ferramentas automatizadas torna a coleta e interpretação dos dados dependente da percepção humana, o que impacta diretamente na qualidade dos resultados e na produtividade da equipe.
+
+
+#### Jornada de Lemuel Bacco antes da solução IoT
+
+A jornada de Lemuel antes da solução (Figura X) é dividida em cinco etapas. Inicia com o Planejamento do Teste, onde ele define os objetivos e escolhe os sensores e veículos manualmente. Na fase de Escolha dos Dados, Lemuel seleciona os trechos mais críticos com base em observações e registros físicos. A terceira etapa, Execução dos Testes, envolve a coleta manual dos dados de vibração, com registros feitos em planilhas e documentos estáticos. O ponto de maior dor ocorre na Verificação dos Dados, quando Lemuel percebe que os registros são imprecisos e que a definição dos eventos depende de interpretação subjetiva. Por fim, na Interpretação e Comunicação dos Resultados, ele organiza os dados como pode e os apresenta em relatórios simples, sentindo que poderia ter gerado mais valor se tivesse ferramentas adequadas.
+
+<p align="center"> Figura 10 - Jornada de usuário do analista de dados antes da solução </p>
+<img src="../assets/analistaANT.jpg" alt="jornada do analista"/>
+<p align="center">Fonte: Material produzido pelos autores (2025)
+</p>
+
+
+&emsp;Na primeira fase, de planejamento do teste, Lemuel foca na estruturação do processo. Ele define os objetivos, escolhe os sensores e os locais de instalação, além de selecionar os veículos que serão utilizados. O principal touchpoint é sua planilha de planejamento, onde registra manualmente as decisões. O sentimento é neutro, refletindo uma atividade rotineira, e seu pensamento ("Preciso organizar os testes") marca o início de um fluxo que, embora funcional, já demonstra limitações por depender de ferramentas analógicas.
+
+&emsp;Na segunda fase, de escolha dos dados para análise, Lemuel precisa decidir quais trechos dos testes serão priorizados. Ele baseia suas escolhas em volume, variação e ocorrência de falhas, utilizando registros físicos e observações diretas. O touchpoint é sua prancheta de campo, onde anota os critérios de seleção. O sentimento torna-se mais animado, pois ele acredita estar fazendo boas escolhas, mas seus pensamentos ("Quero focar nos trechos mais críticos", "Preciso garantir que os dados sejam úteis") revelam a subjetividade do processo e a ausência de padronização.
+
+&emsp;Na terceira fase, de execução dos testes, Lemuel acompanha a coleta de dados com atenção. Os sensores registram as vibrações, mas o armazenamento e a identificação de falhas são feitos manualmente. O touchpoint é a planilha impressa, onde ele anota os eventos durante os testes. O sentimento é de satisfação, pois o plano está sendo executado, mas seus pensamentos ("Vou registrar os dados mais relevantes", "Preciso ficar atento aos picos de vibração") mostram que ele reconhece a limitação de não conseguir capturar tudo com precisão.
+
+&emsp;Na quarta fase, de verificação dos dados, Lemuel inicia a análise dos registros. Ele define e delimita os eventos manualmente, validando os dados com base em sua experiência e em discussões com a equipe. O touchpoint é o computador, onde ele digitaliza os registros e tenta organizar os dados. O sentimento muda para frustração, pois percebe que os dados são incompletos e que a análise depende demais da interpretação humana. Seus pensamentos ("Não consigo garantir que os dados estejam corretos", "Faltam informações importantes") evidenciam a dor dessa etapa.
+
+&emsp;Na quinta fase, de interpretação e comunicação dos resultados, Lemuel escolhe os gráficos e métricas que melhor representam os dados coletados. Ele monta relatórios simples e compartilha com a equipe técnica. O touchpoint é o e-mail, onde envia os documentos. O sentimento é de leve felicidade por concluir o trabalho, mas seus pensamentos ("Fiz o melhor que pude com os dados que tinha", "Espero que consigam aproveitar") revelam que ele reconhece as limitações do processo e gostaria de ter ferramentas mais robustas para gerar insights mais precisos.
+
+
+&emsp;A jornada de Lemuel termina com um misto de satisfação e frustração. O processo, que começa neutro, passa por momentos de engajamento e termina com a constatação de que a coleta e análise manual são insuficientes para garantir precisão e eficiência. O principal insight é que a dor do usuário está na dependência de ferramentas analógicas e na subjetividade da interpretação. Essa falha demonstra a necessidade de uma solução tecnológica que automatize etapas críticas e amplie a capacidade analítica do analista de dados. A transformação positiva desse fluxo será detalhada na jornada seguinte, após a implementação da solução.
+
+
+### 3.2.2.1.3. Jornada de Lemuel Bacco – Após a Solução
+
+&emsp;Após a implementação da solução tecnológica voltada para testes de vibração (*Squeak and Rattle*), a jornada de Lemuel Bacco passa por uma transformação significativa. O fluxo de trabalho, antes marcado por esforço manual e insegurança, torna-se mais ágil, confiável e eficiente. A automação da coleta e análise de dados reduz a dependência da percepção humana, permitindo que Lemuel foque na geração de insights com maior profundidade e precisão. A nova jornada é marcada por clareza nos objetivos, segurança nos dados e satisfação com os resultados entregues.
+
+
+#### Jornada de Lemuel Bacco com a solução IoT
+
+&emsp;A jornada com a solução (Figura Y) mantém as cinco etapas principais, mas cada uma delas é aprimorada com o uso de ferramentas digitais e automação. No Planejamento do Teste, Lemuel utiliza sistemas integrados para definir objetivos e configurar sensores com mais precisão. Na Escolha dos Dados, ele conta com algoritmos que sugerem automaticamente os trechos mais relevantes com base em padrões históricos. Durante a Execução dos Testes, os dados são coletados em tempo real e armazenados automaticamente, eliminando falhas humanas. Na Verificação dos Dados, a solução identifica e delimita eventos com base em critérios técnicos, permitindo validação rápida e confiável. Por fim, na Interpretação e Comunicação dos Resultados, Lemuel utiliza dashboards interativos para apresentar os dados de forma clara e visual, facilitando a tomada de decisão pelas áreas técnicas.
+
+
+<p align="center"> Figura 10 - Jornada de usuário do analista de dados antes da solução </p>
+<img src="../assets/analistaDEP.jpg" alt="jornada do analista"/>
+<p align="center">Fonte: Material produzido pelos autores (2025)
+</p>
+
+
+&emsp;Na primeira fase, de planejamento do teste, Lemuel acessa a plataforma digital para configurar os sensores e definir os objetivos com base em parâmetros pré-estabelecidos. O touchpoint principal é o sistema de planejamento integrado, que centraliza todas as informações. O sentimento é de confiança, e seu pensamento ("Com a plataforma, consigo planejar com mais precisão") reflete a segurança trazida pela automação.
+
+&emsp;Na segunda fase, de escolha dos dados para análise, Lemuel utiliza filtros inteligentes que destacam os trechos mais críticos automaticamente. O sistema sugere os pontos com maior variação e ocorrência de falhas, com base em testes anteriores. O touchpoint é o dashboard de análise preditiva. O sentimento é de entusiasmo, e seus pensamentos ("Esses dados já vêm filtrados", "Consigo focar no que realmente importa") mostram o ganho de eficiência e foco.
+
+&emsp;Na terceira fase, de execução dos testes, Lemuel acompanha a coleta em tempo real por meio de gráficos dinâmicos. Os sensores enviam os dados diretamente para a nuvem, e o sistema registra tudo sem intervenção manual. O touchpoint é o painel de monitoramento. O sentimento é de satisfação, e seus pensamentos ("Tudo está sendo registrado automaticamente", "Posso me concentrar na análise") revelam o alívio por não precisar se preocupar com falhas de registro.
+
+&emsp;Na quarta fase, de verificação dos dados, Lemuel utiliza ferramentas de validação automática que identificam e delimitam os eventos com base em critérios técnicos. O sistema destaca inconsistências e sugere correções. O touchpoint é o módulo de verificação inteligente. O sentimento é de confiança, e seus pensamentos ("Os dados estão limpos e prontos", "A análise será mais precisa") mostram que ele confia na qualidade do material.
+
+&emsp;Na quinta fase, de interpretação e comunicação dos resultados, Lemuel monta relatórios interativos com gráficos e métricas gerados automaticamente. Ele compartilha os insights com a equipe por meio de apresentações visuais e dashboards integrados. O touchpoint é o sistema de visualização de dados. O sentimento é de orgulho, e seus pensamentos ("Esses dados vão ajudar muito o projeto", "A entrega está clara e completa") confirmam que a solução trouxe impacto real para o trabalho.
+
+
+&emsp;A jornada de Lemuel após a solução termina em seu ponto mais alto. O processo, antes marcado por esforço manual e insegurança, agora é fluido, confiável e produtivo. O principal insight é que a dor do usuário foi resolvida com a automação da coleta e análise, permitindo que Lemuel atue como analista estratégico, focado em gerar valor para o projeto. A solução tecnológica não apenas melhora a eficiência, mas transforma a experiência do usuário, elevando a qualidade dos testes e dos dados entregues.
+
+&emsp; Para garantir que um sistema IoT resolva problemas reais e seja verdadeiramente intuitivo, a análise da experiência do usuário é fundamental. Deve-se focar na funcionalidade técnica e se concentrar em como o produto se encaixa no cotidiano do público. Nesta sprint, duas ferramentas foram aplicadas para traduzir a pesquisa em design: a Jornada do Usuário e o Storyboard.
+
 
 ---
 
