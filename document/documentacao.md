@@ -861,8 +861,29 @@ _Nesta seção, detalhe os resultados obtidos com a implementação, de acordo c
 
 ### 3.4.2. Protótipo Físico do Projeto (offline) (sprint 2)
 
-_Aqui você deve registrar diversas situações de teste, indicando exemplos de leitura (entrada) e escrita (saída) apresentadas pelo seu sistema físico. Estes registros serão utilizados para testar seus componentes, portanto, descreva várias situações, incluindo não apenas casos de sucesso, mas também de possíveis falhas nas leituras de entradas e saídas. <br>
-Siga as nomenclaturas e convenções já utilizadas anteriormente, e não se esqueça dos alinhamentos de negócios e experiência do usuário para pensar em situações representativas. Inclua figuras do protótipo físico e descrições dos testes realizados para ilustrar o funcionamento do protótipo. A tabela a seguir serve como exemplo._
+
+<div align="center">
+
+  <sub>Figura 11 - Protótipo Físico sprint 2 </sub>
+
+  <div align="center">
+    <img src="../assets/fisicoSprint2.jpeg" width = "40%">
+  </div>
+
+  <sup>Fonte: Imagem produzida pelos autores(2025)</sup>
+
+  <div align="center">
+
+  <sub>Figura 12 - Protótipo Físico sprint 2 </sub>
+
+  <div align="center">
+    <img src="../assets/fisicoSprint2-1.jpeg" width = "40%">
+  </div>
+
+  <sup>Fonte: Imagem produzida pelos autores(2025)</sup>
+
+
+</div>
 
 | # | Descrição | Pré-condição | Procedimento de teste | Pós-condição / Resultado esperado | Observações |
 |----:|---|---|---|---|---|
