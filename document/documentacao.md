@@ -883,6 +883,7 @@ _Nesta seção, detalhe os resultados obtidos com a implementação, de acordo c
   <sup>Fonte: Imagem produzida pelos autores(2025)</sup>
 
 </div>
+</div>
 
 | # | Descrição | Pré-condição | Procedimento de teste | Pós-condição / Resultado esperado | Observações |
 |----:|---|---|---|---|---|
