@@ -859,7 +859,7 @@ _Nesta seção, detalhe os resultados obtidos com a implementação, de acordo c
 - LEDs e LCD refletem em tempo real a condição de aceleração e vibração.
 - Quando a aceleração ou vibração ultrapassam limites críticos, o sistema pisca os LEDs e exibe **“ALERTA!”**.
 
-### 3.4.2. Protótipo Físico do Projeto (offline) (sprint 2)
+### 3.4.2. Protótipo Físico do Projeto
 
 
 <div align="center">
@@ -881,7 +881,6 @@ _Nesta seção, detalhe os resultados obtidos com a implementação, de acordo c
   </div>
 
   <sup>Fonte: Imagem produzida pelos autores(2025)</sup>
-
 
 </div>
 
