@@ -864,9 +864,29 @@ _Nesta seção, detalhe os resultados obtidos com a implementação, de acordo c
 _Aqui você deve registrar diversas situações de teste, indicando exemplos de leitura (entrada) e escrita (saída) apresentadas pelo seu sistema físico. Estes registros serão utilizados para testar seus componentes, portanto, descreva várias situações, incluindo não apenas casos de sucesso, mas também de possíveis falhas nas leituras de entradas e saídas. <br>
 Siga as nomenclaturas e convenções já utilizadas anteriormente, e não se esqueça dos alinhamentos de negócios e experiência do usuário para pensar em situações representativas. Inclua figuras do protótipo físico e descrições dos testes realizados para ilustrar o funcionamento do protótipo. A tabela a seguir serve como exemplo._
 
-| **#** | **Descrição**                                    | **Pré-condição**                  | **Procedimento de teste**                                                                                                 | **Pós-condição/Resultado esperado**                                                                         | **Observações** (opcional) |
-| ----- | ------------------------------------------------ | --------------------------------- | ------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- | -------------------------- |
-| 01    | ex. Verificação de conexão de rede bem-sucedida. | ex. O dispositivo está desligado. | ex. Ligue o dispositivo, aguarde alguns segundos e verifique se ele estabelece uma conexão bem-sucedida com a rede Wi-Fi. | ex. O LED verde indicador de conexão acende de forma contínua, sinalizando uma conexão bem-sucedida à rede. |
+| # | Descrição | Pré-condição | Procedimento de teste | Pós-condição / Resultado esperado | Observações |
+|----:|---|---|---|---|---|
+| 01 | Boot e autodiagnóstico (I2C + LCD) | ESP32 alimentado; fiação I2C nos pinos SDA=16, SCL=15 | Energizar a placa e observar LCD e Serial | LCD exibe “Sistema Pronto!” e “Iniciando…”. Se o MPU6050 falhar no begin(), aparece “MPU6050 ERROR!” | Confere o fluxo de setup e saúde do barramento I2C |
+| 02 | Conexão Wi‑Fi e MQTT | SSID/senha válidos no config_mqtt.h; broker acessível | Ligar o dispositivo; aguardar tentativa de conexão | Wi‑Fi conecta em até ~20 tentativas; MQTT conecta; primeira publicação JSON enviada | Verificar no broker tópico configurado |
+| 03 | Publicação MQTT (payload) | Caso 02 concluído | Capturar a primeira mensagem no tópico | JSON com chaves: tempo (ms), aceleracao (2 casas decimais), vibracao (ADC 0–4095), nivel (“NENHUMA/BAIXA/MEDIA/ALTA/CRITICA”) | O envio ocorre a cada ~500 ms |
+| 04 | Aceleração muito baixa → LEDs apagados | MPU estável | Manter o conjunto parado | aceleracaoX < 0,01 m/s² → LEDs = ⚫⚫⚫⚫⚫⚫ | Limiar ACEL_VERDE = 0.01 |
+| 05 | Aceleração baixa → 2 verdes | — | Movimentar suavemente no eixo X | 0,01 ≤ aX < 5,0 → 🟢🟢⚫⚫⚫⚫ | ACEL_AMARELO = 5,0 |
+| 06 | Aceleração média → 2 verdes + 2 amarelos | — | Acelerar até faixa intermediária | 5,0 ≤ aX < 10,0 → 🟢🟢🟡🟡⚫⚫ | ACEL_VERMELHO = 10,0 |
+| 07 | Aceleração alta → 2 verdes + 2 amarelos + 2 vermelhos | — | Acelerar mais forte | 10,0 ≤ aX < 13,0 → 🟢🟢🟡🟡🔴🔴 | ACEL_MAXIMA = 13,0 |
+| 08 | Aceleração crítica → piscando | — | Picos acima do máximo | aX ≥ 13,0 → todos os LEDs piscam ON/OFF ~2,5 Hz (toggle a cada 200 ms) | Indica alerta visual de pico |
+| 09 | Piezo ausente/baixo | ADC estável | Forçar leitura ~0–900 no ADC | Nivel: NENHUMA; MQTT vibracao ≈ valor lido | Mapas de nível pela ADC |
+| 10 | Piezo baixo | — | Ajustar para ~1200 | Nivel: BAIXA; MQTT refletindo | Limiar PIEZO_BAIXO = 1000 |
+| 11 | Piezo médio | — | Ajustar para ~1900 | Nivel: MEDIA | PIEZO_MEDIO = 2000 |
+| 12 | Piezo alto | — | Ajustar para ~2800 | Nivel: ALTA | PIEZO_ALTO = 3000 |
+| 13 | Piezo crítico | — | Ajustar para ≥ 3500 | Nivel: CRITICA; MQTT com nivel:"CRITICA" | PIEZO_CRITICO = 3500 |
+| 14 | LCD — leitura dinâmica | — | Deixar rodar em repouso e em movimento | Primeira linha do LCD: “Acel: <valor> m/s2”, atualizado em ~2 Hz | O foco do LCD é a aceleração; o nível de vibração é enviado no MQTT |
+| 15 | Combinação estresse (aX alta + piezo crítico) | — | aX ≈ 11,5 e ADC ≥ 3500 | LEDs: 🟢🟢🟡🟡🔴🔴 (se aX<13) ou piscando (se aX≥13); MQTT com nivel:"CRITICA" | Útil para testar concorrência de eventos |
+| 16 | Borda inferior de faixa | — | aX ≈ 4,99 e depois 5,01 | Troca de padrão de 🟢🟢⚫⚫⚫⚫ para 🟢🟢🟡🟡⚫⚫ | Valida histerese inexistente nos thresholds |
+| 17 | Borda de alerta | — | aX ≈ 12,99 e depois 13,01 | De padrão fixo para piscar em ~200 ms | Confere o gatilho de alerta |
+| 18 | BLE — anúncio e escrita de característica | App BLE pronto | Escanear, conectar, escrever característica “tipo de pista” | Serial registra “Tipo de pista atualizado via BLE: <valor>” | O valor é armazenado; não altera thresholds nesta versão |
+| 19 | Wi‑Fi indisponível | SSID inatingível | Energizar e observar | Serial imprime tentativas; sem publicações MQTT | Reconexão depende da rotina chamada no loop |
+| 20 | Estabilidade temporal | — | Medir intervalo entre mensagens MQTT | Período ~500 ms entre publicações | Controlado por delay(500) no loop |
+
 
 ### 3.4.3. Protótipo do Projeto com MQTT e I2C (sprint 3)
 
