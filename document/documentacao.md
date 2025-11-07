@@ -864,7 +864,7 @@ _Nesta seção, detalhe os resultados obtidos com a implementação, de acordo c
 
 <div align="center">
 
-  <sub>Figura 11 - Protótipo Físico sprint 2 </sub>
+  <sub>Figura 11 - Protótipo Físico sprint 2</sub>
 
   <div align="center">
     <img src="../assets/fisicoSprint2.jpeg" width = "40%">
@@ -874,7 +874,7 @@ _Nesta seção, detalhe os resultados obtidos com a implementação, de acordo c
 
   <div align="center">
 
-  <sub>Figura 12 - Protótipo Físico sprint 2 </sub>
+  <sub>Figura 12 - Demonstração do teste 1</sub>
 
   <div align="center">
     <img src="../assets/fisicoSprint2-1.jpeg" width = "40%">
@@ -887,12 +887,12 @@ _Nesta seção, detalhe os resultados obtidos com a implementação, de acordo c
 
 | # | Descrição | Pré-condição | Procedimento de teste | Pós-condição / Resultado esperado | Observações |
 |----:|---|---|---|---|---|
-| 01 | Boot e autodiagnóstico (I2C + LCD) | ESP32 alimentado; fiação I2C nos pinos SDA=16, SCL=15 | Energizar a placa e observar LCD e Serial | LCD exibe “Sistema Pronto!” e “Iniciando…”. Se o MPU6050 falhar no begin(), aparece “MPU6050 ERROR!” | Confere o fluxo de setup e saúde do barramento I2C |
+| 01 | Boot e autodiagnóstico (I2C + LCD) | ESP32 alimentado; fiação I2C nos pinos SDA=16, SCL=15 | Energizar a placa e observar LCD e Serial | LCD exibe “Sistema Pronto!” e "Aguardando... Escolha pista" demonstrado na Figura X. Se o MPU6050 falhar no begin(), aparece “MPU6050 ERROR!” | Confere o fluxo de setup e saúde do barramento I2C |
 | 02 | Conexão Wi‑Fi e MQTT | SSID/senha válidos no config_mqtt.h; broker acessível | Ligar o dispositivo; aguardar tentativa de conexão | Wi‑Fi conecta em até ~20 tentativas; MQTT conecta; primeira publicação JSON enviada | Verificar no broker tópico configurado |
 | 03 | Publicação MQTT (payload) | Caso 02 concluído | Capturar a primeira mensagem no tópico | JSON com chaves: tempo (ms), aceleracao (2 casas decimais), vibracao (ADC 0–4095), nivel (“NENHUMA/BAIXA/MEDIA/ALTA/CRITICA”) | O envio ocorre a cada ~500 ms |
-| 04 | Aceleração muito baixa → LEDs apagados | MPU estável | Manter o conjunto parado | aceleracaoX < 0,01 m/s² → LEDs = ⚫⚫⚫⚫⚫⚫ | Limiar ACEL_VERDE = 0.01 |
-| 05 | Aceleração baixa → 2 verdes | — | Movimentar suavemente no eixo X | 0,01 ≤ aX < 5,0 → 🟢🟢⚫⚫⚫⚫ | ACEL_AMARELO = 5,0 |
-| 06 | Aceleração média → 2 verdes + 2 amarelos | — | Acelerar até faixa intermediária | 5,0 ≤ aX < 10,0 → 🟢🟢🟡🟡⚫⚫ | ACEL_VERMELHO = 10,0 |
+| 04 | Aceleração muito baixa → LEDs apagados | MPU estável | Manter o conjunto parado | aceleracaoX < 0,01 m/s² → LEDs = ⚫⚫⚫⚫⚫⚫ | Limiar ACEL_VERDE = 0.01, esse teste está representado no seguinte vídeo: [link](https://drive.google.com/file/d/1fb6Zay7RFWcnxxCcA-MQskIsWAcXASXF/view?usp=sharing)|
+| 05 | Aceleração baixa → 2 verdes | — | Movimentar suavemente no eixo X | 0,01 ≤ aX < 5,0 → 🟢🟢⚫⚫⚫⚫ | ACEL_AMARELO = 5,0, o teste dessa condição está representada no seguinte vídeo: [link](https://drive.google.com/file/d/1OPcrLMMaomW9F4fwRDgKIfeEVOEjS9xA/view?usp=sharing) |
+| 06 | Aceleração média → 2 verdes + 2 amarelos | — | Acelerar até faixa intermediária | 5,0 ≤ aX < 10,0 → 🟢🟢🟡🟡⚫⚫ | ACEL_VERMELHO = 10,0, esse processo é representado no seguinte vídeo: [link](https://drive.google.com/file/d/1OPcrLMMaomW9F4fwRDgKIfeEVOEjS9xA/view?usp=sharing) |
 | 07 | Aceleração alta → 2 verdes + 2 amarelos + 2 vermelhos | — | Acelerar mais forte | 10,0 ≤ aX < 13,0 → 🟢🟢🟡🟡🔴🔴 | ACEL_MAXIMA = 13,0 |
 | 08 | Aceleração crítica → piscando | — | Picos acima do máximo | aX ≥ 13,0 → todos os LEDs piscam ON/OFF ~2,5 Hz (toggle a cada 200 ms) | Indica alerta visual de pico |
 | 09 | Piezo ausente/baixo | ADC estável | Forçar leitura ~0–900 no ADC | Nivel: NENHUMA; MQTT vibracao ≈ valor lido | Mapas de nível pela ADC |
@@ -900,7 +900,7 @@ _Nesta seção, detalhe os resultados obtidos com a implementação, de acordo c
 | 11 | Piezo médio | — | Ajustar para ~1900 | Nivel: MEDIA | PIEZO_MEDIO = 2000 |
 | 12 | Piezo alto | — | Ajustar para ~2800 | Nivel: ALTA | PIEZO_ALTO = 3000 |
 | 13 | Piezo crítico | — | Ajustar para ≥ 3500 | Nivel: CRITICA; MQTT com nivel:"CRITICA" | PIEZO_CRITICO = 3500 |
-| 14 | LCD — leitura dinâmica | — | Deixar rodar em repouso e em movimento | Primeira linha do LCD: “Acel: <valor> m/s2”, atualizado em ~2 Hz | O foco do LCD é a aceleração; o nível de vibração é enviado no MQTT |
+| 14 | LCD — leitura dinâmica | — | Deixar rodar em repouso e em movimento | Primeira linha do LCD: “Acel: <valor> m/s2”, atualizado em ~2 Hz | O foco do LCD é a aceleração; o nível de vibração é enviado no MQTT, representado no seguinte vídeo: [link](https://drive.google.com/file/d/1fb6Zay7RFWcnxxCcA-MQskIsWAcXASXF/view?usp=sharing) |
 | 15 | Combinação estresse (aX alta + piezo crítico) | — | aX ≈ 11,5 e ADC ≥ 3500 | LEDs: 🟢🟢🟡🟡🔴🔴 (se aX<13) ou piscando (se aX≥13); MQTT com nivel:"CRITICA" | Útil para testar concorrência de eventos |
 | 16 | Borda inferior de faixa | — | aX ≈ 4,99 e depois 5,01 | Troca de padrão de 🟢🟢⚫⚫⚫⚫ para 🟢🟢🟡🟡⚫⚫ | Valida histerese inexistente nos thresholds |
 | 17 | Borda de alerta | — | aX ≈ 12,99 e depois 13,01 | De padrão fixo para piscar em ~200 ms | Confere o gatilho de alerta |
