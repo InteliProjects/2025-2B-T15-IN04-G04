@@ -861,6 +861,7 @@ _Nesta seção, detalhe os resultados obtidos com a implementação, de acordo c
 
 ### 3.4.2. Protótipo Físico do Projeto
 
+&emsp; Para validar as funções centrais do protótipo (Figura 11), executamos um conjunto de testes focados nos cenários mais importantes. A tabela abaixo detalha todos os casos de teste planejados, sendo que aqueles efetivamente realizados estão indicados com as figuras (como a Figura 12) e os vídeos que comprovam seu funcionamento.
 
 <div align="center">
 
@@ -908,6 +909,7 @@ _Nesta seção, detalhe os resultados obtidos com a implementação, de acordo c
 | 19 | Wi‑Fi indisponível | SSID inatingível | Energizar e observar | Serial imprime tentativas; sem publicações MQTT | Reconexão depende da rotina chamada no loop |
 | 20 | Estabilidade temporal | — | Medir intervalo entre mensagens MQTT | Período ~500 ms entre publicações | Controlado por delay(500) no loop |
 
+&emsp; Os testes que realizamos e registramos em vídeo e fotos foram bem-sucedidos. Eles comprovam que as funções centrais do protótipo, como a leitura da aceleração, a atualização do visor e a resposta das luzes de alerta, estão operando corretamente. Isso nos dá uma boa confirmação de que a lógica principal do aparelho está funcionando como planejado.
 
 ### 3.4.3. Protótipo do Projeto com MQTT e I2C (sprint 3)
 
