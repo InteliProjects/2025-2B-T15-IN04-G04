@@ -56,8 +56,6 @@ _Descreva as etapas da metodologia RM-ODP que foram utilizadas para o desenvolvi
 
 ## 3.1. Domínio de Fundamentos de Negócio
 
-_Link para os templates de negócios: https://drive.google.com/drive/folders/1lTqisJ_gxxtc5J5aXM8ula2kQ4MsII_M?usp=sharing_
-
 ### 3.1.1. Contexto da Indústria (sprint 1)
 
 O setor automotivo brasileiro é marcado por alta competitividade, rápidas transformações tecnológicas e crescente demanda por soluções sustentáveis. Nesse cenário, a Renault do Brasil busca consolidar sua presença e elevar participação em segmentos de maior valor agregado, como SUVs compactos e veículos eletrificados. Inovação, eficiência operacional e capacidade de adaptação às tendências globais são fatores determinantes para a competitividade da marca no país.
@@ -93,7 +91,7 @@ O modelo da Renault do Brasil é centrado na produção local e exportação (Co
 
   <img src="../assets/fPorter.png">
 
-<sup>Fonte: Imagem produzida pelos autores(2025)</sup>
+<sup>Fonte: Material produzido pelos autores (2025).</sup>
 
 </div>
 
@@ -107,7 +105,7 @@ O modelo da Renault do Brasil é centrado na produção local e exportação (Co
 
   <img src="../assets/swot.png">
 
-<sup>Fonte: Imagem produzida pelos autores(2025)</sup>
+<sup>Fonte: Material produzido pelos autores (2025).</sup>
 
 </div>
 
@@ -183,7 +181,7 @@ Esses indicadores serão monitorados por logs automáticos e validações em cam
 
   <img src="../assets/canvas.png">
 
-<sup>Fonte: Imagem produzida pelos autores(2025)</sup>
+<sup>Fonte: Material produzido pelos autores (2025).</sup>
 
 </div>
 
@@ -242,7 +240,7 @@ Esses indicadores serão monitorados por logs automáticos e validações em cam
 
 ![Matriz de Riscos](../assets/riscos.jpg)
 
-<sup>Fonte: Material produzido pelos autores (2025)</sup>
+<sup>Fonte: Material produzido pelos autores (2025).</sup>
 
 </div>
 
@@ -287,7 +285,7 @@ Esses indicadores serão monitorados por logs automáticos e validações em cam
 
 ![Matriz de Oportunidades](../assets/oportunidades.jpg)
 
-<sup>Fonte: Material produzido pelos autores (2025)</sup>
+<sup>Fonte: Material produzido pelos autores (2025).</sup>
 
 </div>
 
@@ -404,11 +402,13 @@ Esses indicadores serão monitorados por logs automáticos e validações em cam
 &nbsp; &nbsp; &nbsp; &nbsp;Uma lista de materiais bem estruturada geralmente é hierárquica, com o produto acabado no topo, incluindo códigos de produtos, descrições de peças, quantidades, custos e especificações adicionais. Conforme explicitado pela Tecnicon (2022), uma BOM eficiente deve documentar todos os itens que serão usados na produção, incluindo elementos que podem parecer irrelevantes, como etiquetas, cola, fiação e caixas. Além disso, deve anexar todos os documentos e arquivos importantes para consulta, e levar em consideração quem irá consultar a BOM, incluindo o máximo possível de detalhes para evitar confusões, problemas de qualidade ou atrasos.<br>
 &nbsp; &nbsp; &nbsp; &nbsp;No contexto deste projeto, a BOM apresentada na Figura 6 detalha todos os componentes necessários para a construção do protótipo desenvolvido, incluindo microcontroladores, sensores, dispositivos de comunicação e demais elementos eletrônicos. Esta documentação é essencial para garantir a replicabilidade do projeto, facilitar a gestão de custos e assegurar que todos os componentes necessários estejam disponíveis durante o processo de desenvolvimento e montagem.
 
-<p align = "center"> Figura 6 - Bill of Materials do Projeto</p>
+<div align="center">
+<sup align = "center"> Figura 6 - Bill of Materials do Projeto</sup>
 
 <img src= "../assets/BOM.jpg"></img>
 
-<p align= "center"> Fonte: material produzido pelos autores (2025).</p>
+<sup align= "center"> Fonte: Material produzido pelos autores (2025).</sup>
+</div>
 
 ## 3.2. Domínio de Fundamentos de Experiência de Usuário
 
@@ -416,14 +416,15 @@ Esses indicadores serão monitorados por logs automáticos e validações em cam
 
 Segundo Page Laubheimer, especialista sênior em Experiência do Usuário no Nielsen Norman Group, personas são representações fictícias, porém fundamentadas em características reais e identificáveis do público-alvo de um produto ou serviço. No contexto deste projeto, as personas abaixo foram criadas para representar os principais perfis que interagem com o sistema de captura e análise de ruídos automotivos, considerando aspectos como nome, idade, moradia, formação, status, hobby, personalidade, uma frase marcante, biografia, frustrações, motivações e interesses. A definição detalhada dessas personas orienta decisões de produto, priorização de funcionalidades e comunicação com usuários reais.
 
----
-### Persona 1 — Piloto de teste: Carlos Montan
+#### Persona 1 — Piloto de teste: Carlos Montan
 
-<p align = "center"> Figura 7 - Persona do Piloto de Teste </p>
+<div align="center">
+<sup align = "center"> Figura 7 - Persona do Piloto de Teste </sup>
 
 <img src="../assets/piloto_persona.png" alt="piloto"/>
 
-<p align= "center"> Fonte: material produzido pelos autores (2025).</p>
+<sup align= "center"> Fonte: Material produzido pelos autores (2025).</sup>
+</div>
 
 Perfil
 - Nome: Carlos Montan
@@ -461,57 +462,15 @@ Interesses
 Cenários de uso
 - Durante corrida de testes, registra vídeo+áudio+marca temporal; ao enviar ao time, o problema é reproduzido e resolvido sem necessidade de novo teste.
 
----
-### Persona 2 — Motorista: Jorge Pinto
+### Persona 2 — Analista de Dados: Lemuel Bacco
 
-<p align = "center"> Figura 8 - Persona do Motorista </p>
-
-<img src="../assets/motorista_persona.png" alt="motorista"/>
-
-<p align= "center"> Fonte: material produzido pelos autores (2025).</p>
-
-Perfil
-- Nome: Jorge Pinto
-- Gênero: Masculino
-- Idade: 33 anos
-- Cidade: São Paulo, SP
-- Formação: Administração/Finanças (Analista financeiro)
-- Posição: Usuário/motorista frequente
-- Estado civil: Casado
-- Hobby: Viagens de carro e passeios de fim de semana
-
-Biografia
-Jorge é analista financeiro que usa o carro diariamente como espaço de relaxamento. Valoriza conforto, silêncio e previsibilidade nas viagens. Ruídos e vibrações interrompem sua experiência, gerando frustração e insegurança sobre a condição do veículo.
-
-Frase marcante
-“Quero dirigir em paz, não ficar adivinhando o que o carro está me dizendo.”
-
-Frustrações (dores)
-- Ruídos constantes que comprometem o conforto
-- Dificuldade em descrever problemas às oficinas
-- Tempo perdido em idas e vindas para consertos mal diagnosticados
-
-Motivações
-- Ter um carro silencioso e confiável
-- Receber diagnósticos claros e rápidos
-- Minimizar tempo e esforço com manutenção corretiva
-
-Interesses
-- Conforto e ergonomia;
-- Soluções práticas e sem complicação;
-- Tecnologia que facilite diagnósticos do veículo.
-
-Cenários de uso
-- Antes de uma viagem, checa relatório do veículo via app; vê que o ruído identificado foi corrigido e viaja tranquilo com a esposa.
-
----
-### Persona 3 — Analista de Dados: Lemuel Bacco
-
-<p align = "center"> Figura 9 - Persona do Analista de Dados </p>
+<div align="center">
+<sup align = "center"> Figura 8 - Persona do Analista de Dados </sup>
 
 <img src="../assets/analista_persona.png" alt="analista"/>
 
-<p align= "center"> Fonte: material produzido pelos autores (2025).</p>
+<sup align= "center"> Fonte: material produzido pelos autores (2025).</sup>
+</div>
 
 Perfil
 - Nome: Lemuel Bacco
@@ -549,13 +508,13 @@ Interesses
 Cenários de uso
 - Após um teste, processa registros sincronizados e identifica padrão de ruído relacionado à suspensão traseira em baixa velocidade; propõe ajuste priorizado que evita várias reiterações de projeto.
 
----
-
 Conclusão
-Essas três personas, o piloto prático e detalhista (Carlos), o motorista que busca conforto e previsibilidade (Jorge) e o analista de dados técnico e colaborativo (Lemuel), oferecem um quadro integrado dos usuários que interagem com o sistema de captura e análise de ruídos. Utilizar esses perfis ajuda a priorizar funcionalidades como sincronização multimídia, templates padronizados de registro, dashboards de correlação para garantir eficácia técnica e adesão humana.
+&emsp; Essas três personas, o piloto prático e detalhista (Carlos), o motorista que busca conforto e previsibilidade (Jorge) e o analista de dados técnico e colaborativo (Lemuel), oferecem um quadro integrado dos usuários que interagem com o sistema de captura e análise de ruídos. Utilizar esses perfis ajuda a priorizar funcionalidades como sincronização multimídia, templates padronizados de registro, dashboards de correlação para garantir eficácia técnica e adesão humana.
 
 
 ### 3.2.2. Jornada do Usuário e Storyboard (sprint 2)
+
+&emsp; Para garantir que um sistema IoT resolva problemas reais e seja verdadeiramente intuitivo, a análise da experiência do usuário é fundamental. Deve-se focar na funcionalidade técnica e se concentrar em como o produto se encaixa no cotidiano do público. Nesta sprint, duas ferramentas foram aplicadas para traduzir a pesquisa em design: a Jornada do Usuário e o Storyboard.
 
 #### 3.2.2.1 Jornada do Usuário
 
@@ -565,49 +524,29 @@ Essas três personas, o piloto prático e detalhista (Carlos), o motorista que b
 
 &emsp; Para a persona do piloto de teste, Carlos Montan, foi realizada uma análise comparativa da jornada de trabalho em duas etapas: uma antes da implementação da solução IoT e outra após sua adoção. A primeira jornada demonstra como o fluxo atual é marcado pela insatisfação, evidenciando a fragilidade do processo manual de coleta de dados, que depende da percepção e intervenção humana. Por outro lado, a segunda jornada ilustra a transformação desse fluxo, agora marcado pela satisfação com os resultados, que passam a ser obtidos em maior volume, de maneira organizada e com esforço significativamente reduzido.
 
-#### Jornada de Carlos Montan antes da solução IoT**
+#### Jornada de Carlos Montan (estado atual)
 
-&emsp; A jornada do piloto de teste antes da solução (Figura X) é dividida em cinco etapas. Inicia com o Planejamento da Corrida, onde Carlos identifica a necessidade de testar os veículos. Segue para a Escolha dos Dados, fase em que a persona analisa quais métricas são prioritárias para os testes, como os de Squeak and Rattle. A terceira etapa é a Realização da Corrida de Teste, na qual ele executa o plano para obter as métricas definidas. O principal ponto de dor ocorre na Verificação dos Dados: após a corrida, o piloto percebe a desorganização nas anotações manuais e sente-se frustrado. Por fim, na Entrega dos Dados, mesmo insatisfeito com a qualidade do material, ele envia o que foi coletado apenas para não perder o prazo de entrega.
+&emsp; A jornada do piloto de teste antes da solução (Figura 9) é dividida em cinco etapas. Inicia com o Planejamento da Corrida, onde Carlos identifica a necessidade de testar os veículos. Segue para a Escolha dos Dados, fase em que a persona analisa quais métricas são prioritárias para os testes, como os de Squeak and Rattle. A terceira etapa é a Realização da Corrida de Teste, na qual ele executa o plano para obter as métricas definidas. O principal ponto de dor ocorre na Verificação dos Dados: após a corrida, o piloto percebe a desorganização nas anotações manuais e sente-se frustrado. Por fim, na Entrega dos Dados, mesmo insatisfeito com a qualidade do material, ele envia o que foi coletado apenas para não perder o prazo de entrega.
 
 <div align="center">
-<sup>Figura X: Jornada de usuário antes da solução IoT - Carlos Montan</sup>
+<sup>Figura 9: Jornada de usuário antes da solução IoT - Carlos Montan</sup>
 <img src="../assets/jornada_carlos_antes.png">
 <sub>Fonte: Material produzido pelos autores (2025)</sub>
 </div>
 
-&emsp; Na primeira fase, de planejamento da corrida, as ações de Carlos é focada na organização: ele identifica a necessidade de testes de qualidade, analisa e seleciona os veículos da Renault e planeja os dias e pistas para a execução. O principal touchpoint identificado nesta etapa é a sua agenda digital, onde ele centraliza todo o cronograma. O sentimento de Carlos é neutro, indicando uma atividade rotineira, e seu pensamento ("Preciso realizar um corrida de teste") reflete apenas o início da tarefa. Embora esta fase inicial funcione, ela dá início ao fluxo manual que, como visto no final da jornada, apresenta claras oportunidades para automatizar e melhorar a eficiência geral dos testes.
+&emsp; Portanto, a jornada de Carlos antes da solução termina em seu ponto emocional mais baixo, evidenciando um processo falho. O insight central é que o fluxo de trabalho é insustentável: o "vale de frustração" na Verificação não é um imprevisto, mas a consequência da coleta manual e subjetiva definida nas etapas anteriores. A dor do usuário reside na dependência da percepção humana e das ferramentas analógicas, que invalidam seu esforço e tornam a organização dos dados impossível. Isso força o piloto a uma entrega de baixa qualidade: ele entrega dados imprecisos apenas para "cumprir os prazos", confirmando a necessidade urgente de uma intervenção que garanta a integridade da coleta.
 
-&emsp; Na segunda fase, de escolha dos dados para analisar, Carlos escolhe o método de coleta. Ele define quais dados são cruciais e como irá aferi-los, seja por sensores existentes ou por anotações pontuais. O touchpoint chave aqui é sua prancheta de informações, uma ferramenta analógica onde ele organiza esse planejamento. O sentimento de Carlos torna-se reflexivo, e seus pensamentos ("Trei escolher os melhores dados", "Preciso decidir como eu vou anotar estes dados") revelam um ponto crítico de decisão manual. É nesta fase que a oportunidade de melhoria se torna clara: a definição de dados é subjetiva e depende do piloto, criando a base para a frustração futura com a coleta imprecisa.
+#### Jornada de Carlos Montan (estado futuro)
 
-&emsp; Na terceira fase, de realização da corrida de teste, inicia a execução do teste de qualidade, na qual Carlos prepara o veículo, inicia o trajeto planejado e começa a coleta de dados. O touchpoint crítico desta etapa é a planilha no papel, uma ferramenta manual para registrar as métricas durante o percurso. O sentimento dele é de satisfação, pois o planejamento está sendo executado, mas seus pensamentos revelam a falha central do processo. Ao pensar "Vou anotar somente nos momentos necessários", ele admite a limitação humana de não conseguir capturar todos os dados. Esta é a origem da principal oportunidade detectada: a necessidade de automatizar a aferição para superar a imprecisão da coleta manual.
-
-&emsp; Na quarta fase, de verificação dos dados, a descrição se concentra no pós-teste, onde o fluxo de trabalho manual revela sua maior falha. Carlos digitaliza suas anotações no touchpoint do computador, mas percebe que, apesar de toda a preparação, os dados obtidos são imprecisos. O sentimento dele muda para frustração, pois entende que a coleta foi ineficaz por depender da "percepção e capacidade humana". Seus pensamentos ("Apesar do planejamento, não obteve dados eficientes", "Queira aproveitar melhor os meus teste") confirmam essa frustração. Esta é a fase de maior dor, que expõe a principal oportunidade do projeto: a necessidade de um sistema que garanta a precisão dos dados, eliminando a dependência do esforço e percepção manual do piloto.
-
-&emsp; Na quinta fase, de entrega dos dados, a descrição chega no ponto mais baixo da jornada. Carlos, após tentar organizar os dados sem sucesso, decide enviá-los aos engenheiros da Renault. O touchpoint utilizado é o e-mail. O sentimento é de total insatisfação com o trabalho, e seus pensamentos ("Não tenho como melhorar, vou enviar assim mesmo", "Não consigo organizar os dados") refletem sua frustração. Ele envia os dados não por qualidade, mas para "cumprir os prazos", reconhecendo que os erros eram "inevitáveis" devido à limitação da coleta manual. Este ato de entrega forçada é a confirmação final das oportunidades de automatizar a aferição e melhorar a eficiência de todo o processo.
-
-&emsp; A jornada de Carlos, portanto, termina em seu ponto mais baixo. O processo, que começa neutro, acaba em um vale emocional de frustração nas Fases 4 e 5, onde o piloto constata que o método de coleta manual é ineficaz e seus dados são imprecisos. O insight claro é que a dor do usuário reside na dependência da percepção humana e nas ferramentas analógicas (prancheta e papel). Esta falha demonstra a necessidade de uma intervenção tecnológica, cuja transformação positiva é detalhada na jornada a seguir, após a implementação da solução IoT.
-
-#### Jornada de Carlos Montan com a solução IoT
-
-&emsp; A jornada do piloto de teste após a solução (Figura Y) também é dividida em cinco etapas, demonstrando a transformação do fluxo de trabalho. A jornada inicia com o mesmo Planejamento da Corrida. A mudança começa na Configuração do Dispositivo IoT, onde Carlos deixa de usar a prancheta e passa a usar a plataforma web em seu computador para examinar e validar as métricas. A terceira etapa, Realização da Corrida de Teste, é otimizada: o dispositivo IoT coleta automaticamente os dados em um banco de dados. O principal ponto de satisfação ocorre na Verificação dos Dados: após a corrida, o piloto acessa a plataforma web e fica muito feliz ao constatar a grande quantidade e qualidade dos dados obtidos. Por fim, na Entrega dos Dados, ele envia os resultados por e-mail aos engenheiros, satisfeito por ter obtido um material organizado e com muito menos esforço.
+&emsp; A jornada do piloto de teste após a solução (Figura 10) também é dividida em cinco etapas, demonstrando a transformação do fluxo de trabalho. A jornada inicia com o mesmo Planejamento da Corrida. A mudança começa na Configuração do Dispositivo IoT, onde Carlos deixa de usar a prancheta e passa a usar a plataforma web em seu computador para examinar e validar as métricas. A terceira etapa, Realização da Corrida de Teste, é otimizada: o dispositivo IoT coleta automaticamente os dados em um banco de dados. O principal ponto de satisfação ocorre na Verificação dos Dados: após a corrida, o piloto acessa a plataforma web e fica muito feliz ao constatar a grande quantidade e qualidade dos dados obtidos. Por fim, na Entrega dos Dados, ele envia os resultados por e-mail aos engenheiros, satisfeito por ter obtido um material organizado e com muito menos esforço.
 
 <div align="center">
-<sup>Figura X: Jornada de usuário depois da solução IoT - Carlos Montan</sup>
+<sup>Figura 10: Jornada de usuário depois da solução IoT - Carlos Montan</sup>
 <img src="../assets/jornada_carlos_depois.png">
 <sub>Fonte: Material produzido pelos autores (2025)</sub>
 </div>
 
-&emsp; Na primeira fase, de planejamento da corrida, as ações de Carlos permanece inalterada: ele percebe a necessidade de testes, analisa os carros da Renault e seleciona os veículos. O touchpoint continua sendo sua agenda digital, que ele usa para planejar os dias e pistas dos testes. O sentimento dele é neutro, e seus pensamentos ("Preciso realizar um corrida de teste", "Vou organizar os testes dos carros") refletem uma atividade de rotina. Esta fase não apresenta oportunidades de mudança, pois o núcleo da solução IoT não está no agendamento, mas sim na coleta e análise de dados que começarão na próxima fase.
-
-&emsp; Na segunda fase, de configuração do dispositivo IoT, há a primeria troca do processo manual de escolha dos dados para a plataforma do sistema IoT. Carlos examina as configurações do dispositivo, toma conhecimento das métricas que serão coletadas e se certifica de como o processo ocorrerá corretamente. Por fim, ele instala o dispositivo fisicamente no carro. Os touchpoints saem da prancheta e do papel e entram o computador e a plataforma web para a configuração. O sentimento de Carlos é de satisfação, e seus pensamentos ("Vou analisar quais dados...", "Vou usar a plataforma web...") refletem agilidade e confiança. A oportunidade aqui é a garantia da qualidade dos dados desde o início, eliminando a subjetividade da "escolha" manual da fase anterior.
-
-&emsp; Na terceira fase, da realização da corrida de teste, a etapa mostra as principais mudanças que ocorreram com a inserção do dispositivo IoT. Carlos prepara o carro, define a pista no dispositivo IoT e inicia a corrida. Enquanto ele pilota focado nas condições planejadas, o touchpoint principal, o dispositivo IoT, assume toda a responsabilidade pela coleta, reunindo os dados automaticamente em um banco de dados. O sentimento de Carlos é de satisfação, pois ele não precisa mais dividir sua atenção. Seus pensamentos ("Vou obter o máximo de dados possível!", "Vou usar o dispositivo para anotar os dados!") refletem a confiança na ferramenta. A oportunidade é a garantia de dados monitorados com muito mais volume e qualidade, pois elimina a anotação manual.
-
-&emsp; Na quarta fase, da verificação dos dados, nessa etpa ocorre o momento de maior impacto positivo, onde o "vale" da jornada anterior se torna o principal "pico" desta. Carlos verifica os dados obtidos diretamente no touchpoint da plataforma web. O sentimento dele é de "muito feliz" com o próprio desempenho, pois percebe que conseguiu uma "grande quantidade de dados" e que suas corridas foram "mais produtivas com menos esforço". Seus pensamentos ("Meu planejamento teve bons resultados!", "Consegui aproveitar bem os meus teste.") confirmam a validação do novo processo. A oportunidade realizada aqui é a garantia da qualidade e quantidade dos dados, graças ao monitoramento automatizado, resolvendo a principal dor do usuário.
-
-&emsp; Na última fase, de entrega dos dados, ocorre a conclusão bem-sucedida do fluxo de trabalho. Após verificar a alta qualidade dos dados na plataforma, Carlos os envia para os engenheiros da Renault usando o touchpoint do e-mail. O sentimento é de total satisfação com o trabalho, pois ele conseguiu obter uma "grande quantidade de dados de maneira organizada e sem muito esforço". Seus pensamentos ("Vou enviar os dados organizados que eu obtive!", "Foi uma boa corrida de teste e estou feliz com isso!") confirmam o sucesso da entrega. As oportunidades de "Garantir a qualidade dos dados" e "Garantir a organização" foram plenamente atendidas, transformando o ponto de maior frustração da jornada anterior no desfecho positivo desta.
-
-&emsp; A jornada de Carlos após a solução conclui uma transformação completa da experiência. O fluxo elimina os vales emocionais e converte o antigo ponto de frustração no principal pico de satisfação, onde o piloto se sente "muito feliz" e "satisfeito". O feedback implícito é que suas corridas são "mais produtivas com menos esforço", e o insight principal é que ele deixa de ser um coletor manual para se tornar um analista eficiente. Os ganhos com a solução são: a coleta automatizada, organizada, e a garantia de um maior volume e qualidade dos dados, resolvendo todas as dores do processo anterior.
+&emsp; Portanto, a jornada após a solução conclui uma transformação na experiência do piloto. O fluxo elimina os vales emocionais do processo anterior e converte o que era o ponto de maior frustração (a Verificação) no principal pico de felicidade. O insight central é que Carlos deixa de ser um coletor de dados manual, sobrecarregado e impreciso, para se tornar um piloto focado e um analista eficiente. A solução validou seu sucesso ao resolver as dores centrais: a coleta agora é automatizada, os dados chegam organizados e o volume obtido é muito superior, transformando a etapa de maior dificuldade e frustração em um momento de total satisfação para o usuário.
 
 ### 3.2.2.1.2. Jornada de Lemuel Bacco – Analista de Dados
 
@@ -616,27 +555,17 @@ Essas três personas, o piloto prático e detalhista (Carlos), o motorista que b
 
 #### Jornada de Lemuel Bacco antes da solução IoT
 
-&emsp; A jornada de Lemuel antes da solução (Figura X) é dividida em cinco etapas. Inicia com o Planejamento do Teste, onde ele define os objetivos e escolhe os sensores e veículos manualmente. Na fase de Escolha dos Dados, Lemuel seleciona os trechos mais críticos com base em observações e registros físicos. A terceira etapa, Execução dos Testes, envolve a coleta manual dos dados de vibração, com registros feitos em planilhas e documentos estáticos. O ponto de maior dor ocorre na Verificação dos Dados, quando Lemuel percebe que os registros são imprecisos e que a definição dos eventos depende de interpretação subjetiva. Por fim, na Interpretação e Comunicação dos Resultados, ele organiza os dados como pode e os apresenta em relatórios simples, sentindo que poderia ter gerado mais valor se tivesse ferramentas adequadas.
+&emsp; A jornada de Lemuel antes da solução (Figura 11) é dividida em cinco etapas. Inicia com o Planejamento do Teste, onde ele define os objetivos e escolhe os sensores e veículos manualmente. Na fase de Escolha dos Dados, Lemuel seleciona os trechos mais críticos com base em observações e registros físicos. A terceira etapa, Execução dos Testes, envolve a coleta manual dos dados de vibração, com registros feitos em planilhas e documentos estáticos. O ponto de maior dor ocorre na Verificação dos Dados, quando Lemuel percebe que os registros são imprecisos e que a definição dos eventos depende de interpretação subjetiva. Por fim, na Interpretação e Comunicação dos Resultados, ele organiza os dados como pode e os apresenta em relatórios simples, sentindo que poderia ter gerado mais valor se tivesse ferramentas adequadas.
 
-<p align="center"> Figura 10 - Jornada de usuário do analista de dados antes da solução </p>
+<div align="center">
+<sup align="center"> Figura 11 - Jornada de usuário do analista de dados antes da solução </sup>
 <img src="../assets/analistaANT.jpg" alt="jornada do analista"/>
-<p align="center">Fonte: Material produzido pelos autores (2025)
-</p>
+<sup align="center">Fonte: Material produzido pelos autores (2025)
+</sup>
+</div>
 
 
-&emsp; Na primeira fase, de planejamento do teste, Lemuel foca na estruturação do processo. Ele define os objetivos, escolhe os sensores e os locais de instalação, além de selecionar os veículos que serão utilizados. O principal touchpoint é sua planilha de planejamento, onde registra manualmente as decisões. O sentimento é neutro, refletindo uma atividade rotineira, e seu pensamento ("Preciso organizar os testes") marca o início de um fluxo que, embora funcional, já demonstra limitações por depender de ferramentas analógicas.
-
-&emsp; Na segunda fase, de escolha dos dados para análise, Lemuel precisa decidir quais trechos dos testes serão priorizados. Ele baseia suas escolhas em volume, variação e ocorrência de falhas, utilizando registros físicos e observações diretas. O touchpoint é sua prancheta de campo, onde anota os critérios de seleção. O sentimento torna-se mais animado, pois ele acredita estar fazendo boas escolhas, mas seus pensamentos ("Quero focar nos trechos mais críticos", "Preciso garantir que os dados sejam úteis") revelam a subjetividade do processo e a ausência de padronização.
-
-&emsp; Na terceira fase, de execução dos testes, Lemuel acompanha a coleta de dados com atenção. Os sensores registram as vibrações, mas o armazenamento e a identificação de falhas são feitos manualmente. O touchpoint é a planilha impressa, onde ele anota os eventos durante os testes. O sentimento é de satisfação, pois o plano está sendo executado, mas seus pensamentos ("Vou registrar os dados mais relevantes", "Preciso ficar atento aos picos de vibração") mostram que ele reconhece a limitação de não conseguir capturar tudo com precisão.
-
-&emsp; Na quarta fase, de verificação dos dados, Lemuel inicia a análise dos registros. Ele define e delimita os eventos manualmente, validando os dados com base em sua experiência e em discussões com a equipe. O touchpoint é o computador, onde ele digitaliza os registros e tenta organizar os dados. O sentimento muda para frustração, pois percebe que os dados são incompletos e que a análise depende demais da interpretação humana. Seus pensamentos ("Não consigo garantir que os dados estejam corretos", "Faltam informações importantes") evidenciam a dor dessa etapa.
-
-&emsp; Na quinta fase, de interpretação e comunicação dos resultados, Lemuel escolhe os gráficos e métricas que melhor representam os dados coletados. Ele monta relatórios simples e compartilha com a equipe técnica. O touchpoint é o e-mail, onde envia os documentos. O sentimento é de leve felicidade por concluir o trabalho, mas seus pensamentos ("Fiz o melhor que pude com os dados que tinha", "Espero que consigam aproveitar") revelam que ele reconhece as limitações do processo e gostaria de ter ferramentas mais robustas para gerar insights mais precisos.
-
-
-&emsp; A jornada de Lemuel termina com um misto de satisfação e frustração. O processo, que começa neutro, passa por momentos de engajamento e termina com a constatação de que a coleta e análise manual são insuficientes para garantir precisão e eficiência. O principal insight é que a dor do usuário está na dependência de ferramentas analógicas e na subjetividade da interpretação. Essa falha demonstra a necessidade de uma solução tecnológica que automatize etapas críticas e amplie a capacidade analítica do analista de dados. A transformação positiva desse fluxo será detalhada na jornada seguinte, após a implementação da solução.
-
+&emsp; Portanto, a jornada de Lemuel antes da solução evidencia um fluxo de trabalho limitado, não por falha do analista, mas por ferramentas inadequadas. O processo, que se mantém emocionalmente estável, atinge seu principal ponto de atrito na Fase 4 de verificação. É nesse momento que Lemuel constata que a coleta manual gera registros imprecisos e que a análise depende de interpretação subjetiva, e não de dados brutos confiáveis. O principal aprendizado é que a dor do usuário é a do potencial perdido: ele é forçado a gastar seu tempo em coleta e organização manual, em vez de se dedicar à análise estratégica. A entrega final de "relatórios simples" é a consequência direta dessa limitação, confirmando a necessidade de uma solução que automatize a coleta e permita ao analista gerar insights mais profundos.
 
 ### 3.2.2.1.3. Jornada de Lemuel Bacco – Após a Solução
 
@@ -645,39 +574,16 @@ Essas três personas, o piloto prático e detalhista (Carlos), o motorista que b
 
 #### Jornada de Lemuel Bacco com a solução IoT
 
-&emsp; A jornada com a solução (Figura Y) mantém as cinco etapas principais, mas cada uma delas é aprimorada com o uso de ferramentas digitais e automação. No Planejamento do Teste, Lemuel utiliza sistemas integrados para definir objetivos e configurar sensores com mais precisão. Na Escolha dos Dados, ele conta com algoritmos que sugerem automaticamente os trechos mais relevantes com base em padrões históricos. Durante a Execução dos Testes, os dados são coletados em tempo real e armazenados automaticamente, eliminando falhas humanas. Na Verificação dos Dados, a solução identifica e delimita eventos com base em critérios técnicos, permitindo validação rápida e confiável. Por fim, na Interpretação e Comunicação dos Resultados, Lemuel utiliza dashboards interativos para apresentar os dados de forma clara e visual, facilitando a tomada de decisão pelas áreas técnicas.
+&emsp; A jornada com a solução (Figura 12) mantém as cinco etapas principais, mas cada uma delas é aprimorada com o uso de ferramentas digitais e automação. No Planejamento do Teste, Lemuel utiliza sistemas integrados para definir objetivos e configurar sensores com mais precisão. Na Escolha dos Dados, ele conta com algoritmos que sugerem automaticamente os trechos mais relevantes com base em padrões históricos. Durante a Execução dos Testes, os dados são coletados em tempo real e armazenados automaticamente, eliminando falhas humanas. Na Verificação dos Dados, a solução identifica e delimita eventos com base em critérios técnicos, permitindo validação rápida e confiável. Por fim, na Interpretação e Comunicação dos Resultados, Lemuel utiliza dashboards interativos para apresentar os dados de forma clara e visual, facilitando a tomada de decisão pelas áreas técnicas.
 
-
-<p align="center"> Figura 10 - Jornada de usuário do analista de dados antes da solução </p>
+<div align="center">
+<sup align="center"> Figura 12 - Jornada de usuário do analista de dados antes da solução </sup>
 <img src="../assets/analistaDEP.jpg" alt="jornada do analista"/>
-<p align="center">Fonte: Material produzido pelos autores (2025)
-</p>
+<sup align="center">Fonte: Material produzido pelos autores (2025)
+</sup>
+</div>
 
-
-&emsp;Na primeira fase, de planejamento do teste, Lemuel acessa a plataforma digital para configurar os sensores e definir os objetivos com base em parâmetros pré-estabelecidos. O touchpoint principal é o sistema de planejamento integrado, que centraliza todas as informações. O sentimento é de confiança, e seu pensamento ("Com a plataforma, consigo planejar com mais precisão") reflete a segurança trazida pela automação.
-
-&emsp;Na segunda fase, de escolha dos dados para análise, Lemuel utiliza filtros inteligentes que destacam os trechos mais críticos automaticamente. O sistema sugere os pontos com maior variação e ocorrência de falhas, com base em testes anteriores. O touchpoint é o dashboard de análise preditiva. O sentimento é de entusiasmo, e seus pensamentos ("Esses dados já vêm filtrados", "Consigo focar no que realmente importa") mostram o ganho de eficiência e foco.
-
-&emsp;Na terceira fase, de execução dos testes, Lemuel acompanha a coleta em tempo real por meio de gráficos dinâmicos. Os sensores enviam os dados diretamente para a nuvem, e o sistema registra tudo sem intervenção manual. O touchpoint é o painel de monitoramento. O sentimento é de satisfação, e seus pensamentos ("Tudo está sendo registrado automaticamente", "Posso me concentrar na análise") revelam o alívio por não precisar se preocupar com falhas de registro.
-
-&emsp;Na quarta fase, de verificação dos dados, Lemuel utiliza ferramentas de validação automática que identificam e delimitam os eventos com base em critérios técnicos. O sistema destaca inconsistências e sugere correções. O touchpoint é o módulo de verificação inteligente. O sentimento é de confiança, e seus pensamentos ("Os dados estão limpos e prontos", "A análise será mais precisa") mostram que ele confia na qualidade do material.
-
-&emsp;Na quinta fase, de interpretação e comunicação dos resultados, Lemuel monta relatórios interativos com gráficos e métricas gerados automaticamente. Ele compartilha os insights com a equipe por meio de apresentações visuais e dashboards integrados. O touchpoint é o sistema de visualização de dados. O sentimento é de orgulho, e seus pensamentos ("Esses dados vão ajudar muito o projeto", "A entrega está clara e completa") confirmam que a solução trouxe impacto real para o trabalho.
-
-
-&emsp;A jornada de Lemuel após a solução termina em seu ponto mais alto. O processo, antes marcado por esforço manual e insegurança, agora é fluido, confiável e produtivo. O principal insight é que a dor do usuário foi resolvida com a automação da coleta e análise, permitindo que Lemuel atue como analista estratégico, focado em gerar valor para o projeto. A solução tecnológica não apenas melhora a eficiência, mas transforma a experiência do usuário, elevando a qualidade dos testes e dos dados entregues.
-
-&emsp; Para garantir que um sistema IoT resolva problemas reais e seja verdadeiramente intuitivo, a análise da experiência do usuário é fundamental. Deve-se focar na funcionalidade técnica e se concentrar em como o produto se encaixa no cotidiano do público. Nesta sprint, duas ferramentas foram aplicadas para traduzir a pesquisa em design: a Jornada do Usuário e o Storyboard.
-
-
----
-
-_Coloque aqui seu Storyboard:_
-
-- _Ilustração sequencial da interação do usuário com a solução._
-- _Enfatiza fluxo, interações e narrativa visual._
-- _Destaca pontos de atrito ou oportunidades na experiência._
-- _Criar ao menos um storyboard._
+&emsp; Dessa forma, a jornada de Lemuel após a solução é uma narrativa de transformação. O fluxo, antes manual e de baixa confiança, torna-se automatizado e preciso, permitindo que o analista atue em seu pleno potencial. O insight central é a libertação da subjetividade: a plataforma assume as tarefas de coleta e verificação (Fases 3 e 4), eliminando o principal ponto de atrito. Isso muda o papel de Lemuel, que deixa de ser um organizador de dados para se tornar um analista estratégico. O pico emocional de "orgulho" (Fase 5) é a validação final: a solução não apenas otimizou o trabalho, mas permitiu que ele gerasse insights interativos e de alto valor.
 
 #### 3.2.2.2 Storyboards
 
@@ -685,27 +591,16 @@ _Coloque aqui seu Storyboard:_
 
 ##### 3.2.2.2.1. Storyboard - Piloto de teste
 
-&emsp;O storyboard a seguir (Figura X) ilustra como o piloto de teste, Carlos Montan, interage com a solução IoT durante um cenário real de pista:
+&emsp; O storyboard a seguir (Figura 13) ilustra a aplicação prática da solução IoT, detalhando a nova experiência de Carlos Montan. A narrativa visual começa com a preparação do piloto, que se posiciona no veículo com foco total na pista. Imediatamente, o sistema reage, a plataforma web confirma o funcionamento do sistema IoT. A cena seguinte estabelece o contexto dos sensores externos, que iniciam a sincronização dos dados. Com o sistema pronto, o teste começa, e o storyboard foca na ação principal: Carlos pilota o veículo focado no percurso, enquanto o dispositivo IoT coleta todos os dados de forma passiva e automática. A sequência conclui com o resultado imediato, onde os dados coletados durante a corrida são enviados ao banco de dados e já aparecem organizados na plataforma web para análise.
 
-<div align="center"> <sup>Figura X: Storyboard - piloto de teste</sup> <img src="../assets/storyboard_piloto.png"> <sup>Fonte: Material produzido pelos autores (2025)</sup> </div>
+<div align="center"> 
+<sup>Figura 13: Storyboard - piloto de teste</sup> 
+<img src="../assets/storyboard_piloto.png"> 
+<sup>Fonte: Material produzido pelos autores (2025)</sup> </div>
 
-&emsp; O storyboard de Carlos Montan inicia com o motorista posicionado na pista, dentro do automóvel de teste. O quadro foca em suas ações preparatórias, como o ajuste do cinto e a observação da pista. A sua expressão de "foco total" ilustra seu estado mental, indicando que a decisão de iniciar o teste já foi tomada. Esta cena serve como o início do uso do sistema IoT, fazendo a transição suave para a ativação do sistema no próximo quadro.
-
-&emsp; Dando sequência, o segundo quadro foca na reação do sistema. A cena muda para um close no painel, destacando o ambiente digital. A tela do dispositivo é ativada, indicando o seu pleno funcionamento. Este passo confirma para Carlos que a ferramenta está operacional, fazendo a transição da preparação humana (quadro 1) para a prontidão da tecnologia (quadro 2).
-
-&emsp; O terceiro quadro detalha o início dos sensores posicionados no carro, demonstrando os diferentes locais onde essas ferramentas estão dispostas no automóvel. Durante esse processo, o sistema é inicializado e "sincroniza os dados de vibração e aceleração", indicando que as métricas aferidas serão guardadas de forma centralizada. Esta transição, que foca na prontidão da máquina, prepara o cenário para o início efetivo do teste no próximo quadro.
-
-&emsp; O quarto quadro marca o início da fase de execução do teste. A cena foca na interação de Carlos com o computador, que exibe a interface de monitoramento, enquanto o veículo já está posicionado na pista. A legenda "O teste começa" demonstra o início da corrida de teste com o preparo finalizado. O sistema IoT, pronto para registrar os dados, passa do estado de preparação do automóvel para a coleta ativa, iniciando o monitoramento do desempenho em tempo real.
-
-&emsp; O quinto quadro foca na ação principal, juntando as ações do usuário e do sistema. A cena representa o piloto dirigindo o carro, mostrando o veículo em movimento na pista de testes. A ação de Carlos é "pilotar o veículo em diferentes condições", simulando corridas que ocorreriam com os clientes. Enquanto ele se concentra no circuito, a legenda informa o funcionamento do sistema. Este quadro representa o funcionamento do sistema de acordo com as ações do motorista, onde a direção humana e a coleta de dados da máquina ocorrem simultaneamente, validando o propósito dos quadros de preparação anteriores.
-
-&emsp; O sexto quadro conclui a corrida de teste, mudando o foco da pilotagem para o resultado da coleta de dados. A cena retorna para o sistema IoT, apresentando a plataforma web onde os dados agora são visualizados. Este quadro não ilustra uma nova ação de Carlos, mas sim o resultado obtido pelo sistema a partir da corrida que o motorista concluiu. A legenda detalha o processo ("dados são coletados e enviados ao banco de dados") e apresenta o resultado ("disponibilizados na plataforma web para análise"). Esta cena encerra a narrativa do storyboard, confirmando o sucesso da coleta automatizada e servindo como transição para a etapa de verificação, que é o pico de satisfação na jornada do usuário.
-
-&emsp; Portanto, a narrativa visual do storyboard cumpre o objetivo de demonstrar a aplicação prática da solução. A sequência de etapas é lógica e fluida, guiando o observador desde o contexto inicial de preparação (o ambiente da pista e do carro) até o resultado final na plataforma digital. As transições entre os quadros são claras, alternando o foco between as ações do usuário (preparar, pilotar) e as reações do sistema (ativação da tela, coleta de dados). O detalhamento foca na parte principal de cada interação, demonstrando como o fluxo proposto elimina as dores do piloto de teste antes da implementação do dispositivo e melhora sua experiência com um processo automatizado de coleta de dados.
+&emsp; Portanto, a narrativa visual valida o fluxo do usuário com o dispositvo IoT. O storyboard guia o observador pela nova experiência, começando com a preparação do piloto e terminando com os dados prontos para análise. A história flui entre as ações de Carlos (preparar, pilotar) e as respostas do sistema (ativar, coletar, exibir). A principal informação representada é ver Carlos focado 100% na pilotagem, uma clara diferença com sua jornada anterior. Fica evidente que a principal dor do usuário, a coleta manual, foi eliminada e substituída por um processo automatizado e eficiente.
 
 ## 3.3. Solução Técnica
-
-_Nesta seção, detalhe a especificação da solução, de acordo com o disposto nas subseções._
 
 ### 3.3.1. Requisitos Funcionais (sprint 1)
 
@@ -714,6 +609,10 @@ _Nesta seção, detalhe a especificação da solução, de acordo com o disposto
 &emsp; Dessa forma, os requisitos funcionais consideram as necessidades do usuário, as exigências do negócio e os objetivos da empresa, garantindo que o sistema entregue as funcionalidades essenciais de forma eficaz. No contexto deste projeto, os requisitos funcionais foram definidos para permitir a aquisição de dados de sensores piezoelétricos e acelerômetros, sua transmissão via MQTT, armazenamento local, monitoramento em tempo real e análise por meio de relatórios e gráficos, assegurando rastreabilidade, integridade e gestão dos dispositivos conectados.
 
 &emsp; Para garantir que cada requisito funcional seja implementado de acordo com as regras de negócio, cada RF está acompanhado de sua respectiva RN, detalhando restrições ou critérios específicos para seu correto funcionamento. Esses requisitos foram evoluindo ao longo do desenvolvimento do projeto, de forma a priorizar funcionalidades essenciais (MVP) e permitir expansão futura, alinhando-se com as necessidades do parceiro e a visão estratégica do projeto.
+
+<div align="center">
+<sup>Tabela 1: Requisitos funcionais do projeto</sup>
+</div>
 
 | RF | Descrição (Requisito Funcional) | RN (Regra de Negócio) |
 | ----- | ----- | ----- |
@@ -732,11 +631,19 @@ _Nesta seção, detalhe a especificação da solução, de acordo com o disposto
 | **RF13** | O sistema deve permitir identificação única de cada dispositivo conectado à plataforma. | **RN13:** Cada dispositivo deve possuir uma chave única de identificação para comunicação segura e rastreável via MQTT. |
 | **RF14** | O sistema deve permitir a definição e gerenciamento de devices dentro da plataforma. | **RN14:** O usuário deve conseguir cadastrar, renomear e desativar devices na plataforma de forma intuitiva e segura. |
 
+<div align="center">
+<sup>Fonte: Material produzido pelos autores (2025).</sup>
+</div>
+
 ### 3.3.2. Requisitos Não Funcionais (sprint 2)
 
 &emsp; Os requisitos não funcionais orientam a qualidade do sistema, garantindo confiabilidade, eficiência, segurança, usabilidade e outras propriedades essenciais para o correto funcionamento da solução IoT. No contexto deste projeto, os RNFs foram definidos com base na norma ISO/IEC 25010 (ISO25000, 2025), priorizando atributos que asseguram performance adequada na aquisição/transmissão de dados sensoriais, segurança no acesso à plataforma e disponibilidade contínua para testes de campo.
 
 &emsp; À medida que o desenvolvimento evolui do MVP para versões futuras, esses critérios de qualidade devem ser ampliados — incluindo maior robustez, automação e escalabilidade para cenários reais de uso automotivo.
+
+<div align="center">
+<sup>Tabela 2: Requisitos não funcionais do projeto</sup>
+</div>
 
 | RNF\# | Descrição | Aspecto de Qualidade |
 | ----- | ----- | ----- |
@@ -750,6 +657,10 @@ _Nesta seção, detalhe a especificação da solução, de acordo com o disposto
 | RNF08 | O software embarcado deve ser modular, permitindo atualizações sem necessidade de reprogramar toda a solução. | Manutenibilidade |
 | RNF09 | O sistema deve assegurar a integridade dos dados, evitando perdas ou duplicações durante a transmissão e armazenamento. | Integridade da Informação |
 | RNF10 | A solução deve suportar operação contínua em testes de rodagem, sem superaquecimento ou travamentos. | Maturidade Operacional |
+
+<div align="center">
+<sup>Fonte: Material produzido pelos autores (2025)</sup>
+</div>
 
 ### 3.3.3. Arquitetura da Solução (sprint 3)
 
@@ -817,6 +728,10 @@ _Nesta seção, detalhe os resultados obtidos com a implementação, de acordo c
 
 </div>
 
+<div align="center">
+<sup>Tabela 3: Protótipo inicial do projeto</sup>
+</div>
+
 | **#** | **Bloco** | **Componente de entrada** | **Leitura da entrada** | **Componente de saída** | **Leitura da saída** | **Descrição do comportamento observado** |
 |------|------------|----------------------------|------------------------|-------------------------|----------------------|------------------------------------------|
 | 01 | MPU6050 | Aceleração X = 0 g | 0.00 m/s² | LEDs (6 unid.) | ⚫⚫⚫⚫⚫⚫ | Sistema inicial, sem movimento detectado. |
@@ -834,6 +749,10 @@ _Nesta seção, detalhe os resultados obtidos com a implementação, de acordo c
 | 13 | MPU6050 | Aceleração X constante = 0.3 g | 2.94 m/s² | LCD | “Vibr: NENHUMA” a “ALTA” | Permite testar faixa completa de vibração mantendo aceleração estável. |
 | 14 | MPU6050 | Aceleração X > 1.3 g | > 13 m/s² | LEDs (todas as cores) | piscando alternadamente | Falha simulada – movimento excessivo. |
 | 15 | Sistema completo | Entradas constantes (x=0.3 g, 1.65 V) | Leitura estável | LEDs e LCD | comportamento contínuo e coerente | Valida estabilidade e ausência de ruído nas leituras. |
+
+<div align="center">
+<sup>Fonte: Material produzido pelos autores (2025)</sup>
+</div>
 
 
 #### **Resumo do diagrama**
@@ -886,6 +805,10 @@ _Nesta seção, detalhe os resultados obtidos com a implementação, de acordo c
 </div>
 </div>
 
+<div align="center">
+<sup>Tabela 4: Primeiro protótipo offline do projeto</sup>
+</div>
+
 | # | Descrição | Pré-condição | Procedimento de teste | Pós-condição / Resultado esperado | Observações |
 |----:|---|---|---|---|---|
 | 01 | Boot e autodiagnóstico (I2C + LCD) | ESP32 alimentado; fiação I2C nos pinos SDA=16, SCL=15 | Energizar a placa e observar LCD e Serial | LCD exibe “Sistema Pronto!” e "Aguardando... Escolha pista" demonstrado na Figura X. Se o MPU6050 falhar no begin(), aparece “MPU6050 ERROR!” | Confere o fluxo de setup e saúde do barramento I2C |
@@ -908,6 +831,10 @@ _Nesta seção, detalhe os resultados obtidos com a implementação, de acordo c
 | 18 | BLE — anúncio e escrita de característica | App BLE pronto | Escanear, conectar, escrever característica “tipo de pista” | Serial registra “Tipo de pista atualizado via BLE: <valor>” | O valor é armazenado; não altera thresholds nesta versão |
 | 19 | Wi‑Fi indisponível | SSID inatingível | Energizar e observar | Serial imprime tentativas; sem publicações MQTT | Reconexão depende da rotina chamada no loop |
 | 20 | Estabilidade temporal | — | Medir intervalo entre mensagens MQTT | Período ~500 ms entre publicações | Controlado por delay(500) no loop |
+
+<div align="center">
+<sup>Fonte: Material produzido pelos autores (2025)</sup>
+</div>
 
 &emsp; Os testes que realizamos e registramos em vídeo e fotos foram bem-sucedidos. Eles comprovam que as funções centrais do protótipo, como a leitura da aceleração, a atualização do visor e a resposta das luzes de alerta, estão operando corretamente. Isso nos dá uma boa confirmação de que a lógica principal do aparelho está funcionando como planejado.
 
@@ -939,16 +866,17 @@ _Escreva, de forma resumida, sobre os principais resultados do seu projeto e fa�
 
 DAM, Rikke Friis. Storyboards Visualize Ideas. Nielsen Norman Group, 13 jan. 2019. Disponível em: https://www.nngroup.com/articles/storyboards-visualize-ideas/. Acesso em: 30 out. 2025.
 
-TRIBUNAL REGIONAL DO TRABALHO (9. Região). PDS – Processo de Desenvolvimento de Software do TRT 9ª Região. Curitiba: Secretaria de Tecnologia da Informação (STI), [s.d.]. Disponível em: https://www.trt9.jus.br/pds/index.htm. Acesso em: 22 out. 2025.
+ISO25000. ISO/IEC 25010 - System and Software Quality Models. Disponível em: https://iso25000.com/index.php/en/iso-25000-standards/iso-25010. Acesso em: 27 out. 2025.
+
+LAUBHEIMER, Page. Personas: representações fictícias, porém fundamentadas em características reais do público-alvo. Nielsen Norman Group, 2013. Disponível em: https://www.nngroup.com/articles/personas/. Acesso em: 22 out. 2025.
 
 OSTERWALDER, Alexander; PIGNEUR, Yves; SMITH, Alan. Value proposition design: how to create products and services customers want. Hoboken, NJ: John Wiley & Sons, 2014\.
 
-LAUBHEIMER, Page. Personas: representações fictícias, porém fundamentadas em características reais do público-alvo. Nielsen Norman Group, 2013. Disponível em: https://www.nngroup.com/articles/personas/. Acesso em: 22 out. 2025.
+PORTER, Michael E. Competitive Strategy: Techniques for Analyzing Industries and Competitors. New York: Free Press, 1980.
 
 ROTHER, Mike; SHOOK, John. Aprendendo a Enxergar: mapeando o fluxo de valor para agregar valor e eliminar o desperdício. 1. ed. São Paulo: Lean Institute Brasil, 2003.
 
 TECNICON. **O que é Bill of Materials (BOM), para que serve e como usar na manufatura**. Tecnicon Blog, 14 out. 2022. Disponível em: https://www.tecnicon.com.br/blog/534-O_que_e_Bill_of_Materials_BOM_para_que_serve_e_como_usar_na_manufatura. Acesso em: 23 out. 2025.
 
-PORTER, Michael E. Competitive Strategy: Techniques for Analyzing Industries and Competitors. New York: Free Press, 1980.
+TRIBUNAL REGIONAL DO TRABALHO (9. Região). PDS – Processo de Desenvolvimento de Software do TRT 9ª Região. Curitiba: Secretaria de Tecnologia da Informação (STI), [s.d.]. Disponível em: https://www.trt9.jus.br/pds/index.htm. Acesso em: 22 out. 2025.
 
-ISO25000. ISO/IEC 25010 - System and Software Quality Models. Disponível em: https://iso25000.com/index.php/en/iso-25000-standards/iso-25010. Acesso em: 27 out. 2025.
