@@ -553,7 +553,7 @@ Conclusão
 &emsp; Para a persona do analista de dados, Lemuel Bacco, foi realizada uma análise da jornada de trabalho antes da implementação de uma solução tecnológica para testes de vibração (*Squeak and Rattle*). A jornada revela como o fluxo atual é marcado por dúvidas, insegurança e esforço manual excessivo, evidenciando a fragilidade do processo tradicional de análise. A ausência de ferramentas automatizadas torna a coleta e interpretação dos dados dependente da percepção humana, o que impacta diretamente na qualidade dos resultados e na produtividade da equipe.
 
 
-#### Jornada de Lemuel Bacco antes da solução IoT
+#### Jornada de Lemuel Bacco (estado atual)
 
 &emsp; A jornada de Lemuel antes da solução (Figura 11) é dividida em cinco etapas. Inicia com o Planejamento do Teste, onde ele define os objetivos e escolhe os sensores e veículos manualmente. Na fase de Escolha dos Dados, Lemuel seleciona os trechos mais críticos com base em observações e registros físicos. A terceira etapa, Execução dos Testes, envolve a coleta manual dos dados de vibração, com registros feitos em planilhas e documentos estáticos. O ponto de maior dor ocorre na Verificação dos Dados, quando Lemuel percebe que os registros são imprecisos e que a definição dos eventos depende de interpretação subjetiva. Por fim, na Interpretação e Comunicação dos Resultados, ele organiza os dados como pode e os apresenta em relatórios simples, sentindo que poderia ter gerado mais valor se tivesse ferramentas adequadas.
 
@@ -567,12 +567,7 @@ Conclusão
 
 &emsp; Portanto, a jornada de Lemuel antes da solução evidencia um fluxo de trabalho limitado, não por falha do analista, mas por ferramentas inadequadas. O processo, que se mantém emocionalmente estável, atinge seu principal ponto de atrito na Fase 4 de verificação. É nesse momento que Lemuel constata que a coleta manual gera registros imprecisos e que a análise depende de interpretação subjetiva, e não de dados brutos confiáveis. O principal aprendizado é que a dor do usuário é a do potencial perdido: ele é forçado a gastar seu tempo em coleta e organização manual, em vez de se dedicar à análise estratégica. A entrega final de "relatórios simples" é a consequência direta dessa limitação, confirmando a necessidade de uma solução que automatize a coleta e permita ao analista gerar insights mais profundos.
 
-### 3.2.2.1.3. Jornada de Lemuel Bacco – Após a Solução
-
-&emsp; Após a implementação da solução tecnológica voltada para testes de vibração (*Squeak and Rattle*), a jornada de Lemuel Bacco passa por uma transformação significativa. O fluxo de trabalho, antes marcado por esforço manual e insegurança, torna-se mais ágil, confiável e eficiente. A automação da coleta e análise de dados reduz a dependência da percepção humana, permitindo que Lemuel foque na geração de insights com maior profundidade e precisão. A nova jornada é marcada por clareza nos objetivos, segurança nos dados e satisfação com os resultados entregues.
-
-
-#### Jornada de Lemuel Bacco com a solução IoT
+##### Jornada de Lemuel Bacco (estado futuro)
 
 &emsp; A jornada com a solução (Figura 12) mantém as cinco etapas principais, mas cada uma delas é aprimorada com o uso de ferramentas digitais e automação. No Planejamento do Teste, Lemuel utiliza sistemas integrados para definir objetivos e configurar sensores com mais precisão. Na Escolha dos Dados, ele conta com algoritmos que sugerem automaticamente os trechos mais relevantes com base em padrões históricos. Durante a Execução dos Testes, os dados são coletados em tempo real e armazenados automaticamente, eliminando falhas humanas. Na Verificação dos Dados, a solução identifica e delimita eventos com base em critérios técnicos, permitindo validação rápida e confiável. Por fim, na Interpretação e Comunicação dos Resultados, Lemuel utiliza dashboards interativos para apresentar os dados de forma clara e visual, facilitando a tomada de decisão pelas áreas técnicas.
 
