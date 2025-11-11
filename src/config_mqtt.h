@@ -7,7 +7,7 @@
 
 // ====== CONFIGURAÇÃO MQTT ======
 #define MQTT_BROKER   "industrial.api.ubidots.com"  
-#define MQTT_PORT     1883
+#define MQTT_PORT     8883
 #define MQTT_TOPIC    "/v1.6/devices/ESP32-Reniot"
 
 #endif
