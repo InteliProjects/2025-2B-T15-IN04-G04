@@ -5,5 +5,6 @@
 
 void setupBLE();
 std::string getCurrentTrack();
+bool isTrackSelected();
 
 #endif

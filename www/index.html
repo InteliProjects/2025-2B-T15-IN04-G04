@@ -19,7 +19,7 @@
 
     h1 {
       font-size: 2rem;
-      color: #58a6ff;
+      color: #f9d314;
       margin-bottom: 1.5rem;
       letter-spacing: 1px;
     }
@@ -32,7 +32,7 @@
     }
 
     button {
-      background: #1f6feb;
+      background: #f9d314;
       color: white;
       border: none;
       padding: 0.8rem 1.4rem;
@@ -44,7 +44,7 @@
     }
 
     button:hover {
-      background: #388bfd;
+      background: #f9d314;
       transform: scale(1.05);
     }
 
@@ -65,8 +65,7 @@
   <div class="btn-container">
     <button onclick="sendTrackType('asfalto')">Asfalto</button>
     <button onclick="sendTrackType('terra')">Terra</button>
-    <button onclick="sendTrackType('chuva')">Chuva</button>
-    <button onclick="sendTrackType('neve')">Neve</button>
+    <button onclick="sendTrackType('cascalho')">Cascalho</button>
   </div>
 
   <footer>© 2025 Reniot</footer>
@@ -76,17 +75,18 @@
       try {
         console.log("Procurando ESP32 BLE...");
         const device = await navigator.bluetooth.requestDevice({
-          filters: [{ services: ['0000181a-0000-1000-8000-00805f9b34fb'] }]
+        filters: [{ services: ['0000181a-0000-1000-8000-00805f9b34fb'] }]
         });
+
         const server = await device.gatt.connect();
-        const service = await server.getPrimaryService("181a");
-        const characteristic = await service.getCharacteristic("2a57");
+        const service = await server.getPrimaryService('0000181a-0000-1000-8000-00805f9b34fb');
+        const characteristic = await service.getCharacteristic('00002a57-0000-1000-8000-00805f9b34fb');
         const encoder = new TextEncoder();
         await characteristic.writeValue(encoder.encode(track));
         alert(`Tipo de pista enviado: ${track}`);
       } catch (error) {
         console.error("Erro:", error);
-        alert("Falha ao enviar o tipo de pista!");
+        alert("Falha ao enviar o tipo de pista");
       }
     }
   </script>
