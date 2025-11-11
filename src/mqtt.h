@@ -5,9 +5,12 @@
 #include <PubSubClient.h>
 #include "config_mqtt.h"
 
+extern PubSubClient mqttClient;
+
 void iniciarWiFi();
 void iniciarMQTT();
 void reconectarMQTT();
 void enviarDadosMQTT(float aceleracao, int piezo, const String& vibracao);
+void callback(char* topic, byte* payload, unsigned int length);
 
 #endif

@@ -28,6 +28,8 @@ void iniciarWiFi() {
 // ====== Conexão MQTT ======
 void iniciarMQTT() {
   mqttClient.setServer(MQTT_BROKER, MQTT_PORT);
+
+  mqttClient.setCallback(callback);
 }
 
 unsigned long ultimoTentativaMQTT = 0;
@@ -43,10 +45,13 @@ void reconectarMQTT() {
 
     Serial.print("Tentando conectar ao MQTT... ");
 
-    String clientId = "ESP32-Carro-" + String(random(0xffff), HEX);
+    String clientId = "ESP32-Reniot" + String(random(0xffff), HEX);
 
     if (mqttClient.connect(clientId.c_str())) {
       Serial.println("Conectado!");
+      String topicoReset = "/v1.6/devices/ESP32-Reniot/reset/lv";
+      mqttClient.subscribe(topicoReset.c_str());
+      Serial.println("Inscrito em: " + topicoReset);
     } else {
       Serial.print("Falhou. Código: ");
       Serial.println(mqttClient.state());
@@ -74,5 +79,27 @@ void enviarDadosMQTT(float aceleracao, int piezo, const String& vibracao) {
     Serial.println("Enviado MQTT: " + payload);
   } else {
     Serial.println("Falha ao enviar MQTT");
+  }
+}
+
+void callback(char* topic, byte* payload, unsigned int length) {
+  String message;
+
+  for (unsigned int i = 0; i < length; i++) {
+    message += (char)payload[i];
+  }
+
+  Serial.print("Tópico recebido: ");
+  Serial.println(topic);
+  Serial.print("Mensagem: ");
+  Serial.println(message);
+
+  // Topico esperado: /v1.6/devices/ESP32-Reniot/reset/lv
+  if (String(topic) == "/v1.6/devices/ESP32-Reniot/reset/lv") {
+    if (message == "1") {
+        Serial.println("Reiniciando ESP32 via Ubidots...");
+        delay(500);
+        ESP.restart();
+    }
   }
 }

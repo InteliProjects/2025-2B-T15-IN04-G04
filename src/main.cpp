@@ -213,6 +213,9 @@ void setup(void) {
 }
 
 void loop() {
+  
+  mqttClient.loop();
+
   sensors_event_t accel, gyro, temp;
   mpu.getEvent(&accel, &gyro, &temp);
 
@@ -260,6 +263,6 @@ void loop() {
   // ===== Enviar dados para MQTT =====
   enviarDadosMQTT(aceleracaoX, leituraPiezo, nivelVibracao);
 
-  delay(500);  // Atualização rápida (10 vezes por segundo)
+  delay(50);  // Atualização rápida (20 vezes por segundo)
 
 }

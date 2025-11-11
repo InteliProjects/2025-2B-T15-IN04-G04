@@ -2,12 +2,12 @@
 #define CONFIG_MQTT_H
 
 // ====== CONFIGURAÇÃO DE REDE ======
-#define WIFI_SSID     "SeuWiFi"
-#define WIFI_PASSWORD "SuaSenhaWiFi"
+#define WIFI_SSID     "XXXX"
+#define WIFI_PASSWORD "XXXX"
 
 // ====== CONFIGURAÇÃO MQTT ======
-#define MQTT_BROKER   "test.mosquitto.org"   // ou outro broker
+#define MQTT_BROKER   "industrial.api.ubidots.com"  
 #define MQTT_PORT     1883
-#define MQTT_TOPIC    "carro/vibracao"
+#define MQTT_TOPIC    "/v1.6/devices/ESP32-Reniot"
 
 #endif
