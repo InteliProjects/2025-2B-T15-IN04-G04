@@ -30,18 +30,26 @@ void iniciarMQTT() {
   mqttClient.setServer(MQTT_BROKER, MQTT_PORT);
 }
 
+unsigned long ultimoTentativaMQTT = 0;
+
 void reconectarMQTT() {
-  while (!mqttClient.connected()) {
-    Serial.print("Conectando ao broker MQTT...");
+  if (mqttClient.connected()) return;
+
+  unsigned long agora = millis();
+
+  // Tenta conectar a cada 3s sem travar o código
+  if (agora - ultimoTentativaMQTT >= 3000) {
+    ultimoTentativaMQTT = agora;
+
+    Serial.print("Tentando conectar ao MQTT... ");
+
     String clientId = "ESP32-Carro-" + String(random(0xffff), HEX);
 
     if (mqttClient.connect(clientId.c_str())) {
-      Serial.println(" conectado!");
+      Serial.println("Conectado!");
     } else {
-      Serial.print(" falhou, rc=");
-      Serial.print(mqttClient.state());
-      Serial.println(" tentando novamente em 3s...");
-      delay(3000);
+      Serial.print("Falhou. Código: ");
+      Serial.println(mqttClient.state());
     }
   }
 }
