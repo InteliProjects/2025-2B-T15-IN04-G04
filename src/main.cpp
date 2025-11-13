@@ -108,8 +108,8 @@ const int PIN_VERDE1    = 26;
 const int PIN_VERDE2    = 25;
 const int PIN_AMARELO1  = 33;
 const int PIN_AMARELO2  = 32;
-const int PIN_VERMELHO1 = 35;
-const int PIN_VERMELHO2 = 34;
+const int PIN_VERMELHO1 = 19;
+const int PIN_VERMELHO2 = 18;
 
 // Criar instância da classe GerenciadorLEDs
 GerenciadorLEDs gerenciadorLEDs(PIN_VERDE1, PIN_VERDE2, PIN_AMARELO1, PIN_AMARELO2, PIN_VERMELHO1, PIN_VERMELHO2);

@@ -45,13 +45,16 @@ void reconectarMQTT() {
 
     Serial.print("Tentando conectar ao MQTT... ");
 
-    String clientId = "ESP32-Reniot" + String(random(0xffff), HEX);
+    String clientId = "esp32-reniot";
 
-    if (mqttClient.connect(clientId.c_str())) {
+    if (mqttClient.connect(clientId.c_str(), MQTT_USERNAME, "")) {
       Serial.println("Conectado!");
-      String topicoReset = "/v1.6/devices/ESP32-Reniot/reset/lv";
-      mqttClient.subscribe(topicoReset.c_str());
-      Serial.println("Inscrito em: " + topicoReset);
+      String topicoReset = "/v1.6/devices/esp32-reniot/reset/lv";
+      if (mqttClient.subscribe(topicoReset.c_str())) {
+        Serial.println("Inscrito com sucesso em: " + topicoReset);
+      } else {
+        Serial.println("Falha ao se inscrever no tópico (verifique token e label)!");
+      } 
     } else {
       Serial.print("Falhou. Código: ");
       Serial.println(mqttClient.state());
@@ -83,23 +86,29 @@ void enviarDadosMQTT(float aceleracao, int piezo, const String& vibracao) {
 }
 
 void callback(char* topic, byte* payload, unsigned int length) {
-  String message;
+  Serial.println("\n=== Mensagem recebida do MQTT ===");
+  Serial.print("Tópico: ");
+  Serial.println(topic);
+  Serial.print("Payload (bruto): ");
 
+  String message;
   for (unsigned int i = 0; i < length; i++) {
+    Serial.print((char)payload[i]); // imprime em tempo real
     message += (char)payload[i];
   }
-
-  Serial.print("Tópico recebido: ");
-  Serial.println(topic);
-  Serial.print("Mensagem: ");
+  Serial.println();
+  Serial.print("Mensagem interpretada: ");
   Serial.println(message);
 
-  // Topico esperado: /v1.6/devices/ESP32-Reniot/reset/lv
-  if (String(topic) == "/v1.6/devices/ESP32-Reniot/reset/lv") {
+  if (String(topic) == "/v1.6/devices/esp32-reniot/reset/lv") {
     if (message == "1") {
-        Serial.println("Reiniciando ESP32 via Ubidots...");
-        delay(500);
-        ESP.restart();
+      Serial.println("Comando de reset recebido! Reiniciando ESP32...");
+      delay(500);
+      ESP.restart();
+    } else {
+      Serial.println("Mensagem diferente de 1 — ignorada.");
     }
+  } else {
+    Serial.println("Tópico não reconhecido.");
   }
 }
