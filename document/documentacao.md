@@ -835,12 +835,51 @@ _Nesta seção, detalhe os resultados obtidos com a implementação, de acordo c
 
 ### 3.4.3. Protótipo do Projeto com MQTT e I2C (sprint 3)
 
-_Aqui você deve registrar diversas situações de uso de seu sistema como um todo, indicando exemplos de ação do usuário e resposta do sistema, apontando como o ambiente deverá estar configurado para receber a ação e produzir a resposta. Estes registros serão utilizados para testar seu sistema, portanto, descreva várias situações, incluindo não apenas casos de sucesso, mas também de falha nos comportamentos do sistema. <br>
-Siga as nomenclaturas e convenções já utilizadas anteriormente, e não se esqueça dos alinhamentos de negócios e experiência do usuário para pensar em situações representativas. Inclua figuras do protótipo físico e dashboards, além de descrições dos testes realizados para ilustrar o funcionamento do protótipo. A tabela a seguir serve como exemplo._
+&emsp; Esta seção descreve diversas situações de uso do sistema IoT de monitoramento de vibração e aceleração utilizando ESP32, sensor MPU6050 (aceleração) e sensor piezoelétrico (vibração). As situações incluem **casos de sucesso**, **cenários normais de operação** e **falhas esperadas**, permitindo avaliar a robustez e o comportamento do protótipo em diferentes condições.
 
-| **#** | **Configuração do ambiente**                                                                                                                   | **Ação do usuário**                                                                     | **Resposta esperada do sistema**                                                                                                                 |
-| ----- | ---------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| 01    | ex. precisa de um computador conectado na interface, dois ou mais dispositivos que simulem o posicionamento de um item X no espaço físico etc. | ex. usuário logado busca a localização do item X, que está ativo e operando normalmente | ex. interface do sistema acessa os dados da última localização registrada do item X e apresenta, constando local e horário de última atualização |
+&emsp; O objetivo é registrar a ação do usuário, a resposta esperada do sistema e as condições necessárias para que o teste ocorra corretamente. Essas situações serão utilizadas como roteiro formal de validação para o protótipo físico, o código embarcado e o dashboard MQTT (Ubidots).
+
+O ambiente considerado inclui:
+
+* ESP32 montado em protoboard, com fios organizados;
+
+* Sensor MPU6050 conectado via barramento I2C (SDA e SCL);
+
+* Sensor piezoelétrico conectado à porta analógica;
+
+* Display LCD 16x2 com comunicação I2C;
+
+* Wi-Fi ativo;
+
+* Dashboard do Ubidots configurado para leitura dos tópicos MQTT;
+
+* Publicação e subscrição em ao menos um tópico MQTT.
+
+A seguir, apresentam-se as situações de uso e seus respectivos comportamentos esperados:
+
+---
+
+## **Situações de Uso do Sistema IoT**
+
+| \# | Configuração do ambiente | Ação do usuário | Resposta esperada do sistema |
+| ----- | ----- | ----- | ----- |
+| **01** | ESP32 ligado; MPU6050 conectado via I2C; piezo conectado; Wi-Fi ativo; dashboard Ubidots aberto. | Usuário liga o protótipo para iniciar o sistema. | ESP32 conecta ao Wi-Fi e ao broker MQTT; display mostra “Sistema Iniciado”; dashboard recebe valores iniciais de aceleração e vibração. |
+| **02** | Protótipo em superfície estática, sensores funcionais. | Usuário verifica no dashboard o estado “veículo parado”. | Publicação de valores baixos e estáveis; gráficos do Ubidots mostram linhas suaves, sem oscilações. |
+| **03** | Protótipo ligado e imóvel. | Usuário aplica leve batida na superfície. | Piezo detecta vibração; ESP32 publica variações; dashboard exibe picos rápidos no gráfico de vibração. |
+| **04** | MPU6050 calibrado e fixo. | Usuário inclina o protótipo manualmente. | Aceleração nos eixos muda imediatamente; dashboard mostra curvas variando conforme a inclinação. |
+| **05** | Sensores operacionais; Wi-Fi estável. | Usuário simula vibração contínua segurando o protótipo. | ESP32 envia leituras mais frequentes; dashboard registra tendência de vibração contínua. |
+| **06** | ESP32 ligado; Wi-Fi ativo; broker MQTT conectado; dashboard Ubidots com variável `reset` do tipo control (switch) configurada; ESP32 inscrito no tópico `/v1.6/devices/esp32-reniot/reset/lv`. | Usuário pressiona o botão virtual Reset no dashboard. | Ubidots publica `"1"` no tópico `reset/lv`; ESP32 recebe essa mensagem via callback MQTT; identifica `"1"` e executa `ESP.restart()`. No Serial aparece *"Comando de reset recebido\! Reiniciando ESP32..."*. |
+| **07** | Protótipo energizado **sem Wi-Fi disponível**. | Usuário liga o dispositivo. | ESP32 falha ao conectar; display mostra “Erro Wi-Fi”; sistema tenta reconexão automática; dashboard não recebe dados. |
+| **08** | Wi-Fi ativo, mas **broker MQTT indisponível**. | Usuário inicia o sistema. | Conexão Wi-Fi bem-sucedida; falha no MQTT; display exibe “Erro MQTT”; ESP32 tenta reconectar periodicamente. |
+| **09** | Piezo desconectado fisicamente (fio solto). | Usuário tenta observar vibração no dashboard. | ESP32 detecta valores inválidos; envia alerta ou valor nulo; dashboard mostra leitura anômala indicando falha. |
+| **10** | MPU6050 desconectado (SDA/SCL removidos). | Usuário inclina o protótipo. | Leitura I2C falha; display exibe “Erro MPU”; publicação envia mensagem de erro no tópico MQTT. |
+| **11** | Todo o sistema montado e operando normalmente. | Usuário mantém o protótipo ligado por 10 min. | Conexão permanece estável; dados contínuos no dashboard; validação de estabilidade operacional. |
+| **12** | Protótipo montado; sensores ativos. | Usuário pressiona fortemente o piezo (simulação de impacto). | Pico alto de vibração; dashboard registra aumento súbito; comportamento do sensor validado. |
+| **13** | MPU6050 e piezo conectados. | Usuário chacoalha o protótipo com força moderada. | Sistema publica aceleração irregular \+ vibração intensa; gráficos exibem comportamento combinado dos dois sensores. |
+| **14** | Dashboard com histórico ativado. | Usuário consulta registros anteriores. | Ubidots exibe histórico de aceleração e vibração; dados apresentados em tabela e gráfico. |
+| **15** | Wi-Fi com sinal fraco. | Usuário movimenta o protótipo. | ESP32 coleta leituras normalmente; publicações podem sofrer atraso; dashboard mostra pequenos intervalos entre dados. |
+
+
 
 ### 3.4.4. Protótipo Físico do Projeto (online) (sprint 4)
 
