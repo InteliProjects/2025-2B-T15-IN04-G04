@@ -20,6 +20,8 @@
 
 [5. Referências](#c5)
 
+[6. Anexos](#c6)
+
 <br>
 
 # <a name="c1"></a>1. Introdução (sprint 1)
@@ -874,4 +876,8 @@ ROTHER, Mike; SHOOK, John. Aprendendo a Enxergar: mapeando o fluxo de valor para
 TECNICON. **O que é Bill of Materials (BOM), para que serve e como usar na manufatura**. Tecnicon Blog, 14 out. 2022. Disponível em: https://www.tecnicon.com.br/blog/534-O_que_e_Bill_of_Materials_BOM_para_que_serve_e_como_usar_na_manufatura. Acesso em: 23 out. 2025.
 
 TRIBUNAL REGIONAL DO TRABALHO (9. Região). PDS – Processo de Desenvolvimento de Software do TRT 9ª Região. Curitiba: Secretaria de Tecnologia da Informação (STI), [s.d.]. Disponível em: https://www.trt9.jus.br/pds/index.htm. Acesso em: 22 out. 2025.
+
+## <a name="c6"></a>6. Anexos
+
+[Circuito RC](outros/circuito_rc.md) - relatório técnico-experimental que consta com detalhes sobre como funciona o circuito RC.
 
