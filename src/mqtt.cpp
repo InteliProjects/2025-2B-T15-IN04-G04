@@ -24,6 +24,7 @@ void iniciarWiFi() {
   }
 }
 
+
 // ====== MQTT ======
 void iniciarMQTT() {
   mqttClient.setServer(MQTT_BROKER, MQTT_PORT);
@@ -95,9 +96,10 @@ void callback(char* topic, byte* payload, unsigned int length) {
   Serial.print("Mensagem: ");
   Serial.println(message);
 
+  // Aceita 1, "1", 1.0, "1.0", {"value":1}, {"value":1.0}
   if (String(topic) == "/v1.6/devices/esp32-reniot/reset/lv") {
-    if (message == "1") {
-      Serial.println("Comando de reset recebido. Reiniciando...");
+    if (message.indexOf("1") != -1) {
+      Serial.println("Comando de reset recebido do Ubidots! Reiniciando...");
       delay(300);
       ESP.restart();
     }
