@@ -8,7 +8,6 @@
 
 &nbsp; &nbsp; &nbsp; &nbsp;Durante a fase de carga de um capacitor em um circuito RC (resistor-capacitor), a tensão no capacitor *(VC(t))* aumenta de forma exponencial até se aproximar do valor máximo da fonte. A equação teórica que descreve essa variação é:
 
-&nbsp; &nbsp; &nbsp; &nbsp;&nbsp; &nbsp; &nbsp; &nbsp; $V_C(t) = V_{max} \times (1 - e^{-t/\tau})$
 $$V_C(t) = V_{max} \times (1 - e^{-t/\tau})$$
 
 Onde:
