@@ -8,7 +8,7 @@
 
 &nbsp; &nbsp; &nbsp; &nbsp;Durante a fase de carga de um capacitor em um circuito RC (resistor-capacitor), a tensão no capacitor *(VC(t))* aumenta de forma exponencial até se aproximar do valor máximo da fonte. A equação teórica que descreve essa variação é:
 
-&nbsp; &nbsp; &nbsp; &nbsp;&nbsp; &nbsp; &nbsp; &nbsp;$V_C(t) = V_{max} \times (1 - e^{-t/\tau})$
+&nbsp; &nbsp; &nbsp; &nbsp;&nbsp; &nbsp; &nbsp; &nbsp; $V_C(t) = V_{max} \times (1 - e^{-t/\tau})$
 
 ### Onde:
 
@@ -20,7 +20,7 @@
 
 &nbsp; &nbsp; &nbsp; &nbsp;A constante de tempo, representada pela letra grega $\tau$ (tau), é dada pelo produto da resistência ($R$) em ohms e a capacitância ($C$) em farads, o que pode ser representado pela fórmula:
 
-&nbsp; &nbsp; &nbsp; &nbsp;&nbsp; &nbsp; &nbsp; &nbsp;$\tau = R*C$
+&nbsp; &nbsp; &nbsp; &nbsp;&nbsp; &nbsp; &nbsp; &nbsp; $\tau = R*C$
 
 &nbsp; &nbsp; &nbsp; &nbsp;Fisicamente, $\tau$ representa o tempo necessário para o capacitor atingir **63,2%** de sua tensão máxima durante a carga, ou para cair para **36,8%** da carga inicial na descarga. Após um período de cinco vezes a constante de tempo ($5\tau$), o capacitor pode ser considerado praticamente totalmente carregado ou descarregado (mais de 99%).
 
