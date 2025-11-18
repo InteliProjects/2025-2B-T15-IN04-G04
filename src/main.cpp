@@ -184,11 +184,20 @@ void loop() {
   // sensores
   sensors_event_t accel, gyro, temp;
   mpu.getEvent(&accel, &gyro, &temp);
-  float aceleracaoX = abs(accel.acceleration.x);
-  gerenciadorLEDs.atualizar(aceleracaoX);
+  
+  float aceleracaox = accel.acceleration.x;
+  float aceleracaoy = accel.acceleration.y;
+  float aceleracaoz = accel.acceleration.z;
 
-  Serial.print("Aceleração X: "); Serial.print(aceleracaoX,2); Serial.print(" m/s² | Status LEDs: ");
-  Serial.println(gerenciadorLEDs.obterStatus(aceleracaoX));
+
+  Serial.print("AX: "); Serial.print(aceleracaox, 2);
+  Serial.print(" | AY: "); Serial.print(aceleracaoy, 2);
+  Serial.print(" | AZ: "); Serial.println(aceleracaoz, 2);
+
+  gerenciadorLEDs.atualizar(aceleracaox);
+
+  Serial.print("Aceleração X: "); Serial.print(aceleracaox,2); Serial.print(" m/s² | Status LEDs: ");
+  Serial.println(gerenciadorLEDs.obterStatus(aceleracaox));
 
   int leituraPiezo = lerPiezoeletrico();
   String nivelVibracao;
@@ -200,12 +209,13 @@ void loop() {
 
   lcd.clear();
   lcd.setCursor(0,0);
-  lcd.print("Acel: "); lcd.print(aceleracaoX,1); lcd.print(" m/s2");
+  lcd.print("Acel: "); lcd.print(aceleracaox,1); lcd.print(" m/s2");
   lcd.setCursor(0,1);
   lcd.print("Vibr: "); lcd.print(leituraPiezo); lcd.print(" ADC");
 
   // envio MQTT (velocidade alta <1s: keep as before)
-  enviarDadosMQTT(aceleracaoX, leituraPiezo, nivelVibracao);
+  enviarDadosMQTT(aceleracaox, aceleracaoy, aceleracaoz, leituraPiezo, nivelVibracao);
+
 
   delay(50);
 }
