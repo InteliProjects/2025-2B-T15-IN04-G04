@@ -3,10 +3,9 @@
 WiFiClient espClient;
 PubSubClient mqttClient(espClient);
 
-// ====== Conexão Wi-Fi ======
+// ====== WIFI ======
 void iniciarWiFi() {
-  Serial.print("Conectando-se a ");
-  Serial.println(WIFI_SSID);
+  Serial.println("Conectando ao WiFi...");
   WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
 
   int tentativas = 0;
@@ -17,54 +16,92 @@ void iniciarWiFi() {
   }
 
   if (WiFi.status() == WL_CONNECTED) {
-    Serial.println("WiFi conectado!");
+    Serial.println("\nWiFi conectado!");
     Serial.print("IP: ");
     Serial.println(WiFi.localIP());
   } else {
-    Serial.println("Falha ao conectar WiFi!");
+    Serial.println("\nFalha ao conectar no WiFi!");
   }
 }
 
-// ====== Conexão MQTT ======
+
+// ====== MQTT ======
 void iniciarMQTT() {
   mqttClient.setServer(MQTT_BROKER, MQTT_PORT);
+  mqttClient.setCallback(callback);
 }
 
-void reconectarMQTT() {
-  while (!mqttClient.connected()) {
-    Serial.print("Conectando ao broker MQTT...");
-    String clientId = "ESP32-Carro-" + String(random(0xffff), HEX);
+unsigned long ultimoTentativaMQTT = 0;
 
-    if (mqttClient.connect(clientId.c_str())) {
-      Serial.println(" conectado!");
+void reconectarMQTT() {
+  if (mqttClient.connected()) return;
+
+  unsigned long agora = millis();
+  if (agora - ultimoTentativaMQTT < 3000) return;
+  ultimoTentativaMQTT = agora;
+
+  Serial.print("Conectando ao MQTT... ");
+
+  // >>> CLIENT ID FIXO (obrigatório no Ubidots)
+  String clientId = "esp32-reniot";
+
+  // >>> Login: user = token, password = vazio
+  if (mqttClient.connect(clientId.c_str(), MQTT_USERNAME, "")) {
+    Serial.println("Conectado!");
+
+    String topicoReset = "/v1.6/devices/esp32-reniot/reset/lv";
+    if (mqttClient.subscribe(topicoReset.c_str())) {
+      Serial.println("Inscrito em: " + topicoReset);
     } else {
-      Serial.print(" falhou, rc=");
-      Serial.print(mqttClient.state());
-      Serial.println(" tentando novamente em 3s...");
-      delay(3000);
+      Serial.println("Falha ao inscrever no tópico de reset!");
     }
+
+  } else {
+    Serial.print("Falhou. Código: ");
+    Serial.println(mqttClient.state());
   }
 }
 
-// ====== Envio de dados MQTT ======
+// ====== PUBLICAÇÃO UBIDOTS ======
 void enviarDadosMQTT(float aceleracao, int piezo, const String& vibracao) {
-  // Garante conexão WiFi e MQTT
   if (WiFi.status() != WL_CONNECTED) return;
   if (!mqttClient.connected()) reconectarMQTT();
   mqttClient.loop();
 
-  // Cria JSON completo com dados numéricos e tempo
+
   String payload = "{";
-  payload += "\"tempo\": " + String(millis()) + ",";  // tempo em ms desde o boot
-  payload += "\"aceleracao\": " + String(aceleracao, 2) + ","; // 2 casas decimais
-  payload += "\"vibracao\": " + String(piezo) + ","; // valor bruto do piezo
-  payload += "\"nivel\": \"" + vibracao + "\""; // texto do nível
+  payload += "\"aceleracao\": {\"value\": " + String(aceleracao, 2) + "},";
+  payload += "\"vibracao\": {\"value\": " + String(piezo) + "},";
+  payload += "\"nivel\": {\"value\": \"" + vibracao + "\"}";
   payload += "}";
 
-  // Publica sempre (para gráficos em tempo real)
-  if (mqttClient.publish(MQTT_TOPIC, payload.c_str())) {
-    Serial.println("Enviado MQTT: " + payload);
+  if (mqttClient.publish("/v1.6/devices/esp32-reniot", payload.c_str())) {
+    Serial.println("MQTT enviado: " + payload);
   } else {
     Serial.println("Falha ao enviar MQTT");
+  }
+}
+
+// ====== CALLBACK: RECEBE COMANDO DO UBIDOTS ======
+void callback(char* topic, byte* payload, unsigned int length) {
+  Serial.println("\n=== MQTT recebido ===");
+  Serial.print("Tópico: ");
+  Serial.println(topic);
+
+  String message;
+  for (unsigned int i = 0; i < length; i++) {
+    message += (char) payload[i];
+  }
+
+  Serial.print("Mensagem: ");
+  Serial.println(message);
+
+  // Aceita 1, "1", 1.0, "1.0", {"value":1}, {"value":1.0}
+  if (String(topic) == "/v1.6/devices/esp32-reniot/reset/lv") {
+    if (message.indexOf("1") != -1) {
+      Serial.println("Comando de reset recebido do Ubidots! Reiniciando...");
+      delay(300);
+      ESP.restart();
+    }
   }
 }
