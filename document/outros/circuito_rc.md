@@ -20,7 +20,7 @@ Onde:
 
 &nbsp; &nbsp; &nbsp; &nbsp;A constante de tempo, representada pela letra grega $\tau$ (tau), é dada pelo produto da resistência ($R$) em ohms e a capacitância ($C$) em farads, o que pode ser representado pela fórmula:
 
-$$\tau = R*C$$
+$$\tau = R \cdot C$$
 
 &nbsp; &nbsp; &nbsp; &nbsp;Fisicamente, $\tau$ representa o tempo necessário para o capacitor atingir **63,2%** de sua tensão máxima durante a carga, ou para cair para **36,8%** da carga inicial na descarga. Após um período de cinco vezes a constante de tempo ($5\tau$), o capacitor pode ser considerado praticamente totalmente carregado ou descarregado (mais de 99%).
 
@@ -49,28 +49,27 @@ $$\tau = R*C$$
 |--|--|--|--|
 
 ### Calcular $R_2$:
-$\tau = R_{eq}*C$
+$\tau = R_{eq} \cdot C$
 
-$\dfrac {1}{R_{eq}} = \dfrac {1}{R_1} + \dfrac {1}{R_2}$, que também pode ser escrito como: $R_{eq} = \dfrac {R_1 R_2}{R_1+R_2}$
+$\dfrac {1}{R_{eq}} = \dfrac {1}{R_1} + \dfrac {1}{R_2} \text{, que também pode ser escrito como: }$ $R_{eq} = \dfrac {R_1 R_2}{R_1+R_2}$
 
 Substituindo:
 
-$\tau = \dfrac {R_1 R_2}{R_1+R_2} * C$
+$\tau = \dfrac {R_1 R_2}{R_1+R_2} \cdot C$
 
-Incluindo os valores:
-$\tau = \dfrac {(100*10^3) R_2}{(100*10^3)+R_2} * (2200*10^{-6})$
+$\text {Incluindo os valores: } \tau = \dfrac {(100 \cdot 10^3) R_2}{(100 \cdot 10^3)+R_2} \cdot (2200 \cdot 10^{-6})$
 
 ---
 
 $R_2 = 33k\Omega$:
 
-$\tau = \dfrac {(100*10^3) (33*10^3))}{(100*10^3)+(33*10^3)} * (2200*10^{-6})$
+$\tau = \dfrac {(100 \cdot 10^3) (33 \cdot 10^3)}{(100 \cdot 10^3)+(33 \cdot 10^3)} \cdot (2200 \cdot 10^{-6})$
 
-$\tau = \dfrac {3300*10^6}{133*10^3} * (2200*10^{-6})$
+$\tau = \dfrac {3300 \cdot 10^6}{133 \cdot 10^3} \cdot (2200 \cdot 10^{-6})$
 
-$\tau \approx (24,81*10^3) * (2200*10^{-6})$
+$\tau \approx (24,81 \cdot 10^3) \cdot (2200 \cdot 10^{-6})$
 
-$\tau \approx 54.582*10^-3s$
+$\tau \approx 54.582 \cdot 10^{-3}s$
 
 $\tau \approx 54,58s$
 
@@ -78,13 +77,13 @@ $\tau \approx 54,58s$
 
 $R_2 = 39k\Omega$:
 
-$\tau = \dfrac {(100*10^3) (39*10^3))}{(100*10^3)+(39*10^3)} * (2200*10^{-6})$
+$\tau = \dfrac {(100 \cdot 10^3) (39 \cdot 10^3)}{(100 \cdot 10^3)+(39 \cdot 10^3)} \cdot (2200 \cdot 10^{-6})$
 
-$\tau = \dfrac {3900*10^6}{139*10^3} * (2200*10^{-6})$
+$\tau = \dfrac {3900 \cdot 10^6}{139 \cdot 10^3} \cdot (2200 \cdot 10^{-6})$
 
-$\tau \approx (28,06*10^3) * (2200*10^{-6})$
+$\tau \approx (28,06 \cdot 10^3) \cdot (2200 \cdot 10^{-6})$
 
-$\tau \approx 61.732*10^-3s$
+$\tau \approx 61.732 \cdot 10^-3s$
 
 $\tau \approx 61,73s$
 
