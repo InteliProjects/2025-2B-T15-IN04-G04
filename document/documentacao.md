@@ -2,9 +2,15 @@
 
 **_Os trechos em itálico servem apenas como guia para o preenchimento da seção. Por esse motivo, não devem fazer parte da documentação final_**
 
-## Nome do Grupo
+## Skwid
 
-#### Nomes dos integrantes do grupo
+- <a href="https://www.linkedin.com/in/diegofigueiredos/">Diego Figueiredo </a>
+- <a href="https://www.linkedin.com/in/henrique-rodrigues-diniz-b7b011319/">Henrique Diniz </a>
+- <a href="https://www.linkedin.com/in/breno-silva-566980350/">Breno Silva </a>
+- <a href="https://www.linkedin.com/in/antonio-augusto-tavares-ribeiro-andré-613937345/">Antônio André </a>
+- <a href="https://www.linkedin.com/in/messias-olivindo/">Messias Olivindo </a>
+- <a href="https://www.linkedin.com/in/reimar-filho/">Reimar Filho </a>
+- <a href="https://www.linkedin.com/in/yuriboczar/">Yuri Boczar </a>
 
 <img src="../assets/inteli.png">
 
@@ -19,6 +25,8 @@
 [4. Conclusões e Recomendações](#c4)
 
 [5. Referências](#c5)
+
+[6. Anexos](#c6)
 
 <br>
 
@@ -609,9 +617,9 @@ Conclusão
 
 &emsp; O storyboard a seguir (Figura 13) ilustra a aplicação prática da solução IoT, detalhando a nova experiência de Carlos Montan. A narrativa visual começa com a preparação do piloto, que se posiciona no veículo com foco total na pista. Imediatamente, o sistema reage, a plataforma web confirma o funcionamento do sistema IoT. A cena seguinte estabelece o contexto dos sensores externos, que iniciam a sincronização dos dados. Com o sistema pronto, o teste começa, e o storyboard foca na ação principal: Carlos pilota o veículo focado no percurso, enquanto o dispositivo IoT coleta todos os dados de forma passiva e automática. A sequência conclui com o resultado imediato, onde os dados coletados durante a corrida são enviados ao banco de dados e já aparecem organizados na plataforma web para análise.
 
-<div align="center"> 
-<sup>Figura 13: Storyboard - piloto de teste</sup> 
-<img src="../assets/storyboard_piloto.png"> 
+<div align="center">
+<sup>Figura 13: Storyboard - piloto de teste</sup>
+<img src="../assets/storyboard_piloto.png">
 <sup>Fonte: Material produzido pelos autores (2025)</sup> </div>
 
 &emsp; Portanto, a narrativa visual valida o fluxo do usuário com o dispositvo IoT. O storyboard guia o observador pela nova experiência, começando com a preparação do piloto e terminando com os dados prontos para análise. A história flui entre as ações de Carlos (preparar, pilotar) e as respostas do sistema (ativar, coletar, exibir). A principal informação representada é ver Carlos focado 100% na pilotagem, uma clara diferença com sua jornada anterior. Fica evidente que a principal dor do usuário, a coleta manual, foi eliminada e substituída por um processo automatizado e eficiente.
@@ -937,3 +945,6 @@ TECNICON. **O que é Bill of Materials (BOM), para que serve e como usar na manu
 
 TRIBUNAL REGIONAL DO TRABALHO (9. Região). PDS – Processo de Desenvolvimento de Software do TRT 9ª Região. Curitiba: Secretaria de Tecnologia da Informação (STI), [s.d.]. Disponível em: https://www.trt9.jus.br/pds/index.htm. Acesso em: 22 out. 2025.
 
+## <a name="c6"></a>6. Anexos
+
+[Circuito RC](outros/circuito_rc.md) - relatório técnico-experimental que consta com detalhes sobre como funciona o circuito RC.
