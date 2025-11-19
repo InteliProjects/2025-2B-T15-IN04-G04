@@ -3,7 +3,7 @@
 
 &nbsp;  &nbsp;  &nbsp;  &nbsp;Este arquivo se trata de um relatório **técnico-experimental** sobre o comportamento de um **circuito RC**.
 
-##  #1 Fundamentação Teórica
+##  1. Fundamentação Teórica
 ###  Função da tensão no capacitor versus tempo
 
 &nbsp;  &nbsp;  &nbsp;  &nbsp;Durante a fase de carga de um capacitor em um circuito RC (resistor-capacitor), a tensão no capacitor *(VC(t))* aumenta de forma exponencial até se aproximar do valor máximo da fonte. A equação teórica que descreve essa variação é:
@@ -24,7 +24,7 @@ $$\tau = R \cdot C$$
 
 &nbsp;  &nbsp;  &nbsp;  &nbsp;Portanto, a constante de tempo é um parâmetro fundamental para quantificar a rapidez dos processos de carga e descarga em circuitos RC. Quanto maior o valor de $\tau$, mais lento será o processo de carga ou descarga do capacitor.
 
-##  #2 Projeto e Cálculo
+##  2. Projeto e Cálculo
 ###  Circuito fornecido:
 
 <div align="center">
@@ -37,8 +37,11 @@ $$\tau = R \cdot C$$
 ###  Dados:
 
 -  $C = 2200  \mu F$;
+
 -  $R_1 = 100k \Omega$;
+
 -  $\tau = 60  \pm10 s$;
+
 -  $R_2$ deve ser o que mais se aproxima do tempo($\tau$) dentre os disponíveis na ***tabela 1***:
 
 ###  Tabela 1 - Valores de $R_2$ disponíveis
@@ -54,57 +57,74 @@ $\dfrac {1}{R_{eq}} = \dfrac {1}{R_1}  +  \dfrac {1}{R_2}  \text{, que também p
 Substituindo:
 
 $\tau = \dfrac {R_1 R_2}{R_1+R_2}  \cdot C$
+
 $\text {Incluindo os valores: }  \tau = \dfrac {(100  \cdot  10^3) R_2}{(100  \cdot  10^3)+R_2}  \cdot  (2200  \cdot  10^{-6})$
 
 ---
 
 $R_2 = 33k\Omega$:
+
 $\tau = \dfrac {(100  \cdot  10^3)  (33  \cdot  10^3)}{(100  \cdot  10^3)+(33  \cdot  10^3)}  \cdot  (2200  \cdot  10^{-6})$
+
 $\tau = \dfrac {3300  \cdot  10^6}{133  \cdot  10^3}  \cdot  (2200  \cdot  10^{-6})$
+
 $\tau  \approx  (24,81  \cdot  10^3)  \cdot  (2200  \cdot  10^{-6})$
+
 $\tau  \approx  54.582  \cdot  10^{-3}s$
+
 $\tau  \approx  54,58s$
 
 ---
 
 $R_2 = 39k\Omega$:
+
 $\tau = \dfrac {(100  \cdot  10^3)  (39  \cdot  10^3)}{(100  \cdot  10^3)+(39  \cdot  10^3)}  \cdot  (2200  \cdot  10^{-6})$
+
 $\tau = \dfrac {3900  \cdot  10^6}{139  \cdot  10^3}  \cdot  (2200  \cdot  10^{-6})$
+
 $\tau  \approx  (28,06  \cdot  10^3)  \cdot  (2200  \cdot  10^{-6})$
+
 $\tau  \approx  61.732  \cdot  10^-3s$
+
 $\tau  \approx  61,73s$
 
 ---
 
-
-
 ###  Conclusão $R_2$
-
-
 
 Como $R_2 = 33k\Omega$ é menor que 60 segundos e $R_2 = 39k\Omega$ é maior, não é necessário verificar todos os valores, com isso, devemos escolher o mais perto, que seria $R_2 = 39k\Omega$, que resulta em $\tau  \approx  61,73s$.
 
+#  3. Montagem do Protótipo
 
-
-#  #3 Montagem do Protótipo
-
-<div  align="center">
-
-<img  src="../../assets/circuito_real1.jpg"  width="400"/>
-
-<img  src="../../assets/circuito_real2.jpg"  width="400"/>
-
+<div align="center">
+    <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap; align-items:center;">
+        <div style="text-align:center;">
+            <sup align="center"> Figura 2 - Circuito real 1 </sup><br/>
+            <img src="../../assets/circuito_real1.jpg" width="400" alt="circuito real 1"/>
+        </div>
+        <div style="text-align:center;">
+            <sup align="center"> Figura 3 - Circuito real 2 </sup><br/>
+            <img src="../../assets/circuito_real2.jpg" width="400" alt="circuito real 2"/>
+        </div>
+    </div>
+    <br/>
+    <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap; align-items:center;">
+        <div style="text-align:center;">
+            <sup align="center"> Figura 4 - Circuito real 3 </sup><br/>
+            <img src="../../assets/circuito_real3.jpg" width="400" alt="circuito real 3"/>
+        </div>
+        <div style="text-align:center;">
+            <sup align="center"> Figura 5 - Circuito real 4 </sup><br/>
+            <img src="../../assets/circuito_real4.jpg" width="400" alt="circuito real 4"/>
+        </div>
+    </div>
+    <sup align="center">Fonte: Material produzido pelos autores (2025) </sup>
 </div>
 
-<div  align="center">
 
-<img  src="../../assets/circuito_real3.jpg"  width="400"/>
+# 4. Coleta de dados experimentais
 
-<img  src="../../assets/circuito_real4.jpg"  width="400"/>
-
-</div>
-
-# #4 Coleta de dados experimentais
+<div align="center">
 
 | Tempo (s) | Tensão (V) |
 |-----------|------------|
@@ -159,7 +179,9 @@ Como $R_2 = 33k\Omega$ é menor que 60 segundos e $R_2 = 39k\Omega$ é maior, n�
 | 297.0 | 3.300 |
 | 300.0 | 3.300 |
 
-# #5 Gráfico experimental
+</div>
+
+# 5. Gráfico experimental
 
 <div  align="center">
 
