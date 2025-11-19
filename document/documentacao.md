@@ -48,9 +48,30 @@ O problema a ser solucionado pela equipe é a identificação e processamento de
 
 &emsp;A solução proposta visa resolver a ausência de um sistema padronizado e automatizado para aquisição de dados de squeak and rattle em veículos durante os testes. Ao integrar sensores a um sistema embarcado com conectividade IoT, será possível monitorar variáveis críticas como aceleração e força em tempo real, transmitindo os dados para a plataforma Ubidots. Isso permitirá a detecção antecipada de padrões de ruído, a construção de sinais genéricos para simulações e a redução de tempo e custo nos processos de análise. O sistema também se destaca por sua modularidade e baixo custo, podendo ser facilmente instalado em diferentes veículos e adaptado a múltiplos cenários de teste.
 
+
 # <a name="c2"></a>2. Metodologia (sprint 3)
 
-_Descreva as etapas da metodologia RM-ODP que foram utilizadas para o desenvolvimento, citando o referencial teórico. Você deve apenas enunciar os métodos, sem dizer ainda como ele foi aplicado e quais resultados obtidos._
+&emsp;Para o desenvolvimento da solução, foi adotada a metodologia RM-ODP (Reference Model of Open Distributed Processing), padronizada pela ISO/IEC 10746 (ISO, 1998). O RM-ODP oferece um framework de arquitetura para a construção de sistemas distribuídos, organizando a especificação do sistema em cinco pontos de vista (viewpoints) complementares. Cada ponto de vista aborda o sistema sob uma perspectiva diferente, permitindo uma análise estruturada e completa. As etapas da metodologia, correspondentes aos cinco pontos de vista, são enunciadas a seguir.
+
+### 2.1 Ponto de Vista Empresarial (Enterprise Viewpoint)
+
+&emsp;O ponto de vista empresarial foca no propósito, escopo e políticas do sistema no contexto da organização. Ele é utilizado para definir os requisitos de negócio, identificar os stakeholders e suas responsabilidades, e estabelecer as políticas que governam o comportamento do sistema. Nesta etapa, são descritos os objetivos de negócio que o sistema deve satisfazer, garantindo que a solução esteja alinhada com as metas estratégicas da empresa.
+
+### 2.2 Ponto de Vista da Informação (Information Viewpoint)
+
+&emsp;O ponto de vista da informação concentra-se na semântica dos dados e no processamento da informação. Ele descreve a estrutura dos dados, os fluxos de informação e as restrições de estado, independentemente de como os dados são armazenados ou distribuídos. O objetivo é modelar a informação do sistema de forma abstrata, definindo os objetos de informação e seus relacionamentos, o que serve de base para a construção de um modelo de dados consistente.
+
+### 2.3 Ponto de Vista Computacional (Computational Viewpoint)
+
+&emsp;O ponto de vista computacional descreve a decomposição funcional do sistema em um conjunto de objetos que interagem por meio de interfaces bem definidas. Esta visão foca na especificação dos serviços que cada componente oferece, sem se preocupar com a sua distribuição física ou com os protocolos de comunicação. A interação entre os objetos é modelada em termos de chamadas de procedimentos ou trocas de mensagens, permitindo a análise da lógica do sistema de forma independente da infraestrutura.
+
+### 2.4 Ponto de Vista da Engenharia (Engineering Viewpoint)
+
+&emsp;O ponto de vista da engenharia aborda os mecanismos e a infraestrutura necessários para suportar a distribuição dos componentes definidos na visão computacional. Ele descreve como os objetos computacionais são mapeados em processos e como eles se comunicam em um ambiente de rede. Questões como protocolos de comunicação, gerenciamento de concorrência, e mecanismos de transparência (como transparência de localização e de falha) são o foco desta etapa, garantindo que o sistema funcione de maneira eficiente e confiável em um ambiente distribuído.
+
+### 2.5 Ponto de Vista da Tecnologia (Technology Viewpoint)
+
+&emsp;O ponto de vista da tecnologia descreve a implementação concreta do sistema em termos de hardware e software. Ele especifica as tecnologias, produtos e padrões que serão utilizados para construir e implantar a solução, como sistemas operacionais, linguagens de programação, e equipamentos de hardware. Esta visão conecta a especificação abstrata do sistema com as tecnologias disponíveis no mercado, garantindo a interoperabilidade e a conformidade com a infraestrutura tecnológica existente na qual a solução será inserida.
 
 # <a name="c3"></a>3. Desenvolvimento e Resultados
 
@@ -899,6 +920,8 @@ _Escreva, de forma resumida, sobre os principais resultados do seu projeto e fa�
 ## <a name="c5"></a>5. Referências
 
 DAM, Rikke Friis. Storyboards Visualize Ideas. Nielsen Norman Group, 13 jan. 2019. Disponível em: https://www.nngroup.com/articles/storyboards-visualize-ideas/. Acesso em: 30 out. 2025.
+
+International Organization for Standardization. ISO/IEC 10746-1:1998, Information technology — Open Distributed Processing — Reference Model: Overview. Disponível em: https://www.iso.org/standard/20696.html. Acesso em: 16 nov. 2025.
 
 ISO25000. ISO/IEC 25010 - System and Software Quality Models. Disponível em: https://iso25000.com/index.php/en/iso-25000-standards/iso-25010. Acesso em: 27 out. 2025.
 
