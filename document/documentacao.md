@@ -51,7 +51,7 @@ O problema a ser solucionado pela equipe é a identificação e processamento de
 
 # <a name="c2"></a>2. Metodologia (sprint 3)
 
-&emsp;Para o desenvolvimento da solução, foi adotada a metodologia RM-ODP (Reference Model of Open Distributed Processing), padronizada pela ISO/IEC 10746 [1]. O RM-ODP oferece um framework de arquitetura para a construção de sistemas distribuídos, organizando a especificação do sistema em cinco pontos de vista (viewpoints) complementares. Cada ponto de vista aborda o sistema sob uma perspectiva diferente, permitindo uma análise estruturada e completa. As etapas da metodologia, correspondentes aos cinco pontos de vista, são enunciadas a seguir.
+&emsp;Para o desenvolvimento da solução, foi adotada a metodologia RM-ODP (Reference Model of Open Distributed Processing), padronizada pela ISO/IEC 10746 (ISO, 1998). O RM-ODP oferece um framework de arquitetura para a construção de sistemas distribuídos, organizando a especificação do sistema em cinco pontos de vista (viewpoints) complementares. Cada ponto de vista aborda o sistema sob uma perspectiva diferente, permitindo uma análise estruturada e completa. As etapas da metodologia, correspondentes aos cinco pontos de vista, são enunciadas a seguir.
 
 ### 2.1 Ponto de Vista Empresarial (Enterprise Viewpoint)
 
@@ -72,11 +72,6 @@ O problema a ser solucionado pela equipe é a identificação e processamento de
 ### 2.5 Ponto de Vista da Tecnologia (Technology Viewpoint)
 
 &emsp;O ponto de vista da tecnologia descreve a implementação concreta do sistema em termos de hardware e software. Ele especifica as tecnologias, produtos e padrões que serão utilizados para construir e implantar a solução, como sistemas operacionais, linguagens de programação, e equipamentos de hardware. Esta visão conecta a especificação abstrata do sistema com as tecnologias disponíveis no mercado, garantindo a interoperabilidade e a conformidade com a infraestrutura tecnológica existente na qual a solução será inserida.
-
-**Referência:**
-
-[1] ISO/IEC 10746-1:1998, Information technology — Open Distributed Processing — Reference Model: Overview.
-
 
 # <a name="c3"></a>3. Desenvolvimento e Resultados
 
@@ -924,9 +919,9 @@ _Escreva, de forma resumida, sobre os principais resultados do seu projeto e fa�
 
 ## <a name="c5"></a>5. Referências
 
-International Organization for Standardization. ISO/IEC 10746-1:1998, Information technology — Open Distributed Processing — Reference Model: Overview. Disponível em: https://www.iso.org/standard/20696.html. Acesso em: 16 nov. 2025.
-
 DAM, Rikke Friis. Storyboards Visualize Ideas. Nielsen Norman Group, 13 jan. 2019. Disponível em: https://www.nngroup.com/articles/storyboards-visualize-ideas/. Acesso em: 30 out. 2025.
+
+International Organization for Standardization. ISO/IEC 10746-1:1998, Information technology — Open Distributed Processing — Reference Model: Overview. Disponível em: https://www.iso.org/standard/20696.html. Acesso em: 16 nov. 2025.
 
 ISO25000. ISO/IEC 25010 - System and Software Quality Models. Disponível em: https://iso25000.com/index.php/en/iso-25000-standards/iso-25010. Acesso em: 27 out. 2025.
 
