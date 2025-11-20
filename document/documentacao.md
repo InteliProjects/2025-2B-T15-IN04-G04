@@ -782,6 +782,8 @@ _Vídeo de explicação sobre a arquitetura da solução: (coloque aqui o link d
 * **Segurança e Integridade (RNF04, RNF09):** A segurança é garantida pela autenticação por token no broker MQTT (RNF04) e pela criptografia HTTPS no acesso ao dashboard, assegurando que os dados não sejam interceptados ou modificados durante o tráfego (RNF09).
 * **Escalabilidade (RNF06):** Ao utilizar uma plataforma de nuvem baseada em PaaS como o Ubidots, a arquitetura pode receber dados simultaneamente de múltiplos veículos sem necessidade de mudanças no hardware embarcado, permitindo expansão para uma frota maior de coleta.
 
+&emsp; Dessa forma, a arquitetura implementada garante aderência total aos requisitos funcionais e não funcionais, oferecendo um sistema modular, resiliente e compatível com o cenário automotivo proposto. Cada decisão técnica desde o uso do barramento I2C até a escolha do protocolo MQTT  foi tomada para assegurar desempenho, rastreabilidade e escalabilidade, permitindo que o sistema evolua de forma segura nas próximas fases do projeto.
+
 ### 3.3.4. Arquitetura do Protótipo(sprint 4)
 
 _Vídeo de explicação sobre a arquitetura do protótipo físico: (coloque aqui o link do vídeo)_
