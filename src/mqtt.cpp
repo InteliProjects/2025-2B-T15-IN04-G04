@@ -42,10 +42,9 @@ void reconectarMQTT() {
 
   Serial.print("Conectando ao MQTT... ");
 
-  // >>> CLIENT ID FIXO (obrigatório no Ubidots)
-  String clientId = "esp32-reniot";
+  String clientId = "esp32-reniot";  // ID fixo exigido pelo Ubidots
 
-  // >>> Login: user = token, password = vazio
+  // Ubidots → user = TOKEN, password = vazio
   if (mqttClient.connect(clientId.c_str(), MQTT_USERNAME, "")) {
     Serial.println("Conectado!");
 
@@ -62,16 +61,18 @@ void reconectarMQTT() {
   }
 }
 
-// ====== PUBLICAÇÃO UBIDOTS ======
-void enviarDadosMQTT(float aceleracao, int piezo, const String& vibracao) {
+
+// ====== PUBLICAÇÃO UBIDOTS (AX, AY, AZ separadas) ======
+void enviarDadosMQTT(float aceleracaox, float aceleracaoy, float aceleracaoz, int piezo, const String& vibracao) {
   if (WiFi.status() != WL_CONNECTED) return;
   if (!mqttClient.connected()) reconectarMQTT();
   mqttClient.loop();
 
-
   String payload = "{";
-  payload += "\"aceleracao\": {\"value\": " + String(aceleracao, 2) + "},";
-  payload += "\"vibracao\": {\"value\": " + String(piezo) + "},";
+  payload += "\"acel_x\": {\"value\": " + String(aceleracaox, 2) + "},";
+  payload += "\"acel_y\": {\"value\": " + String(aceleracaoy, 2) + "},";
+  payload += "\"acel_z\": {\"value\": " + String(aceleracaoz, 2) + "},";
+  payload += "\"piezo\": {\"value\": " + String(piezo) + "},";
   payload += "\"nivel\": {\"value\": \"" + vibracao + "\"}";
   payload += "}";
 
@@ -82,7 +83,8 @@ void enviarDadosMQTT(float aceleracao, int piezo, const String& vibracao) {
   }
 }
 
-// ====== CALLBACK: RECEBE COMANDO DO UBIDOTS ======
+
+// ====== CALLBACK UBIDOTS ======
 void callback(char* topic, byte* payload, unsigned int length) {
   Serial.println("\n=== MQTT recebido ===");
   Serial.print("Tópico: ");
@@ -96,7 +98,6 @@ void callback(char* topic, byte* payload, unsigned int length) {
   Serial.print("Mensagem: ");
   Serial.println(message);
 
-  // Aceita 1, "1", 1.0, "1.0", {"value":1}, {"value":1.0}
   if (String(topic) == "/v1.6/devices/esp32-reniot/reset/lv") {
     if (message.indexOf("1") != -1) {
       Serial.println("Comando de reset recebido do Ubidots! Reiniciando...");
