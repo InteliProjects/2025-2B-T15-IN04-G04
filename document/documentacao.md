@@ -690,18 +690,128 @@ Conclusão
 
 _Vídeo de explicação sobre a arquitetura da solução: (coloque aqui o link do vídeo)_
 
-\_Descreva a arquitetura técnica da solução de forma detalhada (visão de arquitetura).
+&emsp; A arquitetura da solução proposta para o sistema de monitoramento de aceleração e vibração de automóveis durante corridas de teste foi desenvolvida sob as diretrizes do **RM-ODP (Reference Model for Open Distributed Processing - ISO/IEC 10746)**. Esta abordagem metodológica permite decompor a complexidade de sistemas distribuídos em pontos de vista distintos, garantindo a interoperabilidade, a escalabilidade e a robustez necessárias para uma aplicação de IoT em ambiente crítico.
 
-Justifique como a arquitetura suporta os requisitos funcionais e não funcionais.
+&emsp; Além dos elementos descritos anteriormente, a arquitetura também foi organizada considerando a minimização de latência entre as camadas. A comunicação entre sensores, microcontrolador e nuvem foi estruturada para evitar gargalos, assegurando que o fluxo de telemetria aconteça de forma contínua mesmo durante variações no ambiente de teste. Essa decisão contribui diretamente para a confiabilidade das leituras em tempo real.
 
-O diagrama de arquitetura deve:\_
+&emsp; Estruturalmente, o projeto adota uma topologia de **três camadas lógicas**, desenhadas para assegurar a organização entre hardware e software. A primeira camada, **Dispositivo Físico**, concentra o processamento local no microcontrolador ESP-32, responsável pela leitura dos sensores, exibição local e transmissão de dados. A segunda camada, **Nuvem Ubidots**, atua como o núcleo da infraestrutura, consolidando o serviço de mensagens (Broker), o banco de dados e a API. Por fim, a terceira camada, **Interface Web**, consome os dados processados para apresentar análises gráficas aos engenheiros e pilotos.
 
-- _Mostrar microcontroladores, incluindo descrições de sua função no sistema (por exemplo: "Irá processar o sinal dos sensores a cada X minutos")_
-- _Mostrar sensores, incluindo descrição de função e especificações técnicas do tipo de informação que será coletada_
-- _Mostrar apresentadores de informação (displays), incluindo descrição de que tipo de informação será apresentada (por exemplo, "Mostrar temperatura dos sensores")_
-- _Mostrar atuadores, caso existam na solução, incluindo descrições do que irão acionar (por exemplo, "Ligar motor de irrigação durante x minutos")_
-- _Mostrar o broker MQTT e o dashboard que é a interface do usuário_
-- _Mostrar ligações entre os elementos (com fio ou sem fio) – incluindo conexões com sensores e atuadores, conexão com WiFi, entre outros_
+&emsp; A visão geral dessa organização e o fluxo de dados entre as camadas estão ilustrados na Figura X:
+
+<div align='center'>
+<sup>Figura X: Desenho da arquitetura da solução.</sup>
+<img src="../assets/arquitetura_solucao.png" />
+<sup>Fonte: Material produzido pelos autores (2025).</sup>
+</div>
+
+#### 3.3.3.1. Camada de Dispositivo Físico
+
+&emsp; Esta camada é instalada diretamente no veículo de teste. Sua função primária é realizar a **aferição** precisa das grandezas físicas (aceleração e vibração), processá-las localmente e fornecer feedback imediato ao piloto, além de transmitir a telemetria para a nuvem. O detalhamento dos componentes e suas conexões internas é apresentado na Figura X:
+
+<div align='center'>
+<sup>Figura X: Camada de dispositivo físico e suas conexões.</sup>
+<img src="../assets/dispositivo_fisico.png" />
+<sup>Fonte: Material produzido pelos autores (2025).</sup>
+</div>
+
+&emsp; Abaixo, detalha-se a função e a especificação técnica de cada componente, incluindo seus protocolos de interconexão:
+
+- **Microcontrolador (ESP-32):**  
+  - **Função:** Atua como a unidade central de processamento, realizando leitura contínua dos sensores, filtragem dos dados, acionamento dos LEDs, exibição no LCD e envio de telemetria à nuvem. Também gerencia a conexão Bluetooth Low Energy (BLE) utilizada na seleção de pista antes do início da coleta.  
+  - **Especificação Técnica:** Processador dual-core de 32 bits a 240 MHz, conectividade Wi-Fi 802.11 b/g/n e BLE integradas, conversor ADC de 12 bits utilizado para leitura do piezoelétrico e barramento I2C configurado nos pinos SDA (GPIO 21) e SCL (GPIO 22) para comunicação com acelerômetro e display. O ciclo de aquisição é executado aproximadamente a cada 50 ms (≈20 Hz), garantindo processamento em tempo real.
+
+- **Acelerômetro e Giroscópio (MPU6050):**  
+  - **Função:** Mede aceleração linear do veículo nos eixos X, Y e Z, permitindo detectar impactos, frenagens bruscas, trepidações e variações estruturais durante o teste. Os dados também são utilizados para acionamento dos LEDs e envio da telemetria.  
+  - **Especificação Técnica:** Dispositivo operando via I2C no endereço 0x68, compartilhando o mesmo barramento do LCD. Configurado no firmware para faixa de ±4 g com filtro digital de 21 Hz, reduzindo ruído e garantindo leituras estáveis. As medições são obtidas por meio da biblioteca Adafruit_MPU6050 e processadas continuamente no loop principal.
+
+- **Sensor Piezoelétrico:**  
+  - **Função:** Detecta vibração mecânica no chassi do veículo, permitindo identificar irregularidades estruturais ou condições severas da pista.  
+  - **Especificação Técnica:** Conectado ao conversor analógico-digital do ESP-32 no pino GPIO 36, com resolução de 12 bits variando de 0 a 4095. O firmware aplica média móvel de dez amostras para suavização e classifica a vibração em cinco níveis lógicos (nenhuma, baixa, média, alta e crítica) com base na amplitude do sinal.
+
+- **Display LCD I2C (16x2):**  
+  - **Função:** Exibe informações em tempo real ao piloto, como aceleração atual, nível de vibração, status operacional e nome da pista selecionada.  
+  - **Especificação Técnica:** Display de caracteres utilizando comunicação I2C no endereço 0x27, compartilhando o barramento com o MPU6050 para redução de cabeamento. Controlado pela biblioteca LiquidCrystal_I2C e atualizado conforme o ciclo de leitura dos sensores.
+
+- **Atuadores (LEDs):**  
+  - **Função:** Fornecem alerta visual imediato ao piloto com níveis graduais de intensidade, permitindo percepção rápida de situações de risco sem depender de telas ou aplicação remota.  
+  - **Especificação Técnica:** LEDs distribuídos por cor em pares — verde (GPIOs 26 e 25), amarelo (GPIOs 33 e 32) e vermelho (GPIOs 19 e 18). O controle é implementado pela classe `GerenciadorLEDs`, que ativa combinações de cores conforme thresholds definidos e habilita modo piscante quando a aceleração excede 13 g.
+
+- **Push Button:**  
+  - **Função:** Permite reinicialização manual do sistema durante o teste ou reposicionamento do firmware sem intervenção externa.  
+  - **Especificação Técnica:** Conectado ao GPIO 14 configurado como `INPUT_PULLUP`, monitorado com debounce de 50 ms para evitar acionamentos falsos. Ao ser pressionado, o sistema executa reinicialização via `ESP.restart()`, garantindo retomada imediata da operação.
+
+
+#### 3.3.3.2. Comunicação com a Nuvem e Serviços de Backend
+
+&emsp; A transmissão de dados entre o Dispositivo Físico e a Nuvem ocorre utilizando o protocolo **MQTT sobre TCP/IP**, com o ESP-32 conectado via rede Wi-Fi para envio contínuo das leituras de vibração e aceleração. O uso do MQTT é adequado ao contexto automotivo pois reduz o overhead dos pacotes e mantém estabilidade mesmo em situações com variação de sinal durante o deslocamento do veículo.
+
+&emsp; A integridade dos dados transmitidos é garantida por mecanismos internos de validação aplicados no firmware, que verificam inconsistências antes do envio. Essa abordagem reduz a chance de pacotes corrompidos chegarem ao broker MQTT e permite maior precisão nos dashboards analíticos utilizados pela equipe técnica.
+
+&emsp; A camada de Nuvem (Ubidots) centraliza o recebimento, organização e visualização dos dados obtidos pelo dispositivo físico, conforme ilustrado na Figura X:
+
+<div align='center'>
+<sup>Figura X: Camada da Nuvem Ubidots.</sup>
+<img src="../assets/nuvem_ubidots.png" />
+<sup>Fonte: Material produzido pelos autores (2025).</sup>
+</div>
+
+&emsp; Os componentes desta camada atuam da seguinte forma:
+
+- **Broker MQTT (Nativo Ubidots):**  
+  - **Função:** Responsável por receber, organizar e encaminhar as mensagens de telemetria publicadas pelo ESP-32.  
+  - **Especificação:** No protótipo atual, a comunicação ocorre com **QoS nível 0**, configuração padrão da biblioteca PubSubClient e suficiente para telemetria de alta frequência; versões futuras podem migrar para QoS 1 para garantir entrega prioritária.
+
+- **Banco de Dados (Séries Temporais):**  
+  - **Função:** Armazena leituras de aceleração (agora distribuídas por eixo X, Y e Z) e vibração, vinculando cada amostra ao seu timestamp para análise comparativa posterior.  
+  - **Especificação:** Banco otimizado para dados temporais, facilitando auditoria de eventos e comparação entre diferentes execuções de pista.
+
+- **API de Aplicação / Dashboard:**  
+  - **Função:** Permite a visualização e análise dos dados pelas equipes de engenharia, transformando medições brutas em gráficos e indicadores dinâmicos.  
+  - **Especificação:** No protótipo atual, a visualização ocorre diretamente pelo **dashboard nativo do Ubidots**, sem necessidade de desenvolvimento web próprio. A plataforma disponibiliza uma API REST via HTTPS, que poderá ser utilizada futuramente para integrar os dados a interfaces personalizadas, aplicações externas ou sistemas analíticos adicionais.
+
+#### 3.3.3.3. Interface do Usuário e Aplicação Web
+
+&emsp; A visualização dos dados coletados é realizada por meio do dashboard nativo da plataforma Ubidots, acessível por navegadores em computadores e tablets. A interface transforma dados de aceleração e vibração em gráficos de linha e indicadores visuais que auxiliam a equipe técnica na análise do desempenho do veículo durante os testes.
+
+<div align='center'>
+<sup>Figura X: Interface Web.</sup>
+<img src="../assets/interface_web.png" />
+<sup>Fonte: Material produzido pelos autores (2025).</sup>
+</div>
+
+- **Dashboard de Monitoramento:**  
+  - **Função:** Permite acompanhamento visual em tempo real dos valores de aceleração (X, Y e Z) e vibração, além de possibilitar comparação entre execuções distintas.  
+  - **Especificação:** A interface utiliza recursos nativos do Ubidots no protótipo atual; integrações externas podem ser realizadas futuramente via API REST HTTPS.
+
+#### 3.3.3.4. Interface de Inicialização (BLE)
+
+&emsp; Para assegurar rastreabilidade desde o início de cada corrida, a arquitetura integra uma etapa de configuração inicial via **Bluetooth Low Energy (BLE)**. Ao ser ligado, o dispositivo permanece em estado de espera exibindo no display a solicitação da pista, liberando o fluxo de coleta e telemetria apenas após o operador enviar o nome do circuito por um dispositivo móvel. Isso garante que todas as medições da sessão estejam corretamente associadas ao local do teste, mesmo quando a conexão Wi-Fi estiver indisponível.
+
+<div align='center'>
+<sup>Figura X: Camada de configuração local.</sup>
+<img src="../assets/config_mobile.png" />
+<sup>Fonte: Material produzido pelos autores (2025).</sup>
+</div>
+
+#### 3.3.3.5. Rastreabilidade e Suporte aos Requisitos
+
+&emsp; A arquitetura definida não apenas organiza os componentes do sistema, mas foi projetada especificamente para satisfazer os requisitos funcionais (RF) e não funcionais (RNF) levantados nas sprints iniciais. A seguir, detalha-se como as decisões arquiteturais suportam as necessidades do projeto:
+
+**1. Suporte aos Requisitos Funcionais (Operação)**
+
+* **Aquisição de Dados (RF01, RF12):** A escolha do microcontrolador ESP-32 com portas ADC de 12-bits e suporte ao barramento I2C viabiliza a conexão direta com múltiplos sensores, permitindo a coleta contínua de aceleração nos eixos X, Y e Z por meio do MPU6050, além das medições de vibração estrutural pelo piezoelétrico, garantindo aquisição em tempo real conforme especificado.
+* **Armazenamento Híbrido (RF02, RF05, RF10):** A arquitetura implementa redundância de dados. O módulo Micro SD atende ao RF02, garantindo que os dados brutos e logs de operação sejam salvos localmente mesmo sem internet. Simultaneamente, o Banco de Dados na nuvem Ubidots centraliza o histórico de medições (RF05), permitindo análises de longo prazo.
+* **Comunicação e Telemetria (RF03, RF13):** A implementação do protocolo MQTT no firmware do ESP-32 satisfaz o RF03, permitindo o envio leve e eficiente dos dados, incluindo aceleração em três eixos e níveis de vibração. A autenticação por token garante que a plataforma identifique corretamente qual dispositivo está enviando a telemetria (RF13).
+* **Visualização e Gestão (RF04, RF09, RF14):** A visualização dos dados é realizada diretamente no dashboard nativo do Ubidots, que renderiza gráficos dinâmicos em tempo real (RF09), atendendo à necessidade de monitoramento contínuo (RF04) e permitindo gerenciamento centralizado dos dispositivos (RF14). A API da plataforma permanece disponível para integrações futuras, mas não é utilizada diretamente no protótipo atual.
+
+**2. Suporte aos Requisitos Não Funcionais (Qualidade)**
+
+* **Tolerância a Falhas e Disponibilidade (RNF01, RNF03):** A inclusão do cartão SD na arquitetura física é a resposta direta ao RNF03. Em um ambiente de corrida onde a conexão Wi-Fi pode oscilar, o sistema continua operando e gravando localmente, garantindo que nenhum dado crítico seja perdido, contribuindo para a alta disponibilidade do serviço.
+* **Eficiência de Desempenho e Latência (RNF02):** O uso do MQTT reduz o tamanho dos pacotes de dados, otimizando o uso de banda e mantendo a latência de envio adequada para monitoramento em tempo real. A configuração atual utiliza QoS padrão da biblioteca, suficiente para envio contínuo de telemetria. 
+* **Segurança e Integridade (RNF04, RNF09):** A segurança é garantida pela autenticação por token no broker MQTT (RNF04) e pela criptografia HTTPS no acesso ao dashboard, assegurando que os dados não sejam interceptados ou modificados durante o tráfego (RNF09).
+* **Escalabilidade (RNF06):** Ao utilizar uma plataforma de nuvem baseada em PaaS como o Ubidots, a arquitetura pode receber dados simultaneamente de múltiplos veículos sem necessidade de mudanças no hardware embarcado, permitindo expansão para uma frota maior de coleta.
+
+&emsp; Dessa forma, a arquitetura implementada garante aderência total aos requisitos funcionais e não funcionais, oferecendo um sistema modular, resiliente e compatível com o cenário automotivo proposto. Cada decisão técnica desde o uso do barramento I2C até a escolha do protocolo MQTT  foi tomada para assegurar desempenho, rastreabilidade e escalabilidade, permitindo que o sistema evolua de forma segura nas próximas fases do projeto.
 
 ### 3.3.4. Arquitetura do Protótipo(sprint 4)
 
