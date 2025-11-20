@@ -860,7 +860,7 @@ _Nesta seção, detalhe os resultados obtidos com a implementação, de acordo c
 
 &emsp; O objetivo é registrar a ação do usuário, a resposta esperada do sistema e as condições necessárias para que o teste ocorra corretamente. Essas situações serão utilizadas como roteiro formal de validação para o protótipo físico, o código embarcado e o dashboard MQTT (Ubidots).
 
-O ambiente considerado inclui:
+&emsp; O ambiente considerado inclui:
 
 * ESP32 montado em protoboard, com fios organizados;
 
@@ -876,20 +876,33 @@ O ambiente considerado inclui:
 
 * Publicação e subscrição em ao menos um tópico MQTT.
 
-A seguir, apresentam-se as situações de uso e seus respectivos comportamentos esperados:
+&emsp; Em relação ao circuito do dispositivo físico e a plataforma com a visualização dos dados no Ubidots, representadas nas imagens X e X respectivamente.
 
----
+<div align="center">
+<sup>Figura X: Dispositivo físico durante a sprint 3</sup>
+<img src="../assets/prototipo_sprint3_circuito.png"/>
+<sup>Fonte: Material produzido pelos autores (2025)</sup>
+</div>
 
-## **Situações de Uso do Sistema IoT**
+<div align="center">
+<sup>Figura X: Plataforma no Ubidots do sistema IoT</sup>
+<img src="../assets//prototipo_sprint3_ubidots.png"/>
+<sup>Fonte: Material produzido pelos autores (2025)</sup>
+</div>
 
-| \# | Configuração do ambiente | Ação do usuário | Resposta esperada do sistema |
-| ----- | ----- | ----- | ----- |
-| **01** | ESP32 ligado; MPU6050 conectado via I2C; piezo conectado; Wi-Fi ativo; dashboard Ubidots aberto. | Usuário liga o protótipo para iniciar o sistema. | ESP32 conecta ao Wi-Fi e ao broker MQTT; display mostra “Sistema Iniciado”; dashboard recebe valores iniciais de aceleração e vibração. |
-| **02** | Protótipo em superfície estática, sensores funcionais. | Usuário verifica no dashboard o estado “veículo parado”. | Publicação de valores baixos e estáveis; gráficos do Ubidots mostram linhas suaves, sem oscilações. |
-| **03** | Protótipo ligado e imóvel. | Usuário aplica leve batida na superfície. | Piezo detecta vibração; ESP32 publica variações; dashboard exibe picos rápidos no gráfico de vibração. |
-| **04** | MPU6050 calibrado e fixo. | Usuário inclina o protótipo manualmente. | Aceleração nos eixos muda imediatamente; dashboard mostra curvas variando conforme a inclinação. |
-| **05** | Sensores operacionais; Wi-Fi estável. | Usuário simula vibração contínua segurando o protótipo. | ESP32 envia leituras mais frequentes; dashboard registra tendência de vibração contínua. |
-| **06** | ESP32 ligado; Wi-Fi ativo; broker MQTT conectado; dashboard Ubidots com variável `reset` do tipo control (switch) configurada; ESP32 inscrito no tópico `/v1.6/devices/esp32-reniot/reset/lv`. | Usuário pressiona o botão virtual Reset no dashboard. | Ubidots publica `"1"` no tópico `reset/lv`; ESP32 recebe essa mensagem via callback MQTT; identifica `"1"` e executa `ESP.restart()`. No Serial aparece *"Comando de reset recebido\! Reiniciando ESP32..."*. |
+&emsp; A seguir, apresentam-se as situações de uso e seus respectivos comportamentos esperados:
+
+
+#### **Situações de Uso do Sistema IoT**
+
+| \# | Configuração do ambiente | Ação do usuário | Resposta esperada do sistema | Respostas obtidas do sistema IoT
+| ----- | ----- | ----- | ----- | ----- |
+| **01** | ESP32 ligado; MPU6050 conectado via I2C; piezo conectado; Wi-Fi ativo; dashboard Ubidots aberto. | Usuário liga o protótipo para iniciar o sistema. | ESP32 conecta ao Wi-Fi e ao broker MQTT; display mostra “Sistema Iniciado”; dashboard recebe valores iniciais de aceleração e vibração. | O sistema atende a resposta esperada do sistema, conectando com o WiFi e depois ao MQTT broker no Ubidots, demonstrada na figura x e no seguinte vídeo: [Link](https://drive.google.com/file/d/1YAMnfRgN4nb0Gt8ou2k6OjNZcbnrVjez/view?usp=sharing).<br> <div align="center"><sup>Figura X: Inicialização do dispositivo físico e da plataforma no Ubidots</sup><img src="../assets/prototipo_sprint3_inicio.png" /><sup>Fonte: Material produzido pelos autores (2025)</sup></div>
+| **02** | Protótipo em superfície estática, sensores funcionais. | Usuário verifica no dashboard o estado “veículo parado”. | Publicação de valores baixos e estáveis; gráficos do Ubidots mostram linhas suaves, sem oscilações. | O sistema atende a resposta esperada, demonstrando no gráfico a aceleração em 0 m/s², na figura x e no seguinte vídeo: [Link](https://drive.google.com/file/d/1NvtTR-LaYz1Dy5qUP4CxXp9QO_JLxVI3/view?usp=drive_link). <br> <div align="center"><sup>Figura X: Dispositivo e plataforma obtendo dados de aceleração do veículo parado.</sup><img src="../assets/prototipo_sprint3_parado.png" /><sup>Fonte: Material produzido pelos autores (2025)</sup></div>
+| **03** | Protótipo ligado e imóvel. | Usuário aplica leve batida na superfície. | Piezo detecta vibração; ESP32 publica variações; dashboard exibe picos rápidos no gráfico de vibração. | O sistema atende as respostas esperadas, obtendo os dados de informações e enviando para a plataforma, apresentada na figura x e no seguinte vídeo: [Link](https://drive.google.com/file/d/1bU_DPIeKn3Vk4QRh9yB_D2cOTmav8lca/view?usp=drive_link).  <div align="center"><sup>Figura X: Sistema obtendo dados de vibração</sup><img src="../assets/prototipo_sprint3_vibracao.png" /><sup>Fonte: Material produzido pelos autores (2025)</sup></div>
+| **04** | MPU6050 calibrado e fixo. | Usuário inclina o protótipo manualmente. | Aceleração nos eixos muda imediatamente; dashboard mostra curvas variando conforme a inclinação. | 
+| **05** | Sensores operacionais; Wi-Fi estável. | Usuário simula vibração contínua segurando o protótipo. | ESP32 envia leituras mais frequentes; dashboard registra tendência de vibração contínua. | 
+| **06** | ESP32 ligado; Wi-Fi ativo; broker MQTT conectado; dashboard Ubidots com variável `reset` do tipo control (switch) configurada; ESP32 inscrito no tópico `/v1.6/devices/esp32-reniot/reset/lv`. | Usuário pressiona o botão virtual Reset no dashboard. | Ubidots publica `"1"` no tópico `reset/lv`; ESP32 recebe essa mensagem via callback MQTT; identifica `"1"` e executa `ESP.restart()`. No Serial aparece *"Comando de reset recebido\! Reiniciando ESP32..."*. | 
 | **07** | Protótipo energizado **sem Wi-Fi disponível**. | Usuário liga o dispositivo. | ESP32 falha ao conectar; display mostra “Erro Wi-Fi”; sistema tenta reconexão automática; dashboard não recebe dados. |
 | **08** | Wi-Fi ativo, mas **broker MQTT indisponível**. | Usuário inicia o sistema. | Conexão Wi-Fi bem-sucedida; falha no MQTT; display exibe “Erro MQTT”; ESP32 tenta reconectar periodicamente. |
 | **09** | Piezo desconectado fisicamente (fio solto). | Usuário tenta observar vibração no dashboard. | ESP32 detecta valores inválidos; envia alerta ou valor nulo; dashboard mostra leitura anômala indicando falha. |
