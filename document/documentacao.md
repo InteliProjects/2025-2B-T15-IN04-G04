@@ -56,7 +56,6 @@ O problema a ser solucionado pela equipe é a identificação e processamento de
 
 &emsp;A solução proposta visa resolver a ausência de um sistema padronizado e automatizado para aquisição de dados de squeak and rattle em veículos durante os testes. Ao integrar sensores a um sistema embarcado com conectividade IoT, será possível monitorar variáveis críticas como aceleração e força em tempo real, transmitindo os dados para a plataforma Ubidots. Isso permitirá a detecção antecipada de padrões de ruído, a construção de sinais genéricos para simulações e a redução de tempo e custo nos processos de análise. O sistema também se destaca por sua modularidade e baixo custo, podendo ser facilmente instalado em diferentes veículos e adaptado a múltiplos cenários de teste.
 
-
 # <a name="c2"></a>2. Metodologia (sprint 3)
 
 &emsp;Para o desenvolvimento da solução, foi adotada a metodologia RM-ODP (Reference Model of Open Distributed Processing), padronizada pela ISO/IEC 10746 (ISO, 1998). O RM-ODP oferece um framework de arquitetura para a construção de sistemas distribuídos, organizando a especificação do sistema em cinco pontos de vista (viewpoints) complementares. Cada ponto de vista aborda o sistema sob uma perspectiva diferente, permitindo uma análise estruturada e completa. As etapas da metodologia, correspondentes aos cinco pontos de vista, são enunciadas a seguir.
@@ -116,7 +115,7 @@ O modelo da Renault do Brasil é centrado na produção local e exportação (Co
 
 <div align="center">
 
-  <sub>Figura 1 - 5 forças de Porter </sub>
+<sub>Figura 1 - 5 forças de Porter </sub>
 
   <img src="../assets/fPorter.png">
 
@@ -130,7 +129,7 @@ O modelo da Renault do Brasil é centrado na produção local e exportação (Co
 
 <div align="center">
 
-  <sub>Figura 2 - Análise SWOT </sub>
+<sub>Figura 2 - Análise SWOT </sub>
 
   <img src="../assets/swot.png">
 
@@ -173,30 +172,36 @@ O modelo da Renault do Brasil é centrado na produção local e exportação (Co
 ### 3.1.3. Descrição da Solução a ser Desenvolvida (sprint 1)
 
 #### 3.1.3.1 Qual é o problema a ser resolvido
+
 &emsp;A Renault enfrenta dificuldades na coleta padronizada de sinais dinâmicos (aceleração e força) durante testes de rodagem, o que limita a precisão das análises e-line e dificulta a identificação de causas de ruídos do tipo squeak and rattle. A ausência de um sistema automatizado gera dependência de medições manuais, baixa rastreabilidade e limitações na reprodutibilidade dos dados.
 
 #### 3.1.3.2 Qual a solução proposta (visão de negócios)
+
 &emsp;A proposta envolve o desenvolvimento de um dispositivo IoT embarcado de baixo custo, capaz de coletar dados de sensores em tempo real e transmiti-los via MQTT para a plataforma Ubidots. O sistema permitirá a geração de uma base de dados estruturada, com informações confiáveis e organizadas para análises técnicas e simulações futuras. Do ponto de vista de negócio, isso representa ganho de eficiência, redução de custos operacionais e criação de um ativo de dados reutilizável para projetos futuros.
 
 #### 3.1.3.3 Como a solução proposta deverá ser utilizada
+
 &emsp;O sistema será instalado em um veículo de teste, com sensores conectados a um microcontrolador embarcado. Durante os ensaios, os dados de aceleração e força serão coletados continuamente, processados localmente e enviados via MQTT para a Ubidots. A plataforma armazenará os dados, gerará relatórios e permitirá visualizações em tempo real.
 
 #### 3.1.3.4 Quais os benefícios trazidos pela solução proposta
-  - Redução de custos operacionais com menor necessidade de medições manuais
-  - Aumento da eficiência nas análises de Squeak and Rattle
-  - Maior disponibilidade de dados confiáveis para simulações e IA
-  - Padronização e rastreabilidade dos ensaios
-  - Melhoria na tomada de decisão técnica com base em dados reais
-  - Facilidade de replicação e escalabilidade para outros projetos
+
+- Redução de custos operacionais com menor necessidade de medições manuais
+- Aumento da eficiência nas análises de Squeak and Rattle
+- Maior disponibilidade de dados confiáveis para simulações e IA
+- Padronização e rastreabilidade dos ensaios
+- Melhoria na tomada de decisão técnica com base em dados reais
+- Facilidade de replicação e escalabilidade para outros projetos
 
 #### 3.1.3.5 Qual será o critério de sucesso e qual medida será utilizada para o avaliar
+
 &emsp;O sucesso será medido pela capacidade do sistema de coletar e transmitir dados com alta integridade, gerar uma base de dados com sessões válidas em diferentes perfis de pista, e permitir a análise técnica dos sinais com qualidade suficiente para uso em simulações.
 
 Indicadores principais:
-  - Taxa de integridade de frames MQTT
-  - Latência média de transmissão
-  - Satisfação da equipe técnica da Renault
-  - Utilização dos dados em relatórios e simulações CAE
+
+- Taxa de integridade de frames MQTT
+- Latência média de transmissão
+- Satisfação da equipe técnica da Renault
+- Utilização dos dados em relatórios e simulações CAE
 
 Esses indicadores serão monitorados por logs automáticos e validações em campo, garantindo que a solução atenda aos requisitos técnicos e operacionais definidos no projeto.
 
@@ -437,6 +442,7 @@ Esses indicadores serão monitorados por logs automáticos e validações em cam
 <img src= "../assets/BOM.jpg"></img>
 
 <sup align= "center"> Fonte: Material produzido pelos autores (2025).</sup>
+
 </div>
 
 ## 3.2. Domínio de Fundamentos de Experiência de Usuário
@@ -453,9 +459,11 @@ Segundo Page Laubheimer, especialista sênior em Experiência do Usuário no Nie
 <img src="../assets/piloto_persona.png" alt="piloto"/>
 
 <sup align= "center"> Fonte: Material produzido pelos autores (2025).</sup>
+
 </div>
 
 Perfil
+
 - Nome: Carlos Montan
 - Gênero: Masculino
 - Idade: 32 anos
@@ -472,23 +480,27 @@ Frase marcante
 “Se não consigo reproduzir, não consigo provar.”
 
 Frustrações (dores)
+
 - Registros subjetivos que não permitem reprodução técnica do problema
 - Ferramentas fragmentadas que dispersam áudio, vídeo e telemetria
 - Perda de tempo em explicar sensações que não ficam evidentes para técnicos à distância
 - Retrabalho por falta de evidências padronizadas
 
 Motivações
+
 - Entregar relatórios reproduzíveis e acionáveis
 - Reduzir incertezas entre percepção humana e análise técnica
 - Automatizar captura de contexto durante testes
 - Passar mais tempo com a família e projetos pessoais, reduzindo retrabalhos
 
 Interesses
+
 - Testes dinâmicos e metodologias de reprodução de falhas;
 - Ferramentas móveis confiáveis;
 - Fotografia e documentação técnica.
 
 Cenários de uso
+
 - Durante corrida de testes, registra vídeo+áudio+marca temporal; ao enviar ao time, o problema é reproduzido e resolvido sem necessidade de novo teste.
 
 ### Persona 2 — Analista de Dados: Lemuel Bacco
@@ -499,9 +511,11 @@ Cenários de uso
 <img src="../assets/analista_persona.png" alt="analista"/>
 
 <sup align= "center"> Fonte: material produzido pelos autores (2025).</sup>
+
 </div>
 
 Perfil
+
 - Nome: Lemuel Bacco
 - Gênero: Homem trans
 - Idade: 26 anos
@@ -518,28 +532,31 @@ Frase marcante
 “Dados bem alinhados salvam horas de teste.”
 
 Frustrações (dores)
+
 - Dados fragmentados ou sem metadados, impedindo correlações precisas
 - Registros não padronizados entre pilotos
 - Falta de reconhecimento sobre o impacto das análises
 - Episódios pontuais de desrespeito à sua identidade em ambientes técnicos
 
 Motivações
+
 - Automatizar correlações entre ruído e condições de teste
 - Ver suas análises direcionando decisões de engenharia
 - Criar pipelines de dados confiáveis que reduzam retrabalho
 - Atuar em ambiente inclusivo e respeitoso
 
 Interesses
+
 - Modelagem estatística e visualização;
 - Integração de multimídia com telemetria;
 - Boas práticas de governança e qualidade de dados.
 
 Cenários de uso
+
 - Após um teste, processa registros sincronizados e identifica padrão de ruído relacionado à suspensão traseira em baixa velocidade; propõe ajuste priorizado que evita várias reiterações de projeto.
 
 Conclusão
 &emsp; Essas três personas, o piloto prático e detalhista (Carlos), o motorista que busca conforto e previsibilidade (Jorge) e o analista de dados técnico e colaborativo (Lemuel), oferecem um quadro integrado dos usuários que interagem com o sistema de captura e análise de ruídos. Utilizar esses perfis ajuda a priorizar funcionalidades como sincronização multimídia, templates padronizados de registro, dashboards de correlação para garantir eficácia técnica e adesão humana.
-
 
 ### 3.2.2. Jornada do Usuário e Storyboard (sprint 2)
 
@@ -579,8 +596,7 @@ Conclusão
 
 ### 3.2.2.1.2. Jornada de Lemuel Bacco – Analista de Dados
 
-&emsp; Para a persona do analista de dados, Lemuel Bacco, foi realizada uma análise da jornada de trabalho antes da implementação de uma solução tecnológica para testes de vibração (*Squeak and Rattle*). A jornada revela como o fluxo atual é marcado por dúvidas, insegurança e esforço manual excessivo, evidenciando a fragilidade do processo tradicional de análise. A ausência de ferramentas automatizadas torna a coleta e interpretação dos dados dependente da percepção humana, o que impacta diretamente na qualidade dos resultados e na produtividade da equipe.
-
+&emsp; Para a persona do analista de dados, Lemuel Bacco, foi realizada uma análise da jornada de trabalho antes da implementação de uma solução tecnológica para testes de vibração (_Squeak and Rattle_). A jornada revela como o fluxo atual é marcado por dúvidas, insegurança e esforço manual excessivo, evidenciando a fragilidade do processo tradicional de análise. A ausência de ferramentas automatizadas torna a coleta e interpretação dos dados dependente da percepção humana, o que impacta diretamente na qualidade dos resultados e na produtividade da equipe.
 
 #### Jornada de Lemuel Bacco (estado atual)
 
@@ -592,7 +608,6 @@ Conclusão
 <sup align="center">Fonte: Material produzido pelos autores (2025)
 </sup>
 </div>
-
 
 &emsp; Portanto, a jornada de Lemuel antes da solução evidencia um fluxo de trabalho limitado, não por falha do analista, mas por ferramentas inadequadas. O processo, que se mantém emocionalmente estável, atinge seu principal ponto de atrito na Fase 4 de verificação. É nesse momento que Lemuel constata que a coleta manual gera registros imprecisos e que a análise depende de interpretação subjetiva, e não de dados brutos confiáveis. O principal aprendizado é que a dor do usuário é a do potencial perdido: ele é forçado a gastar seu tempo em coleta e organização manual, em vez de se dedicar à análise estratégica. A entrega final de "relatórios simples" é a consequência direta dessa limitação, confirmando a necessidade de uma solução que automatize a coleta e permita ao analista gerar insights mais profundos.
 
@@ -611,7 +626,7 @@ Conclusão
 
 #### 3.2.2.2 Storyboards
 
-&emsp; Complementar à jornada, o Storyboard foca em visualizar o *contexto* de uso através de uma narrativa (DAM, 2019). Como uma história em quadrinhos, ele ilustra o cenário, o gatilho (a necessidade do usuário) e a sequência de interações para resolver um problema. Essa técnica torna a interação, muitas vezes abstrata no IoT, em algo concreto, permitindo que a equipe visualize *como* a solução funcionará no mundo real e alinhe a visão do produto antes do desenvolvimento.
+&emsp; Complementar à jornada, o Storyboard foca em visualizar o _contexto_ de uso através de uma narrativa (DAM, 2019). Como uma história em quadrinhos, ele ilustra o cenário, o gatilho (a necessidade do usuário) e a sequência de interações para resolver um problema. Essa técnica torna a interação, muitas vezes abstrata no IoT, em algo concreto, permitindo que a equipe visualize _como_ a solução funcionará no mundo real e alinhe a visão do produto antes do desenvolvimento.
 
 ##### 3.2.2.2.1. Storyboard - Piloto de teste
 
@@ -638,22 +653,22 @@ Conclusão
 <sup>Tabela 1: Requisitos funcionais do projeto</sup>
 </div>
 
-| RF | Descrição (Requisito Funcional) | RN (Regra de Negócio) |
-| ----- | ----- | ----- |
-| **RF01** | O sistema deve realizar aquisição de dados de sensores piezoelétricos e acelerômetros em tempo real. | **RN01:** A taxa de amostragem deve ser suficiente para capturar sinais dinâmicos relevantes de Squeak and Rattle (mínimo 1 kHz). |
-| **RF02** | O sistema embarcado deve armazenar temporariamente os dados coletados em memória local (ex: SD card) antes da transmissão. | **RN02:** Em caso de falha na comunicação IoT, os dados devem ser preservados localmente até o reestabelecimento da conexão. |
-| **RF03** | O sistema deve transmitir os dados coletados via protocolo MQTT para a plataforma. | **RN03:** A comunicação deve seguir o padrão MQTT, com autenticação e integridade dos pacotes. |
-| **RF04** | O sistema deve permitir monitoramento em tempo real das medições através da plataforma de visualização. | **RN04:** A plataforma deve atualizar os dados em intervalos de até 1 segundo. |
-| **RF05** | O sistema deve gerar e armazenar automaticamente uma base de dados de medições (A x t e F x t), organizada por teste e perfil de pista. | **RN05:** Cada sessão de teste deve conter metadados obrigatórios (data, local, tipo de pista, veículo e sensor). |
-| **RF06** | O sistema deve permitir a seleção do tipo de teste e perfil de pista antes do início da aquisição. | **RN06:** Alterações de parâmetros só podem ser feitas antes do início do teste e por usuários autorizados do dispositivo. |
-| **RF07** | O sistema deve validar e registrar os dados recebidos garantindo sua integridade e rastreabilidade. | **RN07:** Todo dado armazenado deve conter checksum ou assinatura digital. |
-| **RF08** | A plataforma deve permitir a exportação dos dados para análise externa. | **RN08:** A exportação de dados só pode ser realizada durante a sessão ativa do sistema embarcado, utilizando dispositivos previamente autorizados (sem necessidade de cadastro de usuários). |
-| **RF09** | O sistema deve apresentar relatórios e gráficos básicos de aceleração e força ao longo do tempo. | **RN09:** As visualizações devem exibir unidades padronizadas (m/s² e N). |
-| **RF10** | O sistema deve registrar logs de operação (início/fim de teste, erros, falhas de conexão). | **RN10:** Logs devem ser mantidos por no mínimo 6 meses. |
-| **RF11** | O sistema deve permitir a configuração remota de parâmetros de aquisição (faixa de leitura, frequência, tipo de pista). | **RN11:** Alterações de parâmetros só podem ser feitas antes do início do teste. |
-| **RF12** | O sistema deve ser compatível com diferentes sensores piezoelétricos e acelerômetros comerciais. | **RN12:** O sistema deve seguir padrões elétricos e de comunicação compatíveis com sensores comerciais. |
-| **RF13** | O sistema deve permitir identificação única de cada dispositivo conectado à plataforma. | **RN13:** Cada dispositivo deve possuir uma chave única de identificação para comunicação segura e rastreável via MQTT. |
-| **RF14** | O sistema deve permitir a definição e gerenciamento de devices dentro da plataforma. | **RN14:** O usuário deve conseguir cadastrar, renomear e desativar devices na plataforma de forma intuitiva e segura. |
+| RF       | Descrição (Requisito Funcional)                                                                                                         | RN (Regra de Negócio)                                                                                                                                                                         |
+| -------- | --------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **RF01** | O sistema deve realizar aquisição de dados de sensores piezoelétricos e acelerômetros em tempo real.                                    | **RN01:** A taxa de amostragem deve ser suficiente para capturar sinais dinâmicos relevantes de Squeak and Rattle (mínimo 1 kHz).                                                             |
+| **RF02** | O sistema embarcado deve armazenar temporariamente os dados coletados em memória local (ex: SD card) antes da transmissão.              | **RN02:** Em caso de falha na comunicação IoT, os dados devem ser preservados localmente até o reestabelecimento da conexão.                                                                  |
+| **RF03** | O sistema deve transmitir os dados coletados via protocolo MQTT para a plataforma.                                                      | **RN03:** A comunicação deve seguir o padrão MQTT, com autenticação e integridade dos pacotes.                                                                                                |
+| **RF04** | O sistema deve permitir monitoramento em tempo real das medições através da plataforma de visualização.                                 | **RN04:** A plataforma deve atualizar os dados em intervalos de até 1 segundo.                                                                                                                |
+| **RF05** | O sistema deve gerar e armazenar automaticamente uma base de dados de medições (A x t e F x t), organizada por teste e perfil de pista. | **RN05:** Cada sessão de teste deve conter metadados obrigatórios (data, local, tipo de pista, veículo e sensor).                                                                             |
+| **RF06** | O sistema deve permitir a seleção do tipo de teste e perfil de pista antes do início da aquisição.                                      | **RN06:** Alterações de parâmetros só podem ser feitas antes do início do teste e por usuários autorizados do dispositivo.                                                                    |
+| **RF07** | O sistema deve validar e registrar os dados recebidos garantindo sua integridade e rastreabilidade.                                     | **RN07:** Todo dado armazenado deve conter checksum ou assinatura digital.                                                                                                                    |
+| **RF08** | A plataforma deve permitir a exportação dos dados para análise externa.                                                                 | **RN08:** A exportação de dados só pode ser realizada durante a sessão ativa do sistema embarcado, utilizando dispositivos previamente autorizados (sem necessidade de cadastro de usuários). |
+| **RF09** | O sistema deve apresentar relatórios e gráficos básicos de aceleração e força ao longo do tempo.                                        | **RN09:** As visualizações devem exibir unidades padronizadas (m/s² e N).                                                                                                                     |
+| **RF10** | O sistema deve registrar logs de operação (início/fim de teste, erros, falhas de conexão).                                              | **RN10:** Logs devem ser mantidos por no mínimo 6 meses.                                                                                                                                      |
+| **RF11** | O sistema deve permitir a configuração remota de parâmetros de aquisição (faixa de leitura, frequência, tipo de pista).                 | **RN11:** Alterações de parâmetros só podem ser feitas antes do início do teste.                                                                                                              |
+| **RF12** | O sistema deve ser compatível com diferentes sensores piezoelétricos e acelerômetros comerciais.                                        | **RN12:** O sistema deve seguir padrões elétricos e de comunicação compatíveis com sensores comerciais.                                                                                       |
+| **RF13** | O sistema deve permitir identificação única de cada dispositivo conectado à plataforma.                                                 | **RN13:** Cada dispositivo deve possuir uma chave única de identificação para comunicação segura e rastreável via MQTT.                                                                       |
+| **RF14** | O sistema deve permitir a definição e gerenciamento de devices dentro da plataforma.                                                    | **RN14:** O usuário deve conseguir cadastrar, renomear e desativar devices na plataforma de forma intuitiva e segura.                                                                         |
 
 <div align="center">
 <sup>Fonte: Material produzido pelos autores (2025).</sup>
@@ -669,18 +684,18 @@ Conclusão
 <sup>Tabela 2: Requisitos não funcionais do projeto</sup>
 </div>
 
-| RNF\# | Descrição | Aspecto de Qualidade |
-| ----- | ----- | ----- |
-| RNF01 | O sistema deve garantir 99% de disponibilidade durante janelas de teste e monitoramento. | Disponibilidade  |
-| RNF02 | O tempo de envio dos dados do sensor ao servidor deve ter latência ≤ 200 ms em ambiente de testes controlado. | Eficiência de Desempenho  |
-| RNF03 | O protótipo deve armazenar dados localmente em caso de perda de conexão e reenviar ao restabelecer o link. | Tolerância a Falhas |
-| RNF04 | A aplicação deve utilizar autenticação via token para publicar dados no broker MQTT. | Controle de Acesso |
-| RNF05 | Os dados transmitidos devem ser enviados em formato padronizado, garantindo interoperabilidade com diferentes plataformas. | Compatibilidade |
-| RNF06 | O sistema deve ser capaz de escalar para múltiplos dispositivos IoT transmitindo dados simultaneamente. | Escalabilidade  |
-| RNF07 | A interface de visualização deve proporcionar leitura clara dos dados | Usabilidade |
-| RNF08 | O software embarcado deve ser modular, permitindo atualizações sem necessidade de reprogramar toda a solução. | Manutenibilidade |
-| RNF09 | O sistema deve assegurar a integridade dos dados, evitando perdas ou duplicações durante a transmissão e armazenamento. | Integridade da Informação |
-| RNF10 | A solução deve suportar operação contínua em testes de rodagem, sem superaquecimento ou travamentos. | Maturidade Operacional |
+| RNF\# | Descrição                                                                                                                  | Aspecto de Qualidade      |
+| ----- | -------------------------------------------------------------------------------------------------------------------------- | ------------------------- |
+| RNF01 | O sistema deve garantir 99% de disponibilidade durante janelas de teste e monitoramento.                                   | Disponibilidade           |
+| RNF02 | O tempo de envio dos dados do sensor ao servidor deve ter latência ≤ 200 ms em ambiente de testes controlado.              | Eficiência de Desempenho  |
+| RNF03 | O protótipo deve armazenar dados localmente em caso de perda de conexão e reenviar ao restabelecer o link.                 | Tolerância a Falhas       |
+| RNF04 | A aplicação deve utilizar autenticação via token para publicar dados no broker MQTT.                                       | Controle de Acesso        |
+| RNF05 | Os dados transmitidos devem ser enviados em formato padronizado, garantindo interoperabilidade com diferentes plataformas. | Compatibilidade           |
+| RNF06 | O sistema deve ser capaz de escalar para múltiplos dispositivos IoT transmitindo dados simultaneamente.                    | Escalabilidade            |
+| RNF07 | A interface de visualização deve proporcionar leitura clara dos dados                                                      | Usabilidade               |
+| RNF08 | O software embarcado deve ser modular, permitindo atualizações sem necessidade de reprogramar toda a solução.              | Manutenibilidade          |
+| RNF09 | O sistema deve assegurar a integridade dos dados, evitando perdas ou duplicações durante a transmissão e armazenamento.    | Integridade da Informação |
+| RNF10 | A solução deve suportar operação contínua em testes de rodagem, sem superaquecimento ou travamentos.                       | Maturidade Operacional    |
 
 <div align="center">
 <sup>Fonte: Material produzido pelos autores (2025)</sup>
@@ -688,7 +703,7 @@ Conclusão
 
 ### 3.3.3. Arquitetura da Solução (sprint 3)
 
-_Vídeo de explicação sobre a arquitetura da solução: (coloque aqui o link do vídeo)_
+_Vídeo de explicação sobre a arquitetura da solução: https://youtu.be/Bwv5RhC7Uqo_
 
 &emsp; A arquitetura da solução proposta para o sistema de monitoramento de aceleração e vibração de automóveis durante corridas de teste foi desenvolvida sob as diretrizes do **RM-ODP (Reference Model for Open Distributed Processing - ISO/IEC 10746)**. Esta abordagem metodológica permite decompor a complexidade de sistemas distribuídos em pontos de vista distintos, garantindo a interoperabilidade, a escalabilidade e a robustez necessárias para uma aplicação de IoT em ambiente crítico.
 
@@ -716,30 +731,34 @@ _Vídeo de explicação sobre a arquitetura da solução: (coloque aqui o link d
 
 &emsp; Abaixo, detalha-se a função e a especificação técnica de cada componente, incluindo seus protocolos de interconexão:
 
-- **Microcontrolador (ESP-32):**  
-  - **Função:** Atua como a unidade central de processamento, realizando leitura contínua dos sensores, filtragem dos dados, acionamento dos LEDs, exibição no LCD e envio de telemetria à nuvem. Também gerencia a conexão Bluetooth Low Energy (BLE) utilizada na seleção de pista antes do início da coleta.  
+- **Microcontrolador (ESP-32):**
+
+  - **Função:** Atua como a unidade central de processamento, realizando leitura contínua dos sensores, filtragem dos dados, acionamento dos LEDs, exibição no LCD e envio de telemetria à nuvem. Também gerencia a conexão Bluetooth Low Energy (BLE) utilizada na seleção de pista antes do início da coleta.
   - **Especificação Técnica:** Processador dual-core de 32 bits a 240 MHz, conectividade Wi-Fi 802.11 b/g/n e BLE integradas, conversor ADC de 12 bits utilizado para leitura do piezoelétrico e barramento I2C configurado nos pinos SDA (GPIO 21) e SCL (GPIO 22) para comunicação com acelerômetro e display. O ciclo de aquisição é executado aproximadamente a cada 50 ms (≈20 Hz), garantindo processamento em tempo real.
 
-- **Acelerômetro e Giroscópio (MPU6050):**  
-  - **Função:** Mede aceleração linear do veículo nos eixos X, Y e Z, permitindo detectar impactos, frenagens bruscas, trepidações e variações estruturais durante o teste. Os dados também são utilizados para acionamento dos LEDs e envio da telemetria.  
+- **Acelerômetro e Giroscópio (MPU6050):**
+
+  - **Função:** Mede aceleração linear do veículo nos eixos X, Y e Z, permitindo detectar impactos, frenagens bruscas, trepidações e variações estruturais durante o teste. Os dados também são utilizados para acionamento dos LEDs e envio da telemetria.
   - **Especificação Técnica:** Dispositivo operando via I2C no endereço 0x68, compartilhando o mesmo barramento do LCD. Configurado no firmware para faixa de ±4 g com filtro digital de 21 Hz, reduzindo ruído e garantindo leituras estáveis. As medições são obtidas por meio da biblioteca Adafruit_MPU6050 e processadas continuamente no loop principal.
 
-- **Sensor Piezoelétrico:**  
-  - **Função:** Detecta vibração mecânica no chassi do veículo, permitindo identificar irregularidades estruturais ou condições severas da pista.  
+- **Sensor Piezoelétrico:**
+
+  - **Função:** Detecta vibração mecânica no chassi do veículo, permitindo identificar irregularidades estruturais ou condições severas da pista.
   - **Especificação Técnica:** Conectado ao conversor analógico-digital do ESP-32 no pino GPIO 36, com resolução de 12 bits variando de 0 a 4095. O firmware aplica média móvel de dez amostras para suavização e classifica a vibração em cinco níveis lógicos (nenhuma, baixa, média, alta e crítica) com base na amplitude do sinal.
 
-- **Display LCD I2C (16x2):**  
-  - **Função:** Exibe informações em tempo real ao piloto, como aceleração atual, nível de vibração, status operacional e nome da pista selecionada.  
+- **Display LCD I2C (16x2):**
+
+  - **Função:** Exibe informações em tempo real ao piloto, como aceleração atual, nível de vibração, status operacional e nome da pista selecionada.
   - **Especificação Técnica:** Display de caracteres utilizando comunicação I2C no endereço 0x27, compartilhando o barramento com o MPU6050 para redução de cabeamento. Controlado pela biblioteca LiquidCrystal_I2C e atualizado conforme o ciclo de leitura dos sensores.
 
-- **Atuadores (LEDs):**  
-  - **Função:** Fornecem alerta visual imediato ao piloto com níveis graduais de intensidade, permitindo percepção rápida de situações de risco sem depender de telas ou aplicação remota.  
+- **Atuadores (LEDs):**
+
+  - **Função:** Fornecem alerta visual imediato ao piloto com níveis graduais de intensidade, permitindo percepção rápida de situações de risco sem depender de telas ou aplicação remota.
   - **Especificação Técnica:** LEDs distribuídos por cor em pares — verde (GPIOs 26 e 25), amarelo (GPIOs 33 e 32) e vermelho (GPIOs 19 e 18). O controle é implementado pela classe `GerenciadorLEDs`, que ativa combinações de cores conforme thresholds definidos e habilita modo piscante quando a aceleração excede 13 g.
 
-- **Push Button:**  
-  - **Função:** Permite reinicialização manual do sistema durante o teste ou reposicionamento do firmware sem intervenção externa.  
+- **Push Button:**
+  - **Função:** Permite reinicialização manual do sistema durante o teste ou reposicionamento do firmware sem intervenção externa.
   - **Especificação Técnica:** Conectado ao GPIO 14 configurado como `INPUT_PULLUP`, monitorado com debounce de 50 ms para evitar acionamentos falsos. Ao ser pressionado, o sistema executa reinicialização via `ESP.restart()`, garantindo retomada imediata da operação.
-
 
 #### 3.3.3.2. Comunicação com a Nuvem e Serviços de Backend
 
@@ -757,16 +776,18 @@ _Vídeo de explicação sobre a arquitetura da solução: (coloque aqui o link d
 
 &emsp; Os componentes desta camada atuam da seguinte forma:
 
-- **Broker MQTT (Nativo Ubidots):**  
-  - **Função:** Responsável por receber, organizar e encaminhar as mensagens de telemetria publicadas pelo ESP-32.  
+- **Broker MQTT (Nativo Ubidots):**
+
+  - **Função:** Responsável por receber, organizar e encaminhar as mensagens de telemetria publicadas pelo ESP-32.
   - **Especificação:** No protótipo atual, a comunicação ocorre com **QoS nível 0**, configuração padrão da biblioteca PubSubClient e suficiente para telemetria de alta frequência; versões futuras podem migrar para QoS 1 para garantir entrega prioritária.
 
-- **Banco de Dados (Séries Temporais):**  
-  - **Função:** Armazena leituras de aceleração (agora distribuídas por eixo X, Y e Z) e vibração, vinculando cada amostra ao seu timestamp para análise comparativa posterior.  
+- **Banco de Dados (Séries Temporais):**
+
+  - **Função:** Armazena leituras de aceleração (agora distribuídas por eixo X, Y e Z) e vibração, vinculando cada amostra ao seu timestamp para análise comparativa posterior.
   - **Especificação:** Banco otimizado para dados temporais, facilitando auditoria de eventos e comparação entre diferentes execuções de pista.
 
-- **API de Aplicação / Dashboard:**  
-  - **Função:** Permite a visualização e análise dos dados pelas equipes de engenharia, transformando medições brutas em gráficos e indicadores dinâmicos.  
+- **API de Aplicação / Dashboard:**
+  - **Função:** Permite a visualização e análise dos dados pelas equipes de engenharia, transformando medições brutas em gráficos e indicadores dinâmicos.
   - **Especificação:** No protótipo atual, a visualização ocorre diretamente pelo **dashboard nativo do Ubidots**, sem necessidade de desenvolvimento web próprio. A plataforma disponibiliza uma API REST via HTTPS, que poderá ser utilizada futuramente para integrar os dados a interfaces personalizadas, aplicações externas ou sistemas analíticos adicionais.
 
 #### 3.3.3.3. Interface do Usuário e Aplicação Web
@@ -779,8 +800,8 @@ _Vídeo de explicação sobre a arquitetura da solução: (coloque aqui o link d
 <sup>Fonte: Material produzido pelos autores (2025).</sup>
 </div>
 
-- **Dashboard de Monitoramento:**  
-  - **Função:** Permite acompanhamento visual em tempo real dos valores de aceleração (X, Y e Z) e vibração, além de possibilitar comparação entre execuções distintas.  
+- **Dashboard de Monitoramento:**
+  - **Função:** Permite acompanhamento visual em tempo real dos valores de aceleração (X, Y e Z) e vibração, além de possibilitar comparação entre execuções distintas.
   - **Especificação:** A interface utiliza recursos nativos do Ubidots no protótipo atual; integrações externas podem ser realizadas futuramente via API REST HTTPS.
 
 #### 3.3.3.4. Interface de Inicialização (BLE)
@@ -799,19 +820,19 @@ _Vídeo de explicação sobre a arquitetura da solução: (coloque aqui o link d
 
 **1. Suporte aos Requisitos Funcionais (Operação)**
 
-* **Aquisição de Dados (RF01, RF12):** A escolha do microcontrolador ESP-32 com portas ADC de 12-bits e suporte ao barramento I2C viabiliza a conexão direta com múltiplos sensores, permitindo a coleta contínua de aceleração nos eixos X, Y e Z por meio do MPU6050, além das medições de vibração estrutural pelo piezoelétrico, garantindo aquisição em tempo real conforme especificado.
-* **Armazenamento Híbrido (RF02, RF05, RF10):** A arquitetura implementa redundância de dados. O módulo Micro SD atende ao RF02, garantindo que os dados brutos e logs de operação sejam salvos localmente mesmo sem internet. Simultaneamente, o Banco de Dados na nuvem Ubidots centraliza o histórico de medições (RF05), permitindo análises de longo prazo.
-* **Comunicação e Telemetria (RF03, RF13):** A implementação do protocolo MQTT no firmware do ESP-32 satisfaz o RF03, permitindo o envio leve e eficiente dos dados, incluindo aceleração em três eixos e níveis de vibração. A autenticação por token garante que a plataforma identifique corretamente qual dispositivo está enviando a telemetria (RF13).
-* **Visualização e Gestão (RF04, RF09, RF14):** A visualização dos dados é realizada diretamente no dashboard nativo do Ubidots, que renderiza gráficos dinâmicos em tempo real (RF09), atendendo à necessidade de monitoramento contínuo (RF04) e permitindo gerenciamento centralizado dos dispositivos (RF14). A API da plataforma permanece disponível para integrações futuras, mas não é utilizada diretamente no protótipo atual.
+- **Aquisição de Dados (RF01, RF12):** A escolha do microcontrolador ESP-32 com portas ADC de 12-bits e suporte ao barramento I2C viabiliza a conexão direta com múltiplos sensores, permitindo a coleta contínua de aceleração nos eixos X, Y e Z por meio do MPU6050, além das medições de vibração estrutural pelo piezoelétrico, garantindo aquisição em tempo real conforme especificado.
+- **Armazenamento Híbrido (RF02, RF05, RF10):** A arquitetura implementa redundância de dados. O módulo Micro SD atende ao RF02, garantindo que os dados brutos e logs de operação sejam salvos localmente mesmo sem internet. Simultaneamente, o Banco de Dados na nuvem Ubidots centraliza o histórico de medições (RF05), permitindo análises de longo prazo.
+- **Comunicação e Telemetria (RF03, RF13):** A implementação do protocolo MQTT no firmware do ESP-32 satisfaz o RF03, permitindo o envio leve e eficiente dos dados, incluindo aceleração em três eixos e níveis de vibração. A autenticação por token garante que a plataforma identifique corretamente qual dispositivo está enviando a telemetria (RF13).
+- **Visualização e Gestão (RF04, RF09, RF14):** A visualização dos dados é realizada diretamente no dashboard nativo do Ubidots, que renderiza gráficos dinâmicos em tempo real (RF09), atendendo à necessidade de monitoramento contínuo (RF04) e permitindo gerenciamento centralizado dos dispositivos (RF14). A API da plataforma permanece disponível para integrações futuras, mas não é utilizada diretamente no protótipo atual.
 
 **2. Suporte aos Requisitos Não Funcionais (Qualidade)**
 
-* **Tolerância a Falhas e Disponibilidade (RNF01, RNF03):** A inclusão do cartão SD na arquitetura física é a resposta direta ao RNF03. Em um ambiente de corrida onde a conexão Wi-Fi pode oscilar, o sistema continua operando e gravando localmente, garantindo que nenhum dado crítico seja perdido, contribuindo para a alta disponibilidade do serviço.
-* **Eficiência de Desempenho e Latência (RNF02):** O uso do MQTT reduz o tamanho dos pacotes de dados, otimizando o uso de banda e mantendo a latência de envio adequada para monitoramento em tempo real. A configuração atual utiliza QoS padrão da biblioteca, suficiente para envio contínuo de telemetria. 
-* **Segurança e Integridade (RNF04, RNF09):** A segurança é garantida pela autenticação por token no broker MQTT (RNF04) e pela criptografia HTTPS no acesso ao dashboard, assegurando que os dados não sejam interceptados ou modificados durante o tráfego (RNF09).
-* **Escalabilidade (RNF06):** Ao utilizar uma plataforma de nuvem baseada em PaaS como o Ubidots, a arquitetura pode receber dados simultaneamente de múltiplos veículos sem necessidade de mudanças no hardware embarcado, permitindo expansão para uma frota maior de coleta.
+- **Tolerância a Falhas e Disponibilidade (RNF01, RNF03):** A inclusão do cartão SD na arquitetura física é a resposta direta ao RNF03. Em um ambiente de corrida onde a conexão Wi-Fi pode oscilar, o sistema continua operando e gravando localmente, garantindo que nenhum dado crítico seja perdido, contribuindo para a alta disponibilidade do serviço.
+- **Eficiência de Desempenho e Latência (RNF02):** O uso do MQTT reduz o tamanho dos pacotes de dados, otimizando o uso de banda e mantendo a latência de envio adequada para monitoramento em tempo real. A configuração atual utiliza QoS padrão da biblioteca, suficiente para envio contínuo de telemetria.
+- **Segurança e Integridade (RNF04, RNF09):** A segurança é garantida pela autenticação por token no broker MQTT (RNF04) e pela criptografia HTTPS no acesso ao dashboard, assegurando que os dados não sejam interceptados ou modificados durante o tráfego (RNF09).
+- **Escalabilidade (RNF06):** Ao utilizar uma plataforma de nuvem baseada em PaaS como o Ubidots, a arquitetura pode receber dados simultaneamente de múltiplos veículos sem necessidade de mudanças no hardware embarcado, permitindo expansão para uma frota maior de coleta.
 
-&emsp; Dessa forma, a arquitetura implementada garante aderência total aos requisitos funcionais e não funcionais, oferecendo um sistema modular, resiliente e compatível com o cenário automotivo proposto. Cada decisão técnica desde o uso do barramento I2C até a escolha do protocolo MQTT  foi tomada para assegurar desempenho, rastreabilidade e escalabilidade, permitindo que o sistema evolua de forma segura nas próximas fases do projeto.
+&emsp; Dessa forma, a arquitetura implementada garante aderência total aos requisitos funcionais e não funcionais, oferecendo um sistema modular, resiliente e compatível com o cenário automotivo proposto. Cada decisão técnica desde o uso do barramento I2C até a escolha do protocolo MQTT foi tomada para assegurar desempenho, rastreabilidade e escalabilidade, permitindo que o sistema evolua de forma segura nas próximas fases do projeto.
 
 ### 3.3.4. Arquitetura do Protótipo(sprint 4)
 
@@ -852,13 +873,13 @@ _Nesta seção, detalhe os resultados obtidos com a implementação, de acordo c
 
 <div align="center">
 
-  <sub>Figura 10 - Protótipo Wokwi sprint 1 </sub>
+<sub>Figura 10 - Protótipo Wokwi sprint 1 </sub>
 
   <div align="center">
     <img src="../assets/wokwiSprint1.png" width = "40%">
   </div>
 
-  <sup>Fonte: Imagem produzida pelos autores(2025)</sup>
+<sup>Fonte: Imagem produzida pelos autores(2025)</sup>
 
 </div>
 
@@ -866,30 +887,30 @@ _Nesta seção, detalhe os resultados obtidos com a implementação, de acordo c
 <sup>Tabela 3: Protótipo inicial do projeto</sup>
 </div>
 
-| **#** | **Bloco** | **Componente de entrada** | **Leitura da entrada** | **Componente de saída** | **Leitura da saída** | **Descrição do comportamento observado** |
-|------|------------|----------------------------|------------------------|-------------------------|----------------------|------------------------------------------|
-| 01 | MPU6050 | Aceleração X = 0 g | 0.00 m/s² | LEDs (6 unid.) | ⚫⚫⚫⚫⚫⚫ | Sistema inicial, sem movimento detectado. |
-| 02 | MPU6050 | Aceleração X = 0.1 g | 0.98 m/s² | LEDs | 🟢🟢⚫⚫⚫⚫ | Início de movimento leve, sem vibração relevante. |
-| 03 | MPU6050 | Aceleração X = 0.6 g | 5.88 m/s² | LEDs | 🟢🟢🟡🟡⚫⚫ | Faixa intermediária, sistema estável. |
-| 04 | MPU6050 | Aceleração X = 1.05 g | 10.3 m/s² | LEDs | 🟢🟢🟡🟡🔴🔴 | Aproxima-se do limite de alerta. |
-| 05 | MPU6050 | Aceleração X = 1.35 g | 13.24 m/s² | LEDs | ALERTA (piscando) | Excesso de aceleração — LEDs piscam em todas as cores. |
-| 06 | Potenciômetro (piezo simulado) | Tensão = 0.05 V | Leitura ADC = 60 / 4095 | LCD | “Vibr: NENHUMA” | Ausência total de vibração. |
-| 07 | Potenciômetro | Tensão = 0.88 V | ADC = 1093 | LCD | “Vibr: BAIXA” | Vibrações fracas; sinal analógico detectado. |
-| 08 | Potenciômetro | Tensão = 1.64 V | ADC = 2033 | LCD | “Vibr: MÉDIA” | Vibração moderada; variação crescente. |
-| 09 | Potenciômetro | Tensão = 2.42 V | ADC = 3002 | LCD | “Vibr: ALTA” | Vibração intensa detectada. |
-| 10 | Potenciômetro | Tensão = 3.03 V | ADC = 3763 | LCD | “Vibr: CRÍTICA” | Nível máximo antes da saturação do sensor. |
-| 11 | Potenciômetro | Tensão = 3.30 V | ADC = 4095 | LCD | “CRÍTICA” / ALERTA | Saturação completa, vibração máxima. |
-| 12 | MPU6050 + Potenciômetro | Aceleração X = 2 g / ADC = 4095 | 19.61 m/s² / 3.3 V | LEDs piscando + LCD “CRÍTICA” | Alerta simultâneo de aceleração e vibração. |
-| 13 | MPU6050 | Aceleração X constante = 0.3 g | 2.94 m/s² | LCD | “Vibr: NENHUMA” a “ALTA” | Permite testar faixa completa de vibração mantendo aceleração estável. |
-| 14 | MPU6050 | Aceleração X > 1.3 g | > 13 m/s² | LEDs (todas as cores) | piscando alternadamente | Falha simulada – movimento excessivo. |
-| 15 | Sistema completo | Entradas constantes (x=0.3 g, 1.65 V) | Leitura estável | LEDs e LCD | comportamento contínuo e coerente | Valida estabilidade e ausência de ruído nas leituras. |
+| **#** | **Bloco**                      | **Componente de entrada**             | **Leitura da entrada**  | **Componente de saída**       | **Leitura da saída**                        | **Descrição do comportamento observado**                               |
+| ----- | ------------------------------ | ------------------------------------- | ----------------------- | ----------------------------- | ------------------------------------------- | ---------------------------------------------------------------------- |
+| 01    | MPU6050                        | Aceleração X = 0 g                    | 0.00 m/s²               | LEDs (6 unid.)                | ⚫⚫⚫⚫⚫⚫                                | Sistema inicial, sem movimento detectado.                              |
+| 02    | MPU6050                        | Aceleração X = 0.1 g                  | 0.98 m/s²               | LEDs                          | 🟢🟢⚫⚫⚫⚫                                | Início de movimento leve, sem vibração relevante.                      |
+| 03    | MPU6050                        | Aceleração X = 0.6 g                  | 5.88 m/s²               | LEDs                          | 🟢🟢🟡🟡⚫⚫                                | Faixa intermediária, sistema estável.                                  |
+| 04    | MPU6050                        | Aceleração X = 1.05 g                 | 10.3 m/s²               | LEDs                          | 🟢🟢🟡🟡🔴🔴                                | Aproxima-se do limite de alerta.                                       |
+| 05    | MPU6050                        | Aceleração X = 1.35 g                 | 13.24 m/s²              | LEDs                          | ALERTA (piscando)                           | Excesso de aceleração — LEDs piscam em todas as cores.                 |
+| 06    | Potenciômetro (piezo simulado) | Tensão = 0.05 V                       | Leitura ADC = 60 / 4095 | LCD                           | “Vibr: NENHUMA”                             | Ausência total de vibração.                                            |
+| 07    | Potenciômetro                  | Tensão = 0.88 V                       | ADC = 1093              | LCD                           | “Vibr: BAIXA”                               | Vibrações fracas; sinal analógico detectado.                           |
+| 08    | Potenciômetro                  | Tensão = 1.64 V                       | ADC = 2033              | LCD                           | “Vibr: MÉDIA”                               | Vibração moderada; variação crescente.                                 |
+| 09    | Potenciômetro                  | Tensão = 2.42 V                       | ADC = 3002              | LCD                           | “Vibr: ALTA”                                | Vibração intensa detectada.                                            |
+| 10    | Potenciômetro                  | Tensão = 3.03 V                       | ADC = 3763              | LCD                           | “Vibr: CRÍTICA”                             | Nível máximo antes da saturação do sensor.                             |
+| 11    | Potenciômetro                  | Tensão = 3.30 V                       | ADC = 4095              | LCD                           | “CRÍTICA” / ALERTA                          | Saturação completa, vibração máxima.                                   |
+| 12    | MPU6050 + Potenciômetro        | Aceleração X = 2 g / ADC = 4095       | 19.61 m/s² / 3.3 V      | LEDs piscando + LCD “CRÍTICA” | Alerta simultâneo de aceleração e vibração. |
+| 13    | MPU6050                        | Aceleração X constante = 0.3 g        | 2.94 m/s²               | LCD                           | “Vibr: NENHUMA” a “ALTA”                    | Permite testar faixa completa de vibração mantendo aceleração estável. |
+| 14    | MPU6050                        | Aceleração X > 1.3 g                  | > 13 m/s²               | LEDs (todas as cores)         | piscando alternadamente                     | Falha simulada – movimento excessivo.                                  |
+| 15    | Sistema completo               | Entradas constantes (x=0.3 g, 1.65 V) | Leitura estável         | LEDs e LCD                    | comportamento contínuo e coerente           | Valida estabilidade e ausência de ruído nas leituras.                  |
 
 <div align="center">
 <sup>Fonte: Material produzido pelos autores (2025)</sup>
 </div>
 
-
 #### **Resumo do diagrama**
+
 - **Microcontrolador:** ESP32 DevKitC V4.
 - **Sensores:** MPU6050 (aceleração e giroscópio), potenciômetro simulando sensor piezoelétrico.
 - **Saídas:**
@@ -897,17 +918,18 @@ _Nesta seção, detalhe os resultados obtidos com a implementação, de acordo c
   - **LCD 16x2 (I2C)** exibindo mensagens de status.
 - **Resistores:** 6 × 220 Ω em série com cada LED.
 
-
 #### **Lógica implementada no código (sketch.ino)**
-  - O **MPU6050** mede aceleração no eixo X e converte para m/s².
-  - O **potenciômetro (sensor piezo)** gera uma leitura analógica (0–4095), mapeada para tensão e nível de vibração.
 
-  - Faixas de vibração (tensão simulada):
-    - 0–0.5 V → NENHUMA
-    - 0.5–1.2 V → BAIXA
-    - 1.2–2.0 V → MÉDIA
-    - 2.0–2.8 V → ALTA
-    - 2.8 V → CRÍTICA
+- O **MPU6050** mede aceleração no eixo X e converte para m/s².
+- O **potenciômetro (sensor piezo)** gera uma leitura analógica (0–4095), mapeada para tensão e nível de vibração.
+
+- Faixas de vibração (tensão simulada):
+
+  - 0–0.5 V → NENHUMA
+  - 0.5–1.2 V → BAIXA
+  - 1.2–2.0 V → MÉDIA
+  - 2.0–2.8 V → ALTA
+  - 2.8 V → CRÍTICA
 
 - LEDs e LCD refletem em tempo real a condição de aceleração e vibração.
 - Quando a aceleração ou vibração ultrapassam limites críticos, o sistema pisca os LEDs e exibe **“ALERTA!”**.
@@ -918,23 +940,23 @@ _Nesta seção, detalhe os resultados obtidos com a implementação, de acordo c
 
 <div align="center">
 
-  <sub>Figura 11 - Protótipo Físico sprint 2</sub>
+<sub>Figura 11 - Protótipo Físico sprint 2</sub>
 
   <div align="center">
     <img src="../assets/fisicoSprint2.jpeg" width = "40%">
   </div>
 
-  <sup>Fonte: Imagem produzida pelos autores(2025)</sup>
+<sup>Fonte: Imagem produzida pelos autores(2025)</sup>
 
   <div align="center">
 
-  <sub>Figura 12 - Demonstração do teste 1</sub>
+<sub>Figura 12 - Demonstração do teste 1</sub>
 
   <div align="center">
     <img src="../assets/fisicoSprint2-1.jpeg" width = "40%">
   </div>
 
-  <sup>Fonte: Imagem produzida pelos autores(2025)</sup>
+<sup>Fonte: Imagem produzida pelos autores(2025)</sup>
 
 </div>
 </div>
@@ -943,28 +965,28 @@ _Nesta seção, detalhe os resultados obtidos com a implementação, de acordo c
 <sup>Tabela 4: Primeiro protótipo offline do projeto</sup>
 </div>
 
-| # | Descrição | Pré-condição | Procedimento de teste | Pós-condição / Resultado esperado | Observações |
-|----:|---|---|---|---|---|
-| 01 | Boot e autodiagnóstico (I2C + LCD) | ESP32 alimentado; fiação I2C nos pinos SDA=16, SCL=15 | Energizar a placa e observar LCD e Serial | LCD exibe “Sistema Pronto!” e "Aguardando... Escolha pista" demonstrado na Figura X. Se o MPU6050 falhar no begin(), aparece “MPU6050 ERROR!” | Confere o fluxo de setup e saúde do barramento I2C |
-| 02 | Conexão Wi‑Fi e MQTT | SSID/senha válidos no config_mqtt.h; broker acessível | Ligar o dispositivo; aguardar tentativa de conexão | Wi‑Fi conecta em até ~20 tentativas; MQTT conecta; primeira publicação JSON enviada | Verificar no broker tópico configurado |
-| 03 | Publicação MQTT (payload) | Caso 02 concluído | Capturar a primeira mensagem no tópico | JSON com chaves: tempo (ms), aceleracao (2 casas decimais), vibracao (ADC 0–4095), nivel (“NENHUMA/BAIXA/MEDIA/ALTA/CRITICA”) | O envio ocorre a cada ~500 ms |
-| 04 | Aceleração muito baixa → LEDs apagados | MPU estável | Manter o conjunto parado | aceleracaoX < 0,01 m/s² → LEDs = ⚫⚫⚫⚫⚫⚫ | Limiar ACEL_VERDE = 0.01, esse teste está representado no seguinte vídeo: [link](https://drive.google.com/file/d/1fb6Zay7RFWcnxxCcA-MQskIsWAcXASXF/view?usp=sharing)|
-| 05 | Aceleração baixa → 2 verdes | — | Movimentar suavemente no eixo X | 0,01 ≤ aX < 5,0 → 🟢🟢⚫⚫⚫⚫ | ACEL_AMARELO = 5,0, o teste dessa condição está representada no seguinte vídeo: [link](https://drive.google.com/file/d/1OPcrLMMaomW9F4fwRDgKIfeEVOEjS9xA/view?usp=sharing) |
-| 06 | Aceleração média → 2 verdes + 2 amarelos | — | Acelerar até faixa intermediária | 5,0 ≤ aX < 10,0 → 🟢🟢🟡🟡⚫⚫ | ACEL_VERMELHO = 10,0, esse processo é representado no seguinte vídeo: [link](https://drive.google.com/file/d/1OPcrLMMaomW9F4fwRDgKIfeEVOEjS9xA/view?usp=sharing) |
-| 07 | Aceleração alta → 2 verdes + 2 amarelos + 2 vermelhos | — | Acelerar mais forte | 10,0 ≤ aX < 13,0 → 🟢🟢🟡🟡🔴🔴 | ACEL_MAXIMA = 13,0 |
-| 08 | Aceleração crítica → piscando | — | Picos acima do máximo | aX ≥ 13,0 → todos os LEDs piscam ON/OFF ~2,5 Hz (toggle a cada 200 ms) | Indica alerta visual de pico |
-| 09 | Piezo ausente/baixo | ADC estável | Forçar leitura ~0–900 no ADC | Nivel: NENHUMA; MQTT vibracao ≈ valor lido | Mapas de nível pela ADC |
-| 10 | Piezo baixo | — | Ajustar para ~1200 | Nivel: BAIXA; MQTT refletindo | Limiar PIEZO_BAIXO = 1000 |
-| 11 | Piezo médio | — | Ajustar para ~1900 | Nivel: MEDIA | PIEZO_MEDIO = 2000 |
-| 12 | Piezo alto | — | Ajustar para ~2800 | Nivel: ALTA | PIEZO_ALTO = 3000 |
-| 13 | Piezo crítico | — | Ajustar para ≥ 3500 | Nivel: CRITICA; MQTT com nivel:"CRITICA" | PIEZO_CRITICO = 3500 |
-| 14 | LCD — leitura dinâmica | — | Deixar rodar em repouso e em movimento | Primeira linha do LCD: “Acel: <valor> m/s2”, atualizado em ~2 Hz | O foco do LCD é a aceleração; o nível de vibração é enviado no MQTT, representado no seguinte vídeo: [link](https://drive.google.com/file/d/1fb6Zay7RFWcnxxCcA-MQskIsWAcXASXF/view?usp=sharing) |
-| 15 | Combinação estresse (aX alta + piezo crítico) | — | aX ≈ 11,5 e ADC ≥ 3500 | LEDs: 🟢🟢🟡🟡🔴🔴 (se aX<13) ou piscando (se aX≥13); MQTT com nivel:"CRITICA" | Útil para testar concorrência de eventos |
-| 16 | Borda inferior de faixa | — | aX ≈ 4,99 e depois 5,01 | Troca de padrão de 🟢🟢⚫⚫⚫⚫ para 🟢🟢🟡🟡⚫⚫ | Valida histerese inexistente nos thresholds |
-| 17 | Borda de alerta | — | aX ≈ 12,99 e depois 13,01 | De padrão fixo para piscar em ~200 ms | Confere o gatilho de alerta |
-| 18 | BLE — anúncio e escrita de característica | App BLE pronto | Escanear, conectar, escrever característica “tipo de pista” | Serial registra “Tipo de pista atualizado via BLE: <valor>” | O valor é armazenado; não altera thresholds nesta versão |
-| 19 | Wi‑Fi indisponível | SSID inatingível | Energizar e observar | Serial imprime tentativas; sem publicações MQTT | Reconexão depende da rotina chamada no loop |
-| 20 | Estabilidade temporal | — | Medir intervalo entre mensagens MQTT | Período ~500 ms entre publicações | Controlado por delay(500) no loop |
+|   # | Descrição                                             | Pré-condição                                          | Procedimento de teste                                       | Pós-condição / Resultado esperado                                                                                                             | Observações                                                                                                                                                                                     |
+| --: | ----------------------------------------------------- | ----------------------------------------------------- | ----------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+|  01 | Boot e autodiagnóstico (I2C + LCD)                    | ESP32 alimentado; fiação I2C nos pinos SDA=16, SCL=15 | Energizar a placa e observar LCD e Serial                   | LCD exibe “Sistema Pronto!” e "Aguardando... Escolha pista" demonstrado na Figura X. Se o MPU6050 falhar no begin(), aparece “MPU6050 ERROR!” | Confere o fluxo de setup e saúde do barramento I2C                                                                                                                                              |
+|  02 | Conexão Wi‑Fi e MQTT                                  | SSID/senha válidos no config_mqtt.h; broker acessível | Ligar o dispositivo; aguardar tentativa de conexão          | Wi‑Fi conecta em até ~20 tentativas; MQTT conecta; primeira publicação JSON enviada                                                           | Verificar no broker tópico configurado                                                                                                                                                          |
+|  03 | Publicação MQTT (payload)                             | Caso 02 concluído                                     | Capturar a primeira mensagem no tópico                      | JSON com chaves: tempo (ms), aceleracao (2 casas decimais), vibracao (ADC 0–4095), nivel (“NENHUMA/BAIXA/MEDIA/ALTA/CRITICA”)                 | O envio ocorre a cada ~500 ms                                                                                                                                                                   |
+|  04 | Aceleração muito baixa → LEDs apagados                | MPU estável                                           | Manter o conjunto parado                                    | aceleracaoX < 0,01 m/s² → LEDs = ⚫⚫⚫⚫⚫⚫                                                                                                 | Limiar ACEL_VERDE = 0.01, esse teste está representado no seguinte vídeo: [link](https://drive.google.com/file/d/1fb6Zay7RFWcnxxCcA-MQskIsWAcXASXF/view?usp=sharing)                            |
+|  05 | Aceleração baixa → 2 verdes                           | —                                                     | Movimentar suavemente no eixo X                             | 0,01 ≤ aX < 5,0 → 🟢🟢⚫⚫⚫⚫                                                                                                                | ACEL_AMARELO = 5,0, o teste dessa condição está representada no seguinte vídeo: [link](https://drive.google.com/file/d/1OPcrLMMaomW9F4fwRDgKIfeEVOEjS9xA/view?usp=sharing)                      |
+|  06 | Aceleração média → 2 verdes + 2 amarelos              | —                                                     | Acelerar até faixa intermediária                            | 5,0 ≤ aX < 10,0 → 🟢🟢🟡🟡⚫⚫                                                                                                                | ACEL_VERMELHO = 10,0, esse processo é representado no seguinte vídeo: [link](https://drive.google.com/file/d/1OPcrLMMaomW9F4fwRDgKIfeEVOEjS9xA/view?usp=sharing)                                |
+|  07 | Aceleração alta → 2 verdes + 2 amarelos + 2 vermelhos | —                                                     | Acelerar mais forte                                         | 10,0 ≤ aX < 13,0 → 🟢🟢🟡🟡🔴🔴                                                                                                               | ACEL_MAXIMA = 13,0                                                                                                                                                                              |
+|  08 | Aceleração crítica → piscando                         | —                                                     | Picos acima do máximo                                       | aX ≥ 13,0 → todos os LEDs piscam ON/OFF ~2,5 Hz (toggle a cada 200 ms)                                                                        | Indica alerta visual de pico                                                                                                                                                                    |
+|  09 | Piezo ausente/baixo                                   | ADC estável                                           | Forçar leitura ~0–900 no ADC                                | Nivel: NENHUMA; MQTT vibracao ≈ valor lido                                                                                                    | Mapas de nível pela ADC                                                                                                                                                                         |
+|  10 | Piezo baixo                                           | —                                                     | Ajustar para ~1200                                          | Nivel: BAIXA; MQTT refletindo                                                                                                                 | Limiar PIEZO_BAIXO = 1000                                                                                                                                                                       |
+|  11 | Piezo médio                                           | —                                                     | Ajustar para ~1900                                          | Nivel: MEDIA                                                                                                                                  | PIEZO_MEDIO = 2000                                                                                                                                                                              |
+|  12 | Piezo alto                                            | —                                                     | Ajustar para ~2800                                          | Nivel: ALTA                                                                                                                                   | PIEZO_ALTO = 3000                                                                                                                                                                               |
+|  13 | Piezo crítico                                         | —                                                     | Ajustar para ≥ 3500                                         | Nivel: CRITICA; MQTT com nivel:"CRITICA"                                                                                                      | PIEZO_CRITICO = 3500                                                                                                                                                                            |
+|  14 | LCD — leitura dinâmica                                | —                                                     | Deixar rodar em repouso e em movimento                      | Primeira linha do LCD: “Acel: <valor> m/s2”, atualizado em ~2 Hz                                                                              | O foco do LCD é a aceleração; o nível de vibração é enviado no MQTT, representado no seguinte vídeo: [link](https://drive.google.com/file/d/1fb6Zay7RFWcnxxCcA-MQskIsWAcXASXF/view?usp=sharing) |
+|  15 | Combinação estresse (aX alta + piezo crítico)         | —                                                     | aX ≈ 11,5 e ADC ≥ 3500                                      | LEDs: 🟢🟢🟡🟡🔴🔴 (se aX<13) ou piscando (se aX≥13); MQTT com nivel:"CRITICA"                                                                | Útil para testar concorrência de eventos                                                                                                                                                        |
+|  16 | Borda inferior de faixa                               | —                                                     | aX ≈ 4,99 e depois 5,01                                     | Troca de padrão de 🟢🟢⚫⚫⚫⚫ para 🟢🟢🟡🟡⚫⚫                                                                                             | Valida histerese inexistente nos thresholds                                                                                                                                                     |
+|  17 | Borda de alerta                                       | —                                                     | aX ≈ 12,99 e depois 13,01                                   | De padrão fixo para piscar em ~200 ms                                                                                                         | Confere o gatilho de alerta                                                                                                                                                                     |
+|  18 | BLE — anúncio e escrita de característica             | App BLE pronto                                        | Escanear, conectar, escrever característica “tipo de pista” | Serial registra “Tipo de pista atualizado via BLE: <valor>”                                                                                   | O valor é armazenado; não altera thresholds nesta versão                                                                                                                                        |
+|  19 | Wi‑Fi indisponível                                    | SSID inatingível                                      | Energizar e observar                                        | Serial imprime tentativas; sem publicações MQTT                                                                                               | Reconexão depende da rotina chamada no loop                                                                                                                                                     |
+|  20 | Estabilidade temporal                                 | —                                                     | Medir intervalo entre mensagens MQTT                        | Período ~500 ms entre publicações                                                                                                             | Controlado por delay(500) no loop                                                                                                                                                               |
 
 <div align="center">
 <sup>Fonte: Material produzido pelos autores (2025)</sup>
@@ -980,19 +1002,19 @@ _Nesta seção, detalhe os resultados obtidos com a implementação, de acordo c
 
 O ambiente considerado inclui:
 
-* ESP32 montado em protoboard, com fios organizados;
+- ESP32 montado em protoboard, com fios organizados;
 
-* Sensor MPU6050 conectado via barramento I2C (SDA e SCL);
+- Sensor MPU6050 conectado via barramento I2C (SDA e SCL);
 
-* Sensor piezoelétrico conectado à porta analógica;
+- Sensor piezoelétrico conectado à porta analógica;
 
-* Display LCD 16x2 com comunicação I2C;
+- Display LCD 16x2 com comunicação I2C;
 
-* Wi-Fi ativo;
+- Wi-Fi ativo;
 
-* Dashboard do Ubidots configurado para leitura dos tópicos MQTT;
+- Dashboard do Ubidots configurado para leitura dos tópicos MQTT;
 
-* Publicação e subscrição em ao menos um tópico MQTT.
+- Publicação e subscrição em ao menos um tópico MQTT.
 
 A seguir, apresentam-se as situações de uso e seus respectivos comportamentos esperados:
 
@@ -1000,25 +1022,23 @@ A seguir, apresentam-se as situações de uso e seus respectivos comportamentos 
 
 ## **Situações de Uso do Sistema IoT**
 
-| \# | Configuração do ambiente | Ação do usuário | Resposta esperada do sistema |
-| ----- | ----- | ----- | ----- |
-| **01** | ESP32 ligado; MPU6050 conectado via I2C; piezo conectado; Wi-Fi ativo; dashboard Ubidots aberto. | Usuário liga o protótipo para iniciar o sistema. | ESP32 conecta ao Wi-Fi e ao broker MQTT; display mostra “Sistema Iniciado”; dashboard recebe valores iniciais de aceleração e vibração. |
-| **02** | Protótipo em superfície estática, sensores funcionais. | Usuário verifica no dashboard o estado “veículo parado”. | Publicação de valores baixos e estáveis; gráficos do Ubidots mostram linhas suaves, sem oscilações. |
-| **03** | Protótipo ligado e imóvel. | Usuário aplica leve batida na superfície. | Piezo detecta vibração; ESP32 publica variações; dashboard exibe picos rápidos no gráfico de vibração. |
-| **04** | MPU6050 calibrado e fixo. | Usuário inclina o protótipo manualmente. | Aceleração nos eixos muda imediatamente; dashboard mostra curvas variando conforme a inclinação. |
-| **05** | Sensores operacionais; Wi-Fi estável. | Usuário simula vibração contínua segurando o protótipo. | ESP32 envia leituras mais frequentes; dashboard registra tendência de vibração contínua. |
-| **06** | ESP32 ligado; Wi-Fi ativo; broker MQTT conectado; dashboard Ubidots com variável `reset` do tipo control (switch) configurada; ESP32 inscrito no tópico `/v1.6/devices/esp32-reniot/reset/lv`. | Usuário pressiona o botão virtual Reset no dashboard. | Ubidots publica `"1"` no tópico `reset/lv`; ESP32 recebe essa mensagem via callback MQTT; identifica `"1"` e executa `ESP.restart()`. No Serial aparece *"Comando de reset recebido\! Reiniciando ESP32..."*. |
-| **07** | Protótipo energizado **sem Wi-Fi disponível**. | Usuário liga o dispositivo. | ESP32 falha ao conectar; display mostra “Erro Wi-Fi”; sistema tenta reconexão automática; dashboard não recebe dados. |
-| **08** | Wi-Fi ativo, mas **broker MQTT indisponível**. | Usuário inicia o sistema. | Conexão Wi-Fi bem-sucedida; falha no MQTT; display exibe “Erro MQTT”; ESP32 tenta reconectar periodicamente. |
-| **09** | Piezo desconectado fisicamente (fio solto). | Usuário tenta observar vibração no dashboard. | ESP32 detecta valores inválidos; envia alerta ou valor nulo; dashboard mostra leitura anômala indicando falha. |
-| **10** | MPU6050 desconectado (SDA/SCL removidos). | Usuário inclina o protótipo. | Leitura I2C falha; display exibe “Erro MPU”; publicação envia mensagem de erro no tópico MQTT. |
-| **11** | Todo o sistema montado e operando normalmente. | Usuário mantém o protótipo ligado por 10 min. | Conexão permanece estável; dados contínuos no dashboard; validação de estabilidade operacional. |
-| **12** | Protótipo montado; sensores ativos. | Usuário pressiona fortemente o piezo (simulação de impacto). | Pico alto de vibração; dashboard registra aumento súbito; comportamento do sensor validado. |
-| **13** | MPU6050 e piezo conectados. | Usuário chacoalha o protótipo com força moderada. | Sistema publica aceleração irregular \+ vibração intensa; gráficos exibem comportamento combinado dos dois sensores. |
-| **14** | Dashboard com histórico ativado. | Usuário consulta registros anteriores. | Ubidots exibe histórico de aceleração e vibração; dados apresentados em tabela e gráfico. |
-| **15** | Wi-Fi com sinal fraco. | Usuário movimenta o protótipo. | ESP32 coleta leituras normalmente; publicações podem sofrer atraso; dashboard mostra pequenos intervalos entre dados. |
-
-
+| \#     | Configuração do ambiente                                                                                                                                                                       | Ação do usuário                                              | Resposta esperada do sistema                                                                                                                                                                                  |
+| ------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **01** | ESP32 ligado; MPU6050 conectado via I2C; piezo conectado; Wi-Fi ativo; dashboard Ubidots aberto.                                                                                               | Usuário liga o protótipo para iniciar o sistema.             | ESP32 conecta ao Wi-Fi e ao broker MQTT; display mostra “Sistema Iniciado”; dashboard recebe valores iniciais de aceleração e vibração.                                                                       |
+| **02** | Protótipo em superfície estática, sensores funcionais.                                                                                                                                         | Usuário verifica no dashboard o estado “veículo parado”.     | Publicação de valores baixos e estáveis; gráficos do Ubidots mostram linhas suaves, sem oscilações.                                                                                                           |
+| **03** | Protótipo ligado e imóvel.                                                                                                                                                                     | Usuário aplica leve batida na superfície.                    | Piezo detecta vibração; ESP32 publica variações; dashboard exibe picos rápidos no gráfico de vibração.                                                                                                        |
+| **04** | MPU6050 calibrado e fixo.                                                                                                                                                                      | Usuário inclina o protótipo manualmente.                     | Aceleração nos eixos muda imediatamente; dashboard mostra curvas variando conforme a inclinação.                                                                                                              |
+| **05** | Sensores operacionais; Wi-Fi estável.                                                                                                                                                          | Usuário simula vibração contínua segurando o protótipo.      | ESP32 envia leituras mais frequentes; dashboard registra tendência de vibração contínua.                                                                                                                      |
+| **06** | ESP32 ligado; Wi-Fi ativo; broker MQTT conectado; dashboard Ubidots com variável `reset` do tipo control (switch) configurada; ESP32 inscrito no tópico `/v1.6/devices/esp32-reniot/reset/lv`. | Usuário pressiona o botão virtual Reset no dashboard.        | Ubidots publica `"1"` no tópico `reset/lv`; ESP32 recebe essa mensagem via callback MQTT; identifica `"1"` e executa `ESP.restart()`. No Serial aparece _"Comando de reset recebido\! Reiniciando ESP32..."_. |
+| **07** | Protótipo energizado **sem Wi-Fi disponível**.                                                                                                                                                 | Usuário liga o dispositivo.                                  | ESP32 falha ao conectar; display mostra “Erro Wi-Fi”; sistema tenta reconexão automática; dashboard não recebe dados.                                                                                         |
+| **08** | Wi-Fi ativo, mas **broker MQTT indisponível**.                                                                                                                                                 | Usuário inicia o sistema.                                    | Conexão Wi-Fi bem-sucedida; falha no MQTT; display exibe “Erro MQTT”; ESP32 tenta reconectar periodicamente.                                                                                                  |
+| **09** | Piezo desconectado fisicamente (fio solto).                                                                                                                                                    | Usuário tenta observar vibração no dashboard.                | ESP32 detecta valores inválidos; envia alerta ou valor nulo; dashboard mostra leitura anômala indicando falha.                                                                                                |
+| **10** | MPU6050 desconectado (SDA/SCL removidos).                                                                                                                                                      | Usuário inclina o protótipo.                                 | Leitura I2C falha; display exibe “Erro MPU”; publicação envia mensagem de erro no tópico MQTT.                                                                                                                |
+| **11** | Todo o sistema montado e operando normalmente.                                                                                                                                                 | Usuário mantém o protótipo ligado por 10 min.                | Conexão permanece estável; dados contínuos no dashboard; validação de estabilidade operacional.                                                                                                               |
+| **12** | Protótipo montado; sensores ativos.                                                                                                                                                            | Usuário pressiona fortemente o piezo (simulação de impacto). | Pico alto de vibração; dashboard registra aumento súbito; comportamento do sensor validado.                                                                                                                   |
+| **13** | MPU6050 e piezo conectados.                                                                                                                                                                    | Usuário chacoalha o protótipo com força moderada.            | Sistema publica aceleração irregular \+ vibração intensa; gráficos exibem comportamento combinado dos dois sensores.                                                                                          |
+| **14** | Dashboard com histórico ativado.                                                                                                                                                               | Usuário consulta registros anteriores.                       | Ubidots exibe histórico de aceleração e vibração; dados apresentados em tabela e gráfico.                                                                                                                     |
+| **15** | Wi-Fi com sinal fraco.                                                                                                                                                                         | Usuário movimenta o protótipo.                               | ESP32 coleta leituras normalmente; publicações podem sofrer atraso; dashboard mostra pequenos intervalos entre dados.                                                                                         |
 
 ### 3.4.4. Protótipo Físico do Projeto (online) (sprint 4)
 
