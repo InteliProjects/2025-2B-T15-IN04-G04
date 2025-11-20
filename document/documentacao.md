@@ -712,9 +712,9 @@ _Vídeo de explicação sobre a arquitetura da solução: (coloque aqui o link d
 
 #### 3.3.3.2. Comunicação com a Nuvem e Serviços de Backend
 
-&emsp; A transmissão de dados entre o Dispositivo Físico e a Nuvem ocorre através do protocolo **MQTT sobre TCP/IP**. O ESP-32 envia pacotes de dados através da rede Wi-Fi para o servidor na nuvem. A escolha do MQTT justifica-se por ser um protocolo leve e capaz de manter conexões estáveis mesmo com o carro em movimento e oscilações de sinal.
+&emsp; A transmissão de dados entre o Dispositivo Físico e a Nuvem ocorre utilizando o protocolo **MQTT sobre TCP/IP**, com o ESP-32 conectado via rede Wi-Fi para envio contínuo das leituras de vibração e aceleração. O uso do MQTT é adequado ao contexto automotivo pois reduz o overhead dos pacotes e mantém estabilidade mesmo em situações com variação de sinal durante o deslocamento do veículo.
 
-&emsp; A camada de Nuvem (Ubidots) centraliza o processamento dos dados, conforme ilustrado na Figura X:
+&emsp; A camada de Nuvem (Ubidots) centraliza o recebimento, organização e visualização dos dados obtidos pelo dispositivo físico, conforme ilustrado na Figura X:
 
 <div align='center'>
 <sup>Figura X: Camada da Nuvem Ubidots.</sup>
@@ -722,23 +722,23 @@ _Vídeo de explicação sobre a arquitetura da solução: (coloque aqui o link d
 <sup>Fonte: Material produzido pelos autores (2025).</sup>
 </div>
 
-&emsp; Os componentes desta camada desempenham os seguintes papéis:
+&emsp; Os componentes desta camada atuam da seguinte forma:
 
-- **Broker MQTT (Nativo Ubidots):**
-  - **Função:** Servidor de mensagens responsável por receber, organizar e processar os dados de telemetria enviados pelo carro.
-  - **Especificação:** Suporte a QoS (*Qualidade de Serviço*) nível 1, garantindo que as mensagens importantes sejam entregues pelo menos uma vez.
+- **Broker MQTT (Nativo Ubidots):**  
+  - **Função:** Responsável por receber, organizar e encaminhar as mensagens de telemetria publicadas pelo ESP-32.  
+  - **Especificação:** No protótipo atual, a comunicação ocorre com **QoS nível 0**, configuração padrão da biblioteca PubSubClient e suficiente para telemetria de alta frequência; versões futuras podem migrar para QoS 1 para garantir entrega prioritária.
 
-- **Banco de Dados (Séries Temporais):**
-  - **Função:** Armazenamento histórico. Organiza as leituras dos sensores associando cada dado ao seu horário exato de coleta.
-  - **Especificação:** Banco de dados otimizado para registros de tempo, facilitando a consulta de corridas passadas.
+- **Banco de Dados (Séries Temporais):**  
+  - **Função:** Armazena leituras de aceleração (agora distribuídas por eixo X, Y e Z) e vibração, vinculando cada amostra ao seu timestamp para análise comparativa posterior.  
+  - **Especificação:** Banco otimizado para dados temporais, facilitando auditoria de eventos e comparação entre diferentes execuções de pista.
 
-- **API de Aplicação:**
-  - **Função:** Interface de programação que disponibiliza os dados armazenados para serem acessados pelo site/dashboard.
-  - **Especificação:** API segura, acessível via requisições web (HTTPS).
+- **API de Aplicação / Dashboard:**  
+  - **Função:** Permite a visualização e análise dos dados pelas equipes de engenharia, transformando medições brutas em gráficos e indicadores dinâmicos.  
+  - **Especificação:** No protótipo atual, a visualização ocorre diretamente pelo **dashboard nativo do Ubidots**, sem necessidade de desenvolvimento web próprio. A plataforma disponibiliza uma API REST via HTTPS, que poderá ser utilizada futuramente para integrar os dados a interfaces personalizadas, aplicações externas ou sistemas analíticos adicionais.
 
 #### 3.3.3.3. Interface do Usuário e Aplicação Web
 
-&emsp; A última etapa da arquitetura é a visualização. O site (Interface Web) comunica-se com a Nuvem através de requisições seguras (**HTTPS**) para carregar o histórico e manter os gráficos atualizados.
+&emsp; A visualização dos dados coletados é realizada por meio do dashboard nativo da plataforma Ubidots, acessível por navegadores em computadores e tablets. A interface transforma dados de aceleração e vibração em gráficos de linha e indicadores visuais que auxiliam a equipe técnica na análise do desempenho do veículo durante os testes.
 
 <div align='center'>
 <sup>Figura X: Interface Web.</sup>
@@ -746,18 +746,13 @@ _Vídeo de explicação sobre a arquitetura da solução: (coloque aqui o link d
 <sup>Fonte: Material produzido pelos autores (2025).</sup>
 </div>
 
-- **Dashboard de Monitoramento:**
-  - **Função:** Painel de controle para engenheiros e equipe técnica. Transforma números brutos em gráficos fáceis de entender.
-  - **Informações Apresentadas:**
-    - **Métricas em Tempo Real:** Gráficos de linha que mostram a vibração e a aceleração no momento exato.
-    - **Controle Remoto:** Botões virtuais para reiniciar o sistema ou iniciar uma nova bateria de testes à distância.
-  - **Especificação:** Aplicação acessível via navegador de internet em computadores ou tablets.
+- **Dashboard de Monitoramento:**  
+  - **Função:** Permite acompanhamento visual em tempo real dos valores de aceleração (X, Y e Z) e vibração, além de possibilitar comparação entre execuções distintas.  
+  - **Especificação:** A interface utiliza recursos nativos do Ubidots no protótipo atual; integrações externas podem ser realizadas futuramente via API REST HTTPS.
 
 #### 3.3.3.4. Interface de Inicialização (BLE)
 
-&emsp; Para garantir a rastreabilidade dos testes mesmo sem conexão com a internet, a arquitetura integra uma interface de configuração via **Bluetooth Low Energy (BLE)**. Esta funcionalidade atua como uma etapa de validação obrigatória: ao ligar, o sistema permanece em estado de espera (standby) até que o operador envie o "Nome da Pista" através de um aplicativo móvel. Somente após o recebimento deste parâmetro o dispositivo desbloqueia as rotinas de gravação (SD) e telemetria (MQTT), assegurando que todos os dados gerados estejam corretamente categorizados e associados ao circuito correto desde o primeiro instante.
-
-&emsp; A figura X demonstra a representação dessa camada
+&emsp; Para assegurar rastreabilidade desde o início de cada corrida, a arquitetura integra uma etapa de configuração inicial via **Bluetooth Low Energy (BLE)**. Ao ser ligado, o dispositivo permanece em estado de espera exibindo no display a solicitação da pista, liberando o fluxo de coleta e telemetria apenas após o operador enviar o nome do circuito por um dispositivo móvel. Isso garante que todas as medições da sessão estejam corretamente associadas ao local do teste, mesmo quando a conexão Wi-Fi estiver indisponível.
 
 <div align='center'>
 <sup>Figura X: Camada de configuração local.</sup>
@@ -771,17 +766,17 @@ _Vídeo de explicação sobre a arquitetura da solução: (coloque aqui o link d
 
 **1. Suporte aos Requisitos Funcionais (Operação)**
 
-* **Aquisição de Dados (RF01, RF12):** A escolha do microcontrolador ESP-32 com portas ADC de 12-bits e suporte a barramento I2C viabiliza a conexão direta com múltiplos sensores (acelerômetro e piezoelétrico), garantindo a aquisição em tempo real conforme especificado.
-* **Armazenamento Híbrido (RF02, RF05, RF10):** A arquitetura implementa redundância de dados. O módulo Micro SD atende ao **RF02**, garantindo que os dados brutos e logs de operação sejam salvos localmente mesmo sem internet. Simultaneamente, o Banco de Dados na nuvem Ubidots centraliza o histórico de medições (**RF05**), permitindo análises de longo prazo.
-* **Comunicação e Telemetria (RF03, RF13):** A implementação do protocolo MQTT no firmware do ESP-32 satisfaz o **RF03**, permitindo o envio leve e eficiente dos dados. A identificação única é gerida pelo *Token* de autenticação do dispositivo (**RF13**), garantindo que a plataforma saiba exatamente qual carro está enviando a telemetria.
-* **Visualização e Gestão (RF04, RF09, RF14):** O Dashboard do Ubidots consome a API para renderizar gráficos dinâmicos (**RF09**), atendendo à necessidade de monitoramento em tempo real com atualização constante (**RF04**) e permitindo o gerenciamento centralizado dos dispositivos (**RF14**).
+* **Aquisição de Dados (RF01, RF12):** A escolha do microcontrolador ESP-32 com portas ADC de 12-bits e suporte ao barramento I2C viabiliza a conexão direta com múltiplos sensores, permitindo a coleta contínua de aceleração nos eixos X, Y e Z por meio do MPU6050, além das medições de vibração estrutural pelo piezoelétrico, garantindo aquisição em tempo real conforme especificado.
+* **Armazenamento Híbrido (RF02, RF05, RF10):** A arquitetura implementa redundância de dados. O módulo Micro SD atende ao RF02, garantindo que os dados brutos e logs de operação sejam salvos localmente mesmo sem internet. Simultaneamente, o Banco de Dados na nuvem Ubidots centraliza o histórico de medições (RF05), permitindo análises de longo prazo.
+* **Comunicação e Telemetria (RF03, RF13):** A implementação do protocolo MQTT no firmware do ESP-32 satisfaz o RF03, permitindo o envio leve e eficiente dos dados, incluindo aceleração em três eixos e níveis de vibração. A autenticação por token garante que a plataforma identifique corretamente qual dispositivo está enviando a telemetria (RF13).
+* **Visualização e Gestão (RF04, RF09, RF14):** A visualização dos dados é realizada diretamente no dashboard nativo do Ubidots, que renderiza gráficos dinâmicos em tempo real (RF09), atendendo à necessidade de monitoramento contínuo (RF04) e permitindo gerenciamento centralizado dos dispositivos (RF14). A API da plataforma permanece disponível para integrações futuras, mas não é utilizada diretamente no protótipo atual.
 
 **2. Suporte aos Requisitos Não Funcionais (Qualidade)**
 
-* **Tolerância a Falhas e Disponibilidade (RNF01, RNF03):** A inclusão do cartão SD na arquitetura física é a resposta direta ao **RNF03**. Em um ambiente de corrida onde a conexão Wi-Fi pode oscilar, o sistema continua operando e gravando localmente, garantindo que nenhum dado crítico de teste seja perdido, contribuindo para a alta disponibilidade do serviço.
-* **Eficiência de Desempenho e Latência (RNF02):** A opção pelo protocolo MQTT em detrimento do HTTP tradicional para a comunicação *Edge-to-Cloud* reduz drasticamente o cabeçalho dos pacotes de dados. Isso otimiza o uso da banda e garante que a latência de envio permaneça abaixo do limiar de 200ms (**RNF02**), essencial para decisões rápidas da equipe de engenharia.
-* **Segurança e Integridade (RNF04, RNF09):** A arquitetura mitiga riscos de segurança através do uso de tokens de autenticação para o *Broker* MQTT (**RNF04**) e criptografia TLS/SSL (HTTPS) no acesso ao Dashboard, assegurando que os dados da corrida não sejam interceptados ou corrompidos durante o tráfego (**RNF09**).
-* **Escalabilidade (RNF06):** Ao utilizar uma plataforma de nuvem (PaaS) como o Ubidots, a arquitetura remove a carga de processamento e armazenamento do hardware local. Isso permite que o sistema escale para monitorar múltiplos carros simultaneamente sem a necessidade de alterar o hardware do dispositivo físico ou reconfigurar servidores complexos.
+* **Tolerância a Falhas e Disponibilidade (RNF01, RNF03):** A inclusão do cartão SD na arquitetura física é a resposta direta ao RNF03. Em um ambiente de corrida onde a conexão Wi-Fi pode oscilar, o sistema continua operando e gravando localmente, garantindo que nenhum dado crítico seja perdido, contribuindo para a alta disponibilidade do serviço.
+* **Eficiência de Desempenho e Latência (RNF02):** O uso do MQTT reduz o tamanho dos pacotes de dados, otimizando o uso de banda e mantendo a latência de envio adequada para monitoramento em tempo real. A configuração atual utiliza QoS padrão da biblioteca, suficiente para envio contínuo de telemetria. 
+* **Segurança e Integridade (RNF04, RNF09):** A segurança é garantida pela autenticação por token no broker MQTT (RNF04) e pela criptografia HTTPS no acesso ao dashboard, assegurando que os dados não sejam interceptados ou modificados durante o tráfego (RNF09).
+* **Escalabilidade (RNF06):** Ao utilizar uma plataforma de nuvem baseada em PaaS como o Ubidots, a arquitetura pode receber dados simultaneamente de múltiplos veículos sem necessidade de mudanças no hardware embarcado, permitindo expansão para uma frota maior de coleta.
 
 ### 3.3.4. Arquitetura do Protótipo(sprint 4)
 
