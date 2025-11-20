@@ -685,29 +685,30 @@ _Vídeo de explicação sobre a arquitetura da solução: (coloque aqui o link d
 
 &emsp; Abaixo, detalha-se a função e a especificação técnica de cada componente, incluindo seus protocolos de interconexão:
 
-- **Microcontrolador (ESP-32):**
-  - **Função:** Atua como a Unidade Central de Processamento (CPU) e gerenciador do sistema. Realiza a leitura cíclica dos sensores, controla os avisos luminosos e mantém a conexão Wi-Fi para envio de dados.
-  - **Especificação Técnica:** Chip de 32-bits dual-core a 240MHz. Integra conectividade Wi-Fi (802.11 b/g/n) e Bluetooth, essencial para a telemetria sem fio.
+- **Microcontrolador (ESP-32):**  
+  - **Função:** Atua como a unidade central de processamento, realizando leitura contínua dos sensores, filtragem dos dados, acionamento dos LEDs, exibição no LCD e envio de telemetria à nuvem. Também gerencia a conexão Bluetooth Low Energy (BLE) utilizada na seleção de pista antes do início da coleta.  
+  - **Especificação Técnica:** Processador dual-core de 32 bits a 240 MHz, conectividade Wi-Fi 802.11 b/g/n e BLE integradas, conversor ADC de 12 bits utilizado para leitura do piezoelétrico e barramento I2C configurado nos pinos SDA (GPIO 21) e SCL (GPIO 22) para comunicação com acelerômetro e display. O ciclo de aquisição é executado aproximadamente a cada 50 ms (≈20 Hz), garantindo processamento em tempo real.
 
-- **Acelerômetro e Giroscópio (MMA8452):**
-  - **Função:** Monitora a dinâmica do veículo, medindo a aceleração linear (eixos X, Y, Z) e a inclinação.
-  - **Especificação Técnica:** Comunicação via protocolo **I2C** (*Inter-Integrated Circuit*), permitindo alta velocidade na atualização de dados com baixo uso de conexões físicas.
+- **Acelerômetro e Giroscópio (MPU6050):**  
+  - **Função:** Mede aceleração linear do veículo nos eixos X, Y e Z, permitindo detectar impactos, frenagens bruscas, trepidações e variações estruturais durante o teste. Os dados também são utilizados para acionamento dos LEDs e envio da telemetria.  
+  - **Especificação Técnica:** Dispositivo operando via I2C no endereço 0x68, compartilhando o mesmo barramento do LCD. Configurado no firmware para faixa de ±4 g com filtro digital de 21 Hz, reduzindo ruído e garantindo leituras estáveis. As medições são obtidas por meio da biblioteca Adafruit_MPU6050 e processadas continuamente no loop principal.
 
-- **Sensor Piezoelétrico:**
-  - **Função:** Sensor de vibração. Captura oscilações mecânicas no chassi que podem indicar falhas estruturais ou irregularidades severas na pista.
-  - **Especificação Técnica:** Conectado à porta **ADC** (*Conversor Analógico-Digital*) do ESP-32, convertendo a variação de tensão analógica em sinal digital para processamento.
+- **Sensor Piezoelétrico:**  
+  - **Função:** Detecta vibração mecânica no chassi do veículo, permitindo identificar irregularidades estruturais ou condições severas da pista.  
+  - **Especificação Técnica:** Conectado ao conversor analógico-digital do ESP-32 no pino GPIO 36, com resolução de 12 bits variando de 0 a 4095. O firmware aplica média móvel de dez amostras para suavização e classifica a vibração em cinco níveis lógicos (nenhuma, baixa, média, alta e crítica) com base na amplitude do sinal.
 
-- **Módulo Micro SD:**
-  - **Função:** Gravador de dados de segurança. Garante o armazenamento local das informações caso a conexão com a internet seja interrompida durante a corrida.
-  - **Especificação Técnica:** Utiliza o protocolo **SPI** (*Serial Peripheral Interface*) de alta velocidade para gravação de arquivos (.TXT/.CSV) sem travar o processamento principal.
+- **Display LCD I2C (16x2):**  
+  - **Função:** Exibe informações em tempo real ao piloto, como aceleração atual, nível de vibração, status operacional e nome da pista selecionada.  
+  - **Especificação Técnica:** Display de caracteres utilizando comunicação I2C no endereço 0x27, compartilhando o barramento com o MPU6050 para redução de cabeamento. Controlado pela biblioteca LiquidCrystal_I2C e atualizado conforme o ciclo de leitura dos sensores.
 
-- **Display LCD:**
-  - **Função:** Tela de visualização local. Exibe ao piloto informações vitais como status da conexão e alertas.
-  - **Especificação Técnica:** Display de texto (16x2 ou 20x4) com adaptador **I2C**, compartilhando a comunicação com o acelerômetro para simplificar o circuito.
+- **Atuadores (LEDs):**  
+  - **Função:** Fornecem alerta visual imediato ao piloto com níveis graduais de intensidade, permitindo percepção rápida de situações de risco sem depender de telas ou aplicação remota.  
+  - **Especificação Técnica:** LEDs distribuídos por cor em pares — verde (GPIOs 26 e 25), amarelo (GPIOs 33 e 32) e vermelho (GPIOs 19 e 18). O controle é implementado pela classe `GerenciadorLEDs`, que ativa combinações de cores conforme thresholds definidos e habilita modo piscante quando a aceleração excede 13 g.
 
-- **Atuadores (LEDs e Push Button):**
-  - **LEDs:** Luzes de aviso imediato (Verde: Operação Normal / Vermelho: Alerta Crítico), acionados via saídas digitais (**GPIO**).
-  - **Push Button:** Botão para reinicialização do sistema ou marcação de eventos, lido via entrada digital (**GPIO**).
+- **Push Button:**  
+  - **Função:** Permite reinicialização manual do sistema durante o teste ou reposicionamento do firmware sem intervenção externa.  
+  - **Especificação Técnica:** Conectado ao GPIO 14 configurado como `INPUT_PULLUP`, monitorado com debounce de 50 ms para evitar acionamentos falsos. Ao ser pressionado, o sistema executa reinicialização via `ESP.restart()`, garantindo retomada imediata da operação.
+
 
 #### 3.3.3.2. Comunicação com a Nuvem e Serviços de Backend
 
