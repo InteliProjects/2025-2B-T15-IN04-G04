@@ -663,6 +663,8 @@ _Vídeo de explicação sobre a arquitetura da solução: (coloque aqui o link d
 
 &emsp; A arquitetura da solução proposta para o sistema de monitoramento de aceleração e vibração de automóveis durante corridas de teste foi desenvolvida sob as diretrizes do **RM-ODP (Reference Model for Open Distributed Processing - ISO/IEC 10746)**. Esta abordagem metodológica permite decompor a complexidade de sistemas distribuídos em pontos de vista distintos, garantindo a interoperabilidade, a escalabilidade e a robustez necessárias para uma aplicação de IoT em ambiente crítico.
 
+&emsp; Além dos elementos descritos anteriormente, a arquitetura também foi organizada considerando a minimização de latência entre as camadas. A comunicação entre sensores, microcontrolador e nuvem foi estruturada para evitar gargalos, assegurando que o fluxo de telemetria aconteça de forma contínua mesmo durante variações no ambiente de teste. Essa decisão contribui diretamente para a confiabilidade das leituras em tempo real.
+
 &emsp; Estruturalmente, o projeto adota uma topologia de **três camadas lógicas**, desenhadas para assegurar a organização entre hardware e software. A primeira camada, **Dispositivo Físico**, concentra o processamento local no microcontrolador ESP-32, responsável pela leitura dos sensores, exibição local e transmissão de dados. A segunda camada, **Nuvem Ubidots**, atua como o núcleo da infraestrutura, consolidando o serviço de mensagens (Broker), o banco de dados e a API. Por fim, a terceira camada, **Interface Web**, consome os dados processados para apresentar análises gráficas aos engenheiros e pilotos.
 
 &emsp; A visão geral dessa organização e o fluxo de dados entre as camadas estão ilustrados na Figura X:
@@ -713,6 +715,8 @@ _Vídeo de explicação sobre a arquitetura da solução: (coloque aqui o link d
 #### 3.3.3.2. Comunicação com a Nuvem e Serviços de Backend
 
 &emsp; A transmissão de dados entre o Dispositivo Físico e a Nuvem ocorre utilizando o protocolo **MQTT sobre TCP/IP**, com o ESP-32 conectado via rede Wi-Fi para envio contínuo das leituras de vibração e aceleração. O uso do MQTT é adequado ao contexto automotivo pois reduz o overhead dos pacotes e mantém estabilidade mesmo em situações com variação de sinal durante o deslocamento do veículo.
+
+&emsp; A integridade dos dados transmitidos é garantida por mecanismos internos de validação aplicados no firmware, que verificam inconsistências antes do envio. Essa abordagem reduz a chance de pacotes corrompidos chegarem ao broker MQTT e permite maior precisão nos dashboards analíticos utilizados pela equipe técnica.
 
 &emsp; A camada de Nuvem (Ubidots) centraliza o recebimento, organização e visualização dos dados obtidos pelo dispositivo físico, conforme ilustrado na Figura X:
 
