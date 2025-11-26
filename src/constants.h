@@ -75,7 +75,14 @@ const int THRESHOLD_PIEZO_CRITICO = 900;
 const int PIEZO_NUM_LEITURAS = 10;
 
 /* ==========================================================================
-   6. TIMERS E DELAYS
+   6. CONFIGURAÇÃO BLE (BLUETOOTH LOW ENERGY)
+   ========================================================================== */
+#define BLE_DEVICE_NAME "ESP32-CarSensor"
+#define BLE_SERVICE_UUID "181A"           // Serviço genérico
+#define BLE_CHARACTERISTIC_UUID "2A57"    // Característica de tipo de pista
+
+/* ==========================================================================
+   7. TIMERS E DELAYS
    ========================================================================== */
 const unsigned long BUTTON_DEBOUNCE_MS = 50;
 const unsigned long BLINK_INTERVAL_MS  = 200; // Velocidade do pisca no alerta

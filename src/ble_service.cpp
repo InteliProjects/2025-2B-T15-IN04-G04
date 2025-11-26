@@ -1,4 +1,5 @@
 #include "ble_service.h"
+#include "constants.h"
 #include <NimBLEDevice.h>
 
 NimBLEServer* pServer;
@@ -20,13 +21,13 @@ class TrackCallbacks : public NimBLECharacteristicCallbacks {
 };
 
 void setupBLE() {
-  NimBLEDevice::init("ESP32-CarSensor");
+  NimBLEDevice::init(BLE_DEVICE_NAME);
 
   pServer = NimBLEDevice::createServer();
 
-  NimBLEService* pService = pServer->createService("181A"); // serviço genérico
+  NimBLEService* pService = pServer->createService(BLE_SERVICE_UUID);
   pTrackTypeCharacteristic = pService->createCharacteristic(
-      "2A57", NIMBLE_PROPERTY::READ | NIMBLE_PROPERTY::WRITE);
+      BLE_CHARACTERISTIC_UUID, NIMBLE_PROPERTY::READ | NIMBLE_PROPERTY::WRITE);
   
   pTrackTypeCharacteristic->setValue(currentTrack);
   pTrackTypeCharacteristic->setCallbacks(new TrackCallbacks());
