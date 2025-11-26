@@ -25,7 +25,37 @@
 #define PIN_LED_VERMELHO_2 18
 
 /* ==========================================================================
-   2. REGRAS DE NEGÓCIO - ACELERAÇÃO (MPU6050)
+   2. CONFIGURAÇÃO DE REDE - WIFI
+   ========================================================================== */
+#define WIFI_SSID     "Inteli.Iot"
+#define WIFI_PASSWORD "%(Yk(sxGMtvFEs.3"
+
+const int WIFI_MAX_TENTATIVAS = 20;
+const int WIFI_DELAY_TENTATIVA_MS = 500;
+
+/* ==========================================================================
+   3. CONFIGURAÇÃO MQTT / UBIDOTS
+   ========================================================================== */
+#define MQTT_BROKER   "industrial.api.ubidots.com"
+#define MQTT_PORT     1883
+
+// Credenciais Ubidots
+#define MQTT_USERNAME "BBUS-q4VTSr1XhrnS6KNzGJV0KXda69xIzd"
+#define MQTT_PASSWORD ""
+
+// Identificação do dispositivo
+#define MQTT_CLIENT_ID "esp32-reniot"
+
+// Tópicos
+#define MQTT_TOPIC_PUBLISH "/v1.6/devices/esp32-reniot"
+#define MQTT_TOPIC_RESET   "/v1.6/devices/esp32-reniot/reset/lv"
+
+// Timers MQTT
+const unsigned long MQTT_RECONNECT_MS = 2000;  // Usado no main.cpp
+const unsigned long MQTT_MIN_TENTATIVA_MS = 3000;  // Intervalo mínimo entre tentativas
+
+/* ==========================================================================
+   4. REGRAS DE NEGÓCIO - ACELERAÇÃO (MPU6050)
    ========================================================================== */
 const float THRESHOLD_ACEL_VERDE    = 0.01f;
 const float THRESHOLD_ACEL_AMARELO  = 5.0f;
@@ -33,7 +63,7 @@ const float THRESHOLD_ACEL_VERMELHO = 10.0f;
 const float THRESHOLD_ACEL_MAXIMA   = 13.0f; // Gatilho do modo "Piscando"
 
 /* ==========================================================================
-   3. REGRAS DE NEGÓCIO - VIBRAÇÃO (PIEZO)
+   5. REGRAS DE NEGÓCIO - VIBRAÇÃO (PIEZO)
    ========================================================================== */
 // Leitura ADC (0 a 4095)
 const int THRESHOLD_PIEZO_BAIXO   = 100;
@@ -45,11 +75,10 @@ const int THRESHOLD_PIEZO_CRITICO = 900;
 const int PIEZO_NUM_LEITURAS = 10;
 
 /* ==========================================================================
-   4. TIMERS E DELAYS
+   6. TIMERS E DELAYS
    ========================================================================== */
 const unsigned long BUTTON_DEBOUNCE_MS = 50;
 const unsigned long BLINK_INTERVAL_MS  = 200; // Velocidade do pisca no alerta
-const unsigned long MQTT_RECONNECT_MS  = 2000;
 const unsigned long MAIN_LOOP_DELAY_MS = 50;  // Delay final do loop
 
-#endif // CONSTANTS_H   
+#endif // CONSTANTS_H
