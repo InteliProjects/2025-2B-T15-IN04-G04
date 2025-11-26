@@ -3,6 +3,7 @@
 #include <Adafruit_Sensor.h>
 #include <Wire.h>
 #include <LiquidCrystal_I2C.h>
+#include "main.cpp"
 
 // create the LCD object (common address 0x27, 16 cols x 2 rows)
 LiquidCrystal_I2C lcd(0x27, 16, 2);

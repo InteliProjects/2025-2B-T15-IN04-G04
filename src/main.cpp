@@ -12,8 +12,6 @@
 #define SDA_PIN 21
 #define SCL_PIN 22
 
-
-
 Adafruit_MPU6050 mpu;
 LiquidCrystal_I2C lcd(0x27, 16, 2);
 
@@ -70,7 +68,6 @@ int lerPiezoeletrico() {
 
   return mediaLeituras;
 }
-
 
 /* ---- setup e loop ---- */
 void setup(void) {
