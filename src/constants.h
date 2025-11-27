@@ -82,7 +82,15 @@ const int PIEZO_NUM_LEITURAS = 10;
 #define BLE_CHARACTERISTIC_UUID "2A57" // Característica de tipo de pista
 
 /* ==========================================================================
-   7. TIMERS E DELAYS
+   7. WATCHDOG DE CONECTIVIDADE
+   ========================================================================== */
+const unsigned long WIFI_CHECK_INTERVAL_MS = 10000; // Verifica WiFi a cada 10s
+const unsigned long MQTT_CHECK_INTERVAL_MS = 5000;  // Verifica MQTT a cada 5s
+const unsigned long WIFI_RETRY_INTERVAL_MS = 30000; // Tenta reconectar WiFi a cada 30s
+const int WIFI_MAX_TENTATIVAS_CONTINUAS = 3;        // Tentativas antes de esperar mais
+
+/* ==========================================================================
+   8. TIMERS E DELAYS
    ========================================================================== */
 const unsigned long BUTTON_DEBOUNCE_MS = 50;
 const unsigned long BLINK_INTERVAL_MS = 200; // Velocidade do pisca no alerta
@@ -91,7 +99,7 @@ const unsigned long SENSOR_ERROR_DELAY_MS = 500;
 const unsigned long TRACK_SELECT_DELAY_MS = 200;
 
 /* ==========================================================================
-   8. MENSAGENS DE LCD
+   9. MENSAGENS DE LCD
    ========================================================================== */
 #define MSG_ERRO_MPU "ERRO MPU!"
 #define MSG_ERRO_PIEZO "ERRO PIEZO!"
@@ -102,12 +110,12 @@ const unsigned long TRACK_SELECT_DELAY_MS = 200;
 #define MSG_LCD_REINICIANDO "Reiniciando..."
 
 /* ==========================================================================
-   9. VALORES LIMITES DE PIEZOELÉTRICOS
+   10. VALORES LIMITES DE PIEZOELÉTRICOS
    ========================================================================== */
 // ADC
 #define ADC_MAX 4095
 // Piezo
-#define VALOR_PIEZO_DESCONECTADO -2      // valor mínimo considerado conectado
-#define VALOR_PIEZO_ERRO_TOTAL -999     // erro total na leitura do piezo
+#define VALOR_PIEZO_DESCONECTADO -2 // valor mínimo considerado conectado
+#define VALOR_PIEZO_ERRO_TOTAL -999 // erro total na leitura do piezo
 
 #endif // CONSTANTS_H
