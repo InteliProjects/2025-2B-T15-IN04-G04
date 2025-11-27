@@ -3,7 +3,6 @@
 
 #include <WiFi.h>
 #include <PubSubClient.h>
-#include "config_mqtt.h"
 
 extern PubSubClient mqttClient;
 

@@ -10,7 +10,6 @@ LiquidCrystal_I2C lcd(0x27, 16, 2); // definição do LCD
 class GerenciadorLEDs {
   private:
     int pinVerde1, pinVerde2, pinAmarelo1, pinAmarelo2, pinVermelho1, pinVermelho2;
-    const float ACEL_VERDE = 0.01, ACEL_AMARELO = 5.0, ACEL_VERMELHO = 10.0, ACEL_MAXIMA = 13.0;
     void controlarLEDs(bool verde, bool amarelo, bool vermelho) {
       digitalWrite(pinVerde1, verde ? HIGH : LOW);
       digitalWrite(pinVerde2, verde ? HIGH : LOW);
@@ -30,23 +29,23 @@ class GerenciadorLEDs {
       controlarLEDs(false,false,false);
     }
     void atualizar(float aceleracao) {
-      if (aceleracao >= ACEL_MAXIMA) {
-        bool estado = (millis() / 200) % 2;
+      if (aceleracao >= THRESHOLD_ACEL_MAXIMA) {
+        bool estado = (millis() / BLINK_INTERVAL_MS) % 2;
         controlarLEDs(estado, estado, estado);
-      } else if (aceleracao < ACEL_VERDE) controlarLEDs(false,false,false);
-      else if (aceleracao < ACEL_AMARELO) controlarLEDs(true,false,false);
-      else if (aceleracao < ACEL_VERMELHO) controlarLEDs(true,true,false);
+      } else if (aceleracao < THRESHOLD_ACEL_VERDE) controlarLEDs(false,false,false);
+      else if (aceleracao < THRESHOLD_ACEL_AMARELO) controlarLEDs(true,false,false);
+      else if (aceleracao < THRESHOLD_ACEL_VERMELHO) controlarLEDs(true,true,false);
       else controlarLEDs(true,true,true);
     }
     String obterStatus(float aceleracao) {
-      if (aceleracao < ACEL_VERDE) return "⚫⚫⚫⚫⚫⚫";
-      if (aceleracao < ACEL_AMARELO) return "🟢🟢⚫⚫⚫⚫";
-      if (aceleracao < ACEL_VERMELHO) return "🟢🟢🟡🟡⚫⚫";
-      if (aceleracao < ACEL_MAXIMA) return "🟢🟢🟡🟡🔴🔴";
+      if (aceleracao < THRESHOLD_ACEL_VERDE) return "⚫⚫⚫⚫⚫⚫";
+      if (aceleracao < THRESHOLD_ACEL_AMARELO) return "🟢🟢⚫⚫⚫⚫";
+      if (aceleracao < THRESHOLD_ACEL_VERMELHO) return "🟢🟢🟡🟡⚫⚫";
+      if (aceleracao < THRESHOLD_ACEL_MAXIMA) return "🟢🟢🟡🟡🔴🔴";
       return "ALERTA!";
     }
 };
-
+  
 // colocar qualquer mensagem no lcd
 // Exibe um nome (linha 1) e uma mensagem (linha 2) no LCD.
 // Se as strings forem maiores que 16 colunas elas são truncadas.

@@ -1,4 +1,5 @@
 #include "mqtt.h"
+#include "constants.h"
 
 WiFiClient espClient;
 PubSubClient mqttClient(espClient);
@@ -9,8 +10,8 @@ void iniciarWiFi() {
   WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
 
   int tentativas = 0;
-  while (WiFi.status() != WL_CONNECTED && tentativas < 20) {
-    delay(500);
+  while (WiFi.status() != WL_CONNECTED && tentativas < WIFI_MAX_TENTATIVAS) {
+    delay(WIFI_DELAY_TENTATIVA_MS);
     Serial.print(".");
     tentativas++;
   }
@@ -37,18 +38,18 @@ void reconectarMQTT() {
   if (mqttClient.connected()) return;
 
   unsigned long agora = millis();
-  if (agora - ultimoTentativaMQTT < 3000) return;
+  if (agora - ultimoTentativaMQTT < MQTT_MIN_TENTATIVA_MS) return;
   ultimoTentativaMQTT = agora;
 
   Serial.print("Conectando ao MQTT... ");
 
-  String clientId = "esp32-reniot";  // ID fixo exigido pelo Ubidots
+  String clientId = MQTT_CLIENT_ID;
 
   // Ubidots → user = TOKEN, password = vazio
-  if (mqttClient.connect(clientId.c_str(), MQTT_USERNAME, "")) {
+  if (mqttClient.connect(clientId.c_str(), MQTT_USERNAME, MQTT_PASSWORD)) {
     Serial.println("Conectado!");
 
-    String topicoReset = "/v1.6/devices/esp32-reniot/reset/lv";
+    String topicoReset = MQTT_TOPIC_RESET;
     if (mqttClient.subscribe(topicoReset.c_str())) {
       Serial.println("Inscrito em: " + topicoReset);
     } else {
@@ -76,7 +77,7 @@ void enviarDadosMQTT(float aceleracaox, float aceleracaoy, float aceleracaoz, in
   payload += "\"nivel\": {\"value\": \"" + vibracao + "\"}";
   payload += "}";
 
-  if (mqttClient.publish("/v1.6/devices/esp32-reniot", payload.c_str())) {
+  if (mqttClient.publish(MQTT_TOPIC_PUBLISH, payload.c_str())) {
     Serial.println("MQTT enviado: " + payload);
   } else {
     Serial.println("Falha ao enviar MQTT");
@@ -98,7 +99,7 @@ void callback(char* topic, byte* payload, unsigned int length) {
   Serial.print("Mensagem: ");
   Serial.println(message);
 
-  if (String(topic) == "/v1.6/devices/esp32-reniot/reset/lv") {
+  if (String(topic) == MQTT_TOPIC_RESET) {
     if (message.indexOf("1") != -1) {
       Serial.println("Comando de reset recebido do Ubidots! Reiniciando...");
       delay(300);
