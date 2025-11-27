@@ -3,50 +3,15 @@
 #include <Adafruit_Sensor.h>
 #include <Wire.h>
 #include <LiquidCrystal_I2C.h>
+#include "led_display.h"
 
 #include "constants.h"
 #include "mqtt.h"
 #include "ble_service.h"
 
-// ===== CLASSE GERENCIADOR DE LEDs =====
-class GerenciadorLEDs {
-  private:
-    int pinVerde1, pinVerde2, pinAmarelo1, pinAmarelo2, pinVermelho1, pinVermelho2;
-    void controlarLEDs(bool verde, bool amarelo, bool vermelho) {
-      digitalWrite(pinVerde1, verde ? HIGH : LOW);
-      digitalWrite(pinVerde2, verde ? HIGH : LOW);
-      digitalWrite(pinAmarelo1, amarelo ? HIGH : LOW);
-      digitalWrite(pinAmarelo2, amarelo ? HIGH : LOW);
-      digitalWrite(pinVermelho1, vermelho ? HIGH : LOW);
-      digitalWrite(pinVermelho2, vermelho ? HIGH : LOW);
-    }
-  public:
-    GerenciadorLEDs(int v1,int v2,int a1,int a2,int vm1,int vm2) {
-      pinVerde1=v1; pinVerde2=v2; pinAmarelo1=a1; pinAmarelo2=a2; pinVermelho1=vm1; pinVermelho2=vm2;
-    }
-    void inicializar() {
-      pinMode(pinVerde1, OUTPUT); pinMode(pinVerde2, OUTPUT);
-      pinMode(pinAmarelo1, OUTPUT); pinMode(pinAmarelo2, OUTPUT);
-      pinMode(pinVermelho1, OUTPUT); pinMode(pinVermelho2, OUTPUT);
-      controlarLEDs(false,false,false);
-    }
-    void atualizar(float aceleracao) {
-      if (aceleracao >= THRESHOLD_ACEL_MAXIMA) {
-        bool estado = (millis() / BLINK_INTERVAL_MS) % 2;
-        controlarLEDs(estado, estado, estado);
-      } else if (aceleracao < THRESHOLD_ACEL_VERDE) controlarLEDs(false,false,false);
-      else if (aceleracao < THRESHOLD_ACEL_AMARELO) controlarLEDs(true,false,false);
-      else if (aceleracao < THRESHOLD_ACEL_VERMELHO) controlarLEDs(true,true,false);
-      else controlarLEDs(true,true,true);
-    }
-    String obterStatus(float aceleracao) {
-      if (aceleracao < THRESHOLD_ACEL_VERDE) return "⚫⚫⚫⚫⚫⚫";
-      if (aceleracao < THRESHOLD_ACEL_AMARELO) return "🟢🟢⚫⚫⚫⚫";
-      if (aceleracao < THRESHOLD_ACEL_VERMELHO) return "🟢🟢🟡🟡⚫⚫";
-      if (aceleracao < THRESHOLD_ACEL_MAXIMA) return "🟢🟢🟡🟡🔴🔴";
-      return "ALERTA!";
-    }
-};
+// ===== CONFIGURAÇÃO I2C =====
+#define SDA_PIN 21
+#define SCL_PIN 22
 
 Adafruit_MPU6050 mpu;
 LiquidCrystal_I2C lcd(I2C_ADDR_LCD, 16, 2);
@@ -95,7 +60,6 @@ int lerPiezoeletrico() {
 
   return mediaLeituras;
 }
-
 
 /* ---- setup e loop ---- */
 void setup(void) {
@@ -171,7 +135,7 @@ void loop() {
   // sensores
   sensors_event_t accel, gyro, temp;
   mpu.getEvent(&accel, &gyro, &temp);
-  
+
   float aceleracaox = accel.acceleration.x;
   float aceleracaoy = accel.acceleration.y;
   float aceleracaoz = accel.acceleration.z;
