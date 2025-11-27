@@ -1,67 +1,31 @@
+#ifndef LED_DISPLAY_H
+#define LED_DISPLAY_H
+
 #include <Arduino.h>
-#include <Adafruit_MPU6050.h>
-#include <Adafruit_Sensor.h>
-#include <Wire.h>
 #include <LiquidCrystal_I2C.h>
+#include "constants.h"
 
-LiquidCrystal_I2C lcd(0x27, 16, 2); // definição do LCD
-
-// peguei a CLASSE GERENCIADOR DE LEDs direto da main.cpp
+/* ============================================================
+   CLASSE: Gerenciador de LEDs
+   ============================================================ */
 class GerenciadorLEDs {
   private:
-    int pinVerde1, pinVerde2, pinAmarelo1, pinAmarelo2, pinVermelho1, pinVermelho2;
-    void controlarLEDs(bool verde, bool amarelo, bool vermelho) {
-      digitalWrite(pinVerde1, verde ? HIGH : LOW);
-      digitalWrite(pinVerde2, verde ? HIGH : LOW);
-      digitalWrite(pinAmarelo1, amarelo ? HIGH : LOW);
-      digitalWrite(pinAmarelo2, amarelo ? HIGH : LOW);
-      digitalWrite(pinVermelho1, vermelho ? HIGH : LOW);
-      digitalWrite(pinVermelho2, vermelho ? HIGH : LOW);
-    }
+    int pinVerde1, pinVerde2;
+    int pinAmarelo1, pinAmarelo2;
+    int pinVermelho1, pinVermelho2;
+
+    void controlarLEDs(bool verde, bool amarelo, bool vermelho);
+
   public:
-    GerenciadorLEDs(int v1,int v2,int a1,int a2,int vm1,int vm2) {
-      pinVerde1=v1; pinVerde2=v2; pinAmarelo1=a1; pinAmarelo2=a2; pinVermelho1=vm1; pinVermelho2=vm2;
-    }
-    void inicializar() {
-      pinMode(pinVerde1, OUTPUT); pinMode(pinVerde2, OUTPUT);
-      pinMode(pinAmarelo1, OUTPUT); pinMode(pinAmarelo2, OUTPUT);
-      pinMode(pinVermelho1, OUTPUT); pinMode(pinVermelho2, OUTPUT);
-      controlarLEDs(false,false,false);
-    }
-    void atualizar(float aceleracao) {
-      if (aceleracao >= THRESHOLD_ACEL_MAXIMA) {
-        bool estado = (millis() / BLINK_INTERVAL_MS) % 2;
-        controlarLEDs(estado, estado, estado);
-      } else if (aceleracao < THRESHOLD_ACEL_VERDE) controlarLEDs(false,false,false);
-      else if (aceleracao < THRESHOLD_ACEL_AMARELO) controlarLEDs(true,false,false);
-      else if (aceleracao < THRESHOLD_ACEL_VERMELHO) controlarLEDs(true,true,false);
-      else controlarLEDs(true,true,true);
-    }
-    String obterStatus(float aceleracao) {
-      if (aceleracao < THRESHOLD_ACEL_VERDE) return "⚫⚫⚫⚫⚫⚫";
-      if (aceleracao < THRESHOLD_ACEL_AMARELO) return "🟢🟢⚫⚫⚫⚫";
-      if (aceleracao < THRESHOLD_ACEL_VERMELHO) return "🟢🟢🟡🟡⚫⚫";
-      if (aceleracao < THRESHOLD_ACEL_MAXIMA) return "🟢🟢🟡🟡🔴🔴";
-      return "ALERTA!";
-    }
+    GerenciadorLEDs(int v1, int v2, int a1, int a2, int vm1, int vm2);
+    void inicializar();
+    void atualizar(float aceleracao);
+    String obterStatus(float aceleracao);
 };
-  
-// colocar qualquer mensagem no lcd
-// Exibe um nome (linha 1) e uma mensagem (linha 2) no LCD.
-// Se as strings forem maiores que 16 colunas elas são truncadas.
-// duracaoMs opcional: se >0 mantém a mensagem por esse tempo (delay) antes de continuar.
 
-void LCD(const String &nome, const String &mensagem, unsigned long duracaoMs = 0) {
-  String l1 = nome;
-  String l2 = mensagem;
-  if (l1.length() > 16) l1 = l1.substring(0, 16);
-  if (l2.length() > 16) l2 = l2.substring(0, 16);
+/* ============================================================
+   FUNÇÃO: LCD(nome, mensagem)
+   ============================================================ */
+void LCD(const String &nome, const String &mensagem, unsigned long duracaoMs = 0);
 
-  lcd.clear();
-  lcd.setCursor(0, 0);
-  lcd.print(l1);
-  lcd.setCursor(0, 1);
-  lcd.print(l2);
-
-  if (duracaoMs > 0) delay(duracaoMs);
-}
+#endif

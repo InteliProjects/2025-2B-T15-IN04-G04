@@ -1,172 +1,164 @@
 #include <Arduino.h>
+#include <Wire.h>
 #include <Adafruit_MPU6050.h>
 #include <Adafruit_Sensor.h>
-#include <Wire.h>
 #include <LiquidCrystal_I2C.h>
-#include "led_display.h"
 
 #include "constants.h"
+#include "led_display.h"
 #include "mqtt.h"
 #include "ble_service.h"
 
-// ===== CONFIGURAÇÃO I2C =====
-#define SDA_PIN 21
-#define SCL_PIN 22
-
+/* ============================================================
+   OBJETOS GLOBAIS
+   ============================================================ */
 Adafruit_MPU6050 mpu;
 LiquidCrystal_I2C lcd(I2C_ADDR_LCD, 16, 2);
 
-GerenciadorLEDs gerenciadorLEDs(PIN_LED_VERDE_1, PIN_LED_VERDE_2, PIN_LED_AMARELO_1, PIN_LED_AMARELO_2, PIN_LED_VERMELHO_1, PIN_LED_VERMELHO_2);
+// LEDs
+GerenciadorLEDs gerenciadorLEDs(
+  PIN_LED_VERDE_1, PIN_LED_VERDE_2,
+  PIN_LED_AMARELO_1, PIN_LED_AMARELO_2,
+  PIN_LED_VERMELHO_1, PIN_LED_VERMELHO_2
+);
 
-unsigned long ultimoTempoBotao = 0;
-bool ultimoEstadoBotao = HIGH;
-bool estadoBotao = HIGH;
-
-unsigned long ultimoWiFiCheck = 0;
-unsigned long ultimoMQTTCheck = 0;
-
-// piezo smoothing
+// PIEZO – média móvel
 int leiturasPiezo[PIEZO_NUM_LEITURAS];
 int indiceLeitura = 0;
 int totalLeituras = 0;
-int mediaLeituras = 0;
 
+/* ============================================================
+   FUNÇÃO: Média móvel do Piezo
+   ============================================================ */
 int lerPiezoeletrico() {
   int leituraAtual = analogRead(PIN_PIEZO);
-  totalLeituras = totalLeituras - leiturasPiezo[indiceLeitura];
+
+  totalLeituras -= leiturasPiezo[indiceLeitura];
   leiturasPiezo[indiceLeitura] = leituraAtual;
-  totalLeituras = totalLeituras + leiturasPiezo[indiceLeitura];
+  totalLeituras += leituraAtual;
+
   indiceLeitura = (indiceLeitura + 1) % PIEZO_NUM_LEITURAS;
-  mediaLeituras = totalLeituras / PIEZO_NUM_LEITURAS;
 
-  float tensaoPiezo = (mediaLeituras / 4095.0) * 3.3;
+  int media = totalLeituras / PIEZO_NUM_LEITURAS;
 
-  Serial.print("Piezo ADC: "); Serial.print(mediaLeituras);
-  Serial.print(" (raw: "); Serial.print(leituraAtual); Serial.print(") | Tensão: ");
-  Serial.print(tensaoPiezo, 3); Serial.println(" V");
-
-  Serial.print("Nível de Vibração: ");
-  if (mediaLeituras < THRESHOLD_PIEZO_BAIXO) Serial.println("NENHUMA - Sistema estável");
-  else if (mediaLeituras < THRESHOLD_PIEZO_MEDIO) Serial.println("BAIXA - Vibrações normais");
-  else if (mediaLeituras < THRESHOLD_PIEZO_ALTO) Serial.println("MÉDIA - Vibrações elevadas");
-  else if (mediaLeituras < THRESHOLD_PIEZO_CRITICO) Serial.println("ALTA - Vibrações intensas");
-  else Serial.println("CRÍTICA - Vibrações muito intensas");
-
-  Serial.print("Intensidade: [");
-  int barras = map(mediaLeituras, 0, 1200, 0, 20);
-  barras = constrain(barras, 0, 20);
-  for (int i = 0; i < 20; i++) Serial.print(i < barras ? "█" : "░");
-  Serial.println("]");
-
-  return mediaLeituras;
+  Serial.printf("Piezo média: %d (raw %d)\n", media, leituraAtual);
+  return media;
 }
 
-/* ---- setup e loop ---- */
-void setup(void) {
+/* ============================================================
+   SETUP
+   ============================================================ */
+void setup() {
   Serial.begin(115200);
+  delay(300);
 
-  // inicializações básicas
-  iniciarWiFi();
-  iniciarMQTT(); // deve fazer mqttClient.setServer e preparar callback (seguimos reforçando no reconectar)
+  /* ----------- Inicialização do Hardware ----------- */
   Wire.begin(PIN_I2C_SDA, PIN_I2C_SCL);
-  lcd.init(); lcd.backlight();
+  lcd.init();
+  lcd.backlight();
   gerenciadorLEDs.inicializar();
 
   pinMode(PIN_BOTAO_RESET, INPUT_PULLUP);
-  Serial.print("Estado inicial do botão (GPIO 14): ");
-  Serial.println(digitalRead(PIN_BOTAO_RESET) == HIGH ? "HIGH (não pressionado)" : "LOW (pressionado)");
-  Serial.println("Conecte o botão entre GPIO 14 e GND");
 
-  for (int i=0;i<PIEZO_NUM_LEITURAS;i++) leiturasPiezo[i]=0;
+  for(int i=0;i<PIEZO_NUM_LEITURAS;i++) leiturasPiezo[i] = 0;
 
+  /* ----------- WiFi ----------- */
+  iniciarWiFi();
+
+  /* ----------- MQTT ----------- */
+  iniciarMQTT();
+
+  /* ----------- BLE ----------- */
+  setupBLE();
+
+  /* ----------- MPU6050 ----------- */
   Serial.println("Inicializando MPU6050...");
   if (!mpu.begin(I2C_ADDR_MPU, &Wire)) {
-    Serial.println("ERRO: MPU6050 não encontrado! Verifique I2C.");
-    lcd.clear(); lcd.setCursor(0,0); lcd.print("MPU ERROR!");
-    while(1) delay(1000);
+    LCD(MSG_ERRO_MPU, MSG_LCD_VERIFIQUE);
+    while(true) delay(500);
   }
-  Serial.println("MPU6050 conectado com sucesso!");
+
   mpu.setAccelerometerRange(MPU6050_RANGE_4_G);
   mpu.setFilterBandwidth(MPU6050_BAND_21_HZ);
 
-  setupBLE();
-  Serial.println("BLE inicializado e anunciando...");
-  // aguarda seleção de pista (se quiser manter)
-  lcd.clear(); lcd.setCursor(0,0); lcd.print("Aguardando..."); lcd.setCursor(0,1); lcd.print("Escolha pista");
+  /* ----------- Seleção de Pista via BLE ----------- */
+  LCD(MSG_LCD_AGUARDANDO, MSG_LCD_ESCOLHA);
+
   while (!isTrackSelected()) {
-    delay(200);
+    delay(TRACK_SELECT_DELAY_MS);
   }
-  String pistaAtual = String(getCurrentTrack().c_str());
-  Serial.print("✓ PISTA SELECIONADA: "); Serial.println(pistaAtual);
-  lcd.clear(); lcd.setCursor(0,0); lcd.print("Pista:"); lcd.print(pistaAtual);
-  delay(800);
-  Serial.println("Sistema iniciado! Monitorando sensores...");
+
+  String pista = getCurrentTrack().c_str();
+  LCD(MSG_LCD_PISTA, pista, 800);
+
+  Serial.println("Sistema iniciado!");
 }
 
+/* ============================================================
+   LOOP PRINCIPAL
+   ============================================================ */
 void loop() {
 
-
-  // 2) garantir loop do cliente MQTT e reconectar MQTT quando cair
+  /* ----------- MQTT KeepAlive ----------- */
   mqttClient.loop();
-  if (!mqttClient.connected() && (millis() - ultimoMQTTCheck > MQTT_RECONNECT_MS)) {
-    ultimoMQTTCheck = millis();
+
+  static unsigned long lastMQTT = 0;
+  if (!mqttClient.connected() && millis() - lastMQTT > MQTT_RECONNECT_MS) {
+    lastMQTT = millis();
     reconectarMQTT();
-    // reforça setCallback logo depois de conectar (reconectarMQTT deve registrar subscribe e callback)
     mqttClient.setCallback(callback);
-    Serial.println("Callback (re)registrado no mqttClient.");
   }
 
-  // ===== VERIFICAR BOTÃO DE RESET COM DEBOUNCE =====
-  int leituraBotao = digitalRead(PIN_BOTAO_RESET);
-  if (leituraBotao != ultimoEstadoBotao) ultimoTempoBotao = millis();
-  if ((millis() - ultimoTempoBotao) > BUTTON_DEBOUNCE_MS) {
-    if (leituraBotao != estadoBotao) {
-      estadoBotao = leituraBotao;
-      if (estadoBotao == LOW) {
-        Serial.println("BOTÃO PRESSIONADO - REINICIANDO...");
-        lcd.clear(); lcd.setCursor(0,0); lcd.print("Reiniciando...");
-        delay(500);
+  /* ----------- Botão de Reset ----------- */
+  static unsigned long lastDebounce = 0;
+  static int estado = HIGH;
+  static int ultimoEstado = HIGH;
+
+  int leitura = digitalRead(PIN_BOTAO_RESET);
+  if (leitura != ultimoEstado) lastDebounce = millis();
+
+  if (millis() - lastDebounce > BUTTON_DEBOUNCE_MS) {
+    if (leitura != estado) {
+      estado = leitura;
+      if (estado == LOW) {
+        LCD(MSG_LCD_REINICIANDO, "", 500);
         ESP.restart();
       }
     }
   }
-  ultimoEstadoBotao = leituraBotao;
+  ultimoEstado = leitura;
 
-  // sensores
+  /* ----------- MPU6050 ----------- */
   sensors_event_t accel, gyro, temp;
   mpu.getEvent(&accel, &gyro, &temp);
 
-  float aceleracaox = accel.acceleration.x;
-  float aceleracaoy = accel.acceleration.y;
-  float aceleracaoz = accel.acceleration.z;
+  float ax = accel.acceleration.x;
+  float ay = accel.acceleration.y;
+  float az = accel.acceleration.z;
 
+  Serial.printf("AX: %.2f | AY: %.2f | AZ: %.2f\n", ax, ay, az);
 
-  Serial.print("AX: "); Serial.print(aceleracaox, 2);
-  Serial.print(" | AY: "); Serial.print(aceleracaoy, 2);
-  Serial.print(" | AZ: "); Serial.println(aceleracaoz, 2);
+  gerenciadorLEDs.atualizar(ax);
 
-  gerenciadorLEDs.atualizar(aceleracaox);
+  /* ----------- Piezo ----------- */
+  int vib = lerPiezoeletrico();
+  String nivel;
 
-  Serial.print("Aceleração X: "); Serial.print(aceleracaox,2); Serial.print(" m/s² | Status LEDs: ");
-  Serial.println(gerenciadorLEDs.obterStatus(aceleracaox));
+  if (vib < THRESHOLD_PIEZO_BAIXO) nivel = "NENHUMA";
+  else if (vib < THRESHOLD_PIEZO_MEDIO) nivel = "BAIXA";
+  else if (vib < THRESHOLD_PIEZO_ALTO) nivel = "MEDIA";
+  else if (vib < THRESHOLD_PIEZO_CRITICO) nivel = "ALTA";
+  else nivel = "CRITICA";
 
-  int leituraPiezo = lerPiezoeletrico();
-  String nivelVibracao;
-  if (leituraPiezo < THRESHOLD_PIEZO_BAIXO) nivelVibracao = "NENHUMA";
-  else if (leituraPiezo < THRESHOLD_PIEZO_MEDIO) nivelVibracao = "BAIXA";
-  else if (leituraPiezo < THRESHOLD_PIEZO_ALTO) nivelVibracao = "MEDIA";
-  else if (leituraPiezo < THRESHOLD_PIEZO_CRITICO) nivelVibracao = "ALTA";
-  else nivelVibracao = "CRITICA";
-
+  /* ----------- LCD ----------- */
   lcd.clear();
-  lcd.setCursor(0,0);
-  lcd.print("Acel: "); lcd.print(aceleracaox,1); lcd.print(" m/s2");
-  lcd.setCursor(0,1);
-  lcd.print("Vibr: "); lcd.print(leituraPiezo); lcd.print(" ADC");
+  lcd.setCursor(0, 0);
+  lcd.printf("Acel: %.1f m/s2", ax);
+  lcd.setCursor(0, 1);
+  lcd.printf("Vibr: %d ADC", vib);
 
-  // envio MQTT (velocidade alta <1s: keep as before)
-  enviarDadosMQTT(aceleracaox, aceleracaoy, aceleracaoz, leituraPiezo, nivelVibracao);
-
+  /* ----------- Envio MQTT ----------- */
+  enviarDadosMQTT(ax, ay, az, vib, nivel);
 
   delay(MAIN_LOOP_DELAY_MS);
 }
