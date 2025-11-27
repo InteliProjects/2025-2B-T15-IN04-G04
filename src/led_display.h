@@ -3,12 +3,10 @@
 #include <Adafruit_Sensor.h>
 #include <Wire.h>
 #include <LiquidCrystal_I2C.h>
-#include "main.cpp"
 
-// create the LCD object (common address 0x27, 16 cols x 2 rows)
-LiquidCrystal_I2C lcd(0x27, 16, 2);
+LiquidCrystal_I2C lcd(0x27, 16, 2); // definição do LCD
 
-// ===== CLASSE GERENCIADOR DE LEDs =====
+// peguei a CLASSE GERENCIADOR DE LEDs direto da main.cpp
 class GerenciadorLEDs {
   private:
     int pinVerde1, pinVerde2, pinAmarelo1, pinAmarelo2, pinVermelho1, pinVermelho2;
@@ -50,7 +48,7 @@ class GerenciadorLEDs {
 };
 
 // colocar qualquer mensagem no lcd
-// Exibe um "nome" (linha 1) e uma "mensagem" (linha 2) no LCD.
+// Exibe um nome (linha 1) e uma mensagem (linha 2) no LCD.
 // Se as strings forem maiores que 16 colunas elas são truncadas.
 // duracaoMs opcional: se >0 mantém a mensagem por esse tempo (delay) antes de continuar.
 
