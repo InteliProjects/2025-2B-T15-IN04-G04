@@ -14,7 +14,6 @@
    OBJETOS GLOBAIS
    ============================================================ */
 Adafruit_MPU6050 mpu;
-LiquidCrystal_I2C lcd(I2C_ADDR_LCD, 16, 2);
 
 // LEDs
 GerenciadorLEDs gerenciadorLEDs(
