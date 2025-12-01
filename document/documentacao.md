@@ -1057,9 +1057,46 @@ _Nesta seção, detalhe os resultados obtidos com a implementação, de acordo c
 
 ### 3.4.4. Protótipo Físico do Projeto (online) (sprint 4)
 
-_Aqui você deve registrar diversas situações de uso de seu sistema como um todo, indicando exemplos de ação do usuário e resposta do sistema, apontando como o ambiente deverá estar configurado para receber a ação e produzir a resposta. Estes registros serão utilizados para testar seu sistema, portanto, descreva várias situações, incluindo não apenas casos de sucesso, mas também de falha nos comportamentos do sistema. <br>
-**Desta vez, utilize diagramas de sequência UML para descrever os fluxos de teste do sistema.** <br>
-Siga as nomenclaturas e convenções já utilizadas anteriormente, e não se esqueça dos alinhamentos de negócios e experiência do usuário para pensar em situações representativas. Inclua figuras do protótipo físico e dashboards, além de descrições dos testes realizados para ilustrar o funcionamento do protótipo._
+#### Caso de Teste 1 — Sucesso
+<img src="../assets//sucesso.jpg"/>
+
+#### Fluxo da Execução:
+
+##### Motorista → Protótipo
+
+- O motorista solicita a leitura dos sinais do sistema.
+
+- O protótipo inicia a captura dos dados.
+
+##### Protótipo → Piezo Elétrico
+
+- O protótipo requisita a vibração captada pelo piezo.
+
+- O piezo envia um sinal aceitável (700 Hz).
+
+##### Protótipo
+
+- O protótipo processa e empacota os dados obtidos.
+
+- O LED verde é acionado indicando funcionamento normal.
+
+##### Protótipo → Acelerômetro
+
+- O protótipo requisita e recebe a aceleração medida: A = 3 m/s².
+
+##### Protótipo → Broker MQTT
+
+- Envia o publish no tópico: veiculo/dados
+Conteúdo:
+- Vibração: 700 Hz
+
+- Aceleração: 3 m/s²
+
+##### Resultado Final:
+
+- Dados publicados com sucesso.
+- Sistema permanece estável com LED verde aceso.
+
 
 ### 3.4.5. Protótipo Final do Projeto (sprint 5)
 
