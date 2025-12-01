@@ -1097,6 +1097,49 @@ Conteúdo:
 - Dados publicados com sucesso.
 - Sistema permanece estável com LED verde aceso.
 
+#### Caso de Teste 2 — Fracasso
+<img src="../assets//fracasso.jpg"/>
+
+#### Fluxo da Execução:
+
+##### Motorista → Protótipo
+
+- O motorista solicita a leitura.
+
+- O protótipo começa o processamento.
+
+##### Protótipo → Piezo Elétrico
+
+- Solicita leitura do piezo.
+
+- O piezo envia uma vibração aceitável (900 Hz).
+
+##### Protótipo
+
+- Processa e empacota as informações.
+
+- Aciona o LED amarelo, indicando estado de atenção ou possível anomalia.
+
+##### Protótipo → Acelerômetro
+
+- Obtém a aceleração: A = 4 m/s².
+
+##### Protótipo → Broker MQTT
+
+- Tenta publicar os dados no Ubidots.
+
+- Falha no publish devido a um dos motivos:
+  - Broker MQTT indisponível
+  - Timeout
+  - Conexão recusada
+
+##### Resultado Final:
+
+- O sistema não consegue enviar os dados.
+
+- O LED amarelo permanece aceso, sinalizando falha de comunicação.
+
+- Os dados não são registrados na plataforma.
 
 ### 3.4.5. Protótipo Final do Projeto (sprint 5)
 
