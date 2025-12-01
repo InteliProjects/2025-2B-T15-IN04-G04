@@ -1055,91 +1055,88 @@ _Nesta seção, detalhe os resultados obtidos com a implementação, de acordo c
 
 
 
-### 3.4.4. Protótipo Físico do Projeto (online) (sprint 4)
+### 3.4.4. Protótipo Físico do Projeto (online) — Sprint 4
 
-#### Caso de Teste 1 — Sucesso
-<img src="../assets//sucesso.png"/>
+Esta seção apresenta o comportamento do protótipo físico desenvolvido nesta sprint, incluindo casos de sucesso e de falha. O objetivo é demonstrar a capacidade do sistema de:
 
-#### Fluxo da Execução:
+- Capturar sinais dos sensores.
+- Processar e interpretar os dados conforme regras de negócio.
+- Acionar LEDs como alertas visuais.
+- Publicar as informações no broker MQTT e registrá-las no dashboard.
 
-##### Motorista → Protótipo
+Os fluxos são representados utilizando diagramas de sequência UML, conforme solicitado.
 
+---
+
+## Caso de Teste 1 — Sucesso
+
+<img src="../assets/sucesso.png"/>
+
+### Fluxo da Execução
+
+#### Motorista → Protótipo
 - O motorista solicita a leitura dos sinais do sistema.
-
 - O protótipo inicia a captura dos dados.
 
-##### Protótipo → Piezo Elétrico
-
+#### Protótipo → Piezo Elétrico
 - O protótipo requisita a vibração captada pelo piezo.
-
 - O piezo envia um sinal aceitável (700 Hz).
 
-##### Protótipo
+#### Protótipo
+- Processa e empacota os dados obtidos.
+- Aciona o LED verde, indicando funcionamento normal.
 
-- O protótipo processa e empacota os dados obtidos.
+#### Protótipo → Acelerômetro
+- Solicita a leitura de aceleração.
+- Recebe o valor: **3 m/s²**.
 
-- O LED verde é acionado indicando funcionamento normal.
+#### Protótipo → Broker MQTT
+Envia um publish no tópico `/v1.6/devices/esp32-reniot` com o conteúdo:
 
-##### Protótipo → Acelerômetro
+- Vibração: **700 Hz**
+- Aceleração X: **3 m/s²**
+- Aceleração Y: **0.4 m/s²**
+- Aceleração Z: **9.7 m/s²**
 
-- O protótipo requisita e recebe a aceleração medida: A = 3 m/s².
-
-##### Protótipo → Broker MQTT
-
-- Envia o publish no tópico: veiculo/dados
-Conteúdo:
-- Vibração: 700 Hz
-
-- Aceleração: 3 m/s²
-
-##### Resultado Final:
-
+### Resultado Final
 - Dados publicados com sucesso.
-- Sistema permanece estável com LED verde aceso.
+- LED verde permanece aceso.
+- O sistema segue operando em estado estável.
 
-#### Caso de Teste 2 — Fracasso
-<img src="../assets//fracasso.png"/>
+---
 
-#### Fluxo da Execução:
+## Caso de Teste 2 — Fracasso
 
-##### Motorista → Protótipo
+<img src="../assets/fracasso.png"/>
 
-- O motorista solicita a leitura.
+### Fluxo da Execução
 
-- O protótipo começa o processamento.
+#### Motorista → Protótipo
+- O motorista solicita uma nova leitura.
+- O protótipo inicia o processamento dos dados.
 
-##### Protótipo → Piezo Elétrico
-
-- Solicita leitura do piezo.
-
+#### Protótipo → Piezo Elétrico
+- O protótipo solicita a leitura.
 - O piezo envia uma vibração aceitável (900 Hz).
 
-##### Protótipo
-
-- Processa e empacota as informações.
-
+#### Protótipo
+- Processa e empacota os dados.
 - Aciona o LED amarelo, indicando estado de atenção ou possível anomalia.
 
-##### Protótipo → Acelerômetro
+#### Protótipo → Acelerômetro
+- Obtém a aceleração medida: **4 m/s²**.
 
-- Obtém a aceleração: A = 4 m/s².
+#### Protótipo → Broker MQTT
+Ao tentar realizar o publish no Ubidots, ocorre falha devido a um dos fatores:
 
-##### Protótipo → Broker MQTT
+- Broker MQTT indisponível  
+- Timeout  
+- Conexão recusada  
 
-- Tenta publicar os dados no Ubidots.
-
-- Falha no publish devido a um dos motivos:
-  - Broker MQTT indisponível
-  - Timeout
-  - Conexão recusada
-
-##### Resultado Final:
-
-- O sistema não consegue enviar os dados.
-
-- O LED amarelo permanece aceso, sinalizando falha de comunicação.
-
-- Os dados não são registrados na plataforma.
+### Resultado Final
+- Não foi possível enviar os dados ao broker.
+- LED amarelo permanece aceso, indicando falha de comunicação.
+- Nenhum registro é inserido na plataforma.
 
 ### 3.4.5. Protótipo Final do Projeto (sprint 5)
 
