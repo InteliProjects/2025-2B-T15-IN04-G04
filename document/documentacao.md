@@ -1057,9 +1057,90 @@ _Nesta seção, detalhe os resultados obtidos com a implementação, de acordo c
 
 ### 3.4.4. Protótipo Físico do Projeto (online) (sprint 4)
 
-_Aqui você deve registrar diversas situações de uso de seu sistema como um todo, indicando exemplos de ação do usuário e resposta do sistema, apontando como o ambiente deverá estar configurado para receber a ação e produzir a resposta. Estes registros serão utilizados para testar seu sistema, portanto, descreva várias situações, incluindo não apenas casos de sucesso, mas também de falha nos comportamentos do sistema. <br>
-**Desta vez, utilize diagramas de sequência UML para descrever os fluxos de teste do sistema.** <br>
-Siga as nomenclaturas e convenções já utilizadas anteriormente, e não se esqueça dos alinhamentos de negócios e experiência do usuário para pensar em situações representativas. Inclua figuras do protótipo físico e dashboards, além de descrições dos testes realizados para ilustrar o funcionamento do protótipo._
+Esta seção apresenta o comportamento do protótipo físico desenvolvido nesta sprint, incluindo casos de sucesso e de falha. O objetivo é demonstrar a capacidade do sistema de:
+
+- Capturar sinais dos sensores.
+- Processar e interpretar os dados conforme regras de negócio.
+- Acionar LEDs como alertas visuais.
+- Publicar as informações no broker MQTT e registrá-las no dashboard.
+
+Os fluxos são representados utilizando diagramas de sequência UML, conforme solicitado.
+
+---
+
+## Caso de Teste 1 — Sucesso
+
+<img src="../assets/sucesso.png"/>
+
+### Fluxo da Execução
+
+#### Motorista → Protótipo
+- O motorista solicita a leitura dos sinais do sistema.
+- O protótipo inicia a captura dos dados.
+
+#### Protótipo → Piezo Elétrico
+- O protótipo requisita a vibração captada pelo piezo.
+- O piezo envia um sinal aceitável (700 Hz).
+
+#### Protótipo
+- Processa e empacota os dados obtidos.
+- Aciona o LED verde, indicando funcionamento normal.
+
+#### Protótipo → Acelerômetro
+- Solicita a leitura de aceleração.
+- Recebe os valores:]
+ X: **3 m/s²**
+ Y: **0.4 m/s²**
+ Z: **9.7 m/s²**
+
+
+#### Protótipo → Broker MQTT
+Envia um publish no tópico `/v1.6/devices/esp32-reniot` com o conteúdo:
+
+- Vibração: **700 Hz**
+- Aceleração X: **3 m/s²**
+- Aceleração Y: **0.4 m/s²**
+- Aceleração Z: **9.7 m/s²**
+
+### Resultado Final
+- Dados publicados com sucesso.
+- LED verde permanece aceso.
+- O sistema segue operando em estado estável.
+
+---
+
+## Caso de Teste 2 — Fracasso
+
+<img src="../assets/fracasso.png"/>
+
+### Fluxo da Execução
+
+#### Motorista → Protótipo
+- O motorista solicita uma nova leitura.
+- O protótipo inicia o processamento dos dados.
+
+#### Protótipo → Piezo Elétrico
+- O protótipo solicita a leitura.
+- O piezo envia uma vibração aceitável (900 Hz).
+
+#### Protótipo
+- Processa e empacota os dados.
+- Aciona o LED amarelo, indicando estado de atenção ou possível anomalia.
+
+#### Protótipo → Acelerômetro
+- Obtém a aceleração medida: **4 m/s²**.
+
+#### Protótipo → Broker MQTT
+Ao tentar realizar o publish no Ubidots, ocorre falha devido a um dos fatores:
+
+- Broker MQTT indisponível  
+- Timeout  
+- Conexão recusada  
+
+### Resultado Final
+- Não foi possível enviar os dados ao broker.
+- LED amarelo permanece aceso, indicando falha de comunicação.
+- Nenhum registro é inserido na plataforma.
 
 ### 3.4.5. Protótipo Final do Projeto (sprint 5)
 
