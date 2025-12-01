@@ -1055,7 +1055,7 @@ _Nesta seção, detalhe os resultados obtidos com a implementação, de acordo c
 
 
 
-### 3.4.4. Protótipo Físico do Projeto (online) — Sprint 4
+### 3.4.4. Protótipo Físico do Projeto (online) (sprint 4)
 
 Esta seção apresenta o comportamento do protótipo físico desenvolvido nesta sprint, incluindo casos de sucesso e de falha. O objetivo é demonstrar a capacidade do sistema de:
 
@@ -1088,7 +1088,11 @@ Os fluxos são representados utilizando diagramas de sequência UML, conforme so
 
 #### Protótipo → Acelerômetro
 - Solicita a leitura de aceleração.
-- Recebe o valor: **3 m/s²**.
+- Recebe os valores:]
+ X: **3 m/s²**
+ Y: **0.4 m/s²**
+ Z: **9.7 m/s²**
+
 
 #### Protótipo → Broker MQTT
 Envia um publish no tópico `/v1.6/devices/esp32-reniot` com o conteúdo:
