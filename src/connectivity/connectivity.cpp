@@ -12,9 +12,6 @@ unsigned long ultimaTentativaWiFi = 0;
 int tentativasWiFiFalhadas = 0;
 int tentativasMQTTFalhadas = 0;
 
-// Limites de tentativas antes de desistir temporariamente
-const int MAX_TENTATIVAS_WIFI_CONTINUAS = 3;
-
 void iniciarWatchdogConectividade() {
   Serial.println("Watchdog de conectividade inicializado");
   ultimaVerificacaoWiFi = millis();
