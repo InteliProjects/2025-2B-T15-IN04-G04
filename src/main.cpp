@@ -8,6 +8,7 @@
 #include "led_display.h"
 #include "mqtt.h"
 #include "ble_service.h"
+#include "connectivity/connectivity.h"
 
 /* ============================================================
    OBJETOS GLOBAIS
@@ -81,6 +82,9 @@ void setup() {
   mpu.setAccelerometerRange(MPU6050_RANGE_4_G);
   mpu.setFilterBandwidth(MPU6050_BAND_21_HZ);
 
+  /* ----------- Watchdog de conectividade ----------- */
+  iniciarWatchdogConectividade();
+
   /* ----------- Seleção de Pista via BLE ----------- */
   LCD(MSG_LCD_AGUARDANDO, MSG_LCD_ESCOLHA);
 
@@ -100,14 +104,7 @@ void setup() {
 void loop() {
 
   /* ----------- MQTT KeepAlive ----------- */
-  mqttClient.loop();
-
-  static unsigned long lastMQTT = 0;
-  if (!mqttClient.connected() && millis() - lastMQTT > MQTT_RECONNECT_MS) {
-    lastMQTT = millis();
-    reconectarMQTT();
-    mqttClient.setCallback(callback);
-  }
+  verificarConectividade();
 
   /* ----------- Botão de Reset ----------- */
   static unsigned long lastDebounce = 0;
