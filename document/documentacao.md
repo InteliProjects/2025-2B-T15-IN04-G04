@@ -1058,7 +1058,7 @@ _Nesta seção, detalhe os resultados obtidos com a implementação, de acordo c
 ### 3.4.4. Protótipo Físico do Projeto (online) (sprint 4)
 
 #### Caso de Teste 1 — Sucesso
-<img src="../assets//sucesso.jpg"/>
+<img src="../assets//sucesso1.jpg"/>
 
 #### Fluxo da Execução:
 
@@ -1098,7 +1098,7 @@ Conteúdo:
 - Sistema permanece estável com LED verde aceso.
 
 #### Caso de Teste 2 — Fracasso
-<img src="../assets//fracasso.jpg"/>
+<img src="../assets//fracasso1.jpg"/>
 
 #### Fluxo da Execução:
 
