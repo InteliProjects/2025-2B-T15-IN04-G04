@@ -857,88 +857,110 @@ Descreva a arquitetura usando um diagrama de blocos similar à visão anterior, 
 
 ### 3.3.4. Arquitetura do Protótipo (sprint 4)
 
-_Vídeo de explicação sobre a arquitetura do protótipo físico:_
-(cole aqui o link do vídeo)
+(Insira aqui o link do vídeo explicando a arquitetura do protótipo físico.)
 
-&emsp;A arquitetura do protótipo físico foi construída com base nas decisões tomadas nas sprints anteriores, organizando de forma coerente os sensores, microcontrolador, apresentadores de informação e serviços em nuvem utilizados para coleta, processamento e visualização dos dados. O objetivo é demonstrar a integração completa do sistema IoT, desde a captação dos sinais de aceleração e vibração até a exibição em dashboards especializados.
+&emsp;O protótipo físico desenvolvido para a Sprint 4 integra sensores, atuadores, conectividade sem fio e exibição local, formando um sistema embarcado completo capaz de coletar sinais de aceleração e vibração durante testes automotivos. Ele é montado sobre um microcontrolador ESP32, responsável pelo processamento local, controle de hardware e transmissão de dados à nuvem via MQTT.
+&emsp;A arquitetura também inclui uma etapa inicial de configuração via Bluetooth Low Energy (BLE), utilizada para registrar o tipo de pista antes do início do teste — garantindo rastreabilidade dos dados.
 
-#### 3.3.4.1 Visão de Tecnologia (Tecnologias Utilizadas)
+#### 3.3.4.1. Tecnologias Utilizadas
 
-1. **Componentes e responsabilidades**
-| Componente | Função principal | Interface / protocolo | Observações |
-|---|---:|---|---|
-| ESP32 DevKitC | Unidade de processamento, comunicação e controle | Wi‑Fi (2.4 GHz), MQTT, I²C, ADC, GPIO, PWM | Ciclo de leitura ≈ 50 ms; publicação MQTT ≈ 500 ms |
-| MPU6050 | Acelerômetro + giroscópio (X,Y,Z) | I²C | Faixas ±2g a ±16g; convertido para m/s² no firmware |
-| Sensor piezoelétrico | Detecção de vibração/impacto (analógico) | ADC (0–3.3 V) | Leitura ADC mapeada para níveis de vibração |
-| LCD 16×2 (I²C) | Exibição local de status e leituras | I²C (compartilha barramento com MPU6050) | Mostra aceleração, nível de vibração, status |
-| LEDs indicadores | Alerta visual por níveis | GPIO (ou via shift register) | Verde / Amarelo / Vermelho; modo de piscar em crítico |
-| Broker MQTT (Ubidots) | Recepção e roteamento de telemetria | MQTT over TCP | Autenticação por token; tópicos organizados por dispositivo |
-| Dashboard (Ubidots) | Visualização e histórico | API REST / Dashboards nativos | Gráficos, indicadores e controles remotos (ex.: reset) |
+##### **ESP32 DevKit**
+- Processamento dos dados dos sensores.
+- Controle dos LEDs indicativos e do display LCD.
+- Conexão simultânea Wi-Fi + BLE.
+- Envio dos dados via MQTT para a plataforma Ubidots.
+- Ciclos contínuos de aferição (~50 ms) e envio (~500 ms).
+- Implementação de watchdog de conectividade Wi-Fi/MQTT.
 
-2. **Parâmetros operacionais e tópicos MQTT**
-- Taxa de leitura dos sensores: ~50 ms (20 Hz) — para processamento local.
-- Publicação MQTT: ~500 ms (ajustável conforme necessidade).
-- QoS recomendado: 0 para telemetria de alta frequência; QoS 1 para mensagens críticas.
-- Tópicos (exemplos):
-  - device/{device_id}/aceleracao
-  - device/{device_id}/vibracao
-  - device/{device_id}/nivel
-  - device/{device_id}/alerta
-- Exemplo de payload JSON (tópico de telemetria):
+##### **MPU6050 – Acelerômetro Triaxial (I2C)**
+- Coleta acelerações nos eixos **X, Y e Z**.
+- Utilizado para detecção de impactos, vibrações estruturais e variações bruscas na pista.
+- Bibliotecas: Adafruit MPU6050.
 
-```json
-{
-  "acc_x": 0.98,
-  "acc_y": 0.05,
-  "acc_z": 9.81,
-  "piezo_adc": 2033,
-}
-```
+##### **Sensor Piezoelétrico (ADC)**
+- Mede vibrações mecânicas de alta sensibilidade.
+- Entrada no ADC de 12 bits do ESP32.
+- Aplicação de média móvel para suavização.
+- Classificação automática dos níveis: **nenhum, baixo, médio, alto, crítico**.
 
-3. **Mapeamento de pinos (ESP32)**
-- I²C: SDA → GPIO21, SCL → GPIO22 (MPU6050 + LCD)
-- ADC piezo: GPIO36 (ADC1_CH0)
-- LEDs: verde → GPIO26, amarelo → GPIO33, vermelho → GPIO19
-- Push button (reset/local): GPIO14 (INPUT_PULLUP)
+##### **LEDs Indicadores**
+- Três cores (verde, amarelo e vermelho), cada uma com dois LEDs.
+- Indicação visual imediata para o piloto.
+- Lógica de alerta baseada nos thresholds de aceleração.
+
+##### **Display LCD 16x2 I2C**
+- Exibe:
+  - aceleração atual
+  - nível de vibração
+  - problemas de sensor
+  - status MQTT/Wi-Fi
+  - pista selecionada via BLE
+- Atualização sincronizada com o loop de sensoriamento.
+
+##### **Wi-Fi 2.4 GHz + MQTT**
+- Protocolo MQTT (Ubidots).
+- Tópicos para telemetria e comandos.
+- Reconexão automática (watchdog).
+- Envio do pacote JSON contendo acelerações, vibração e pista.
+
+##### **Bluetooth Low Energy (BLE)**
+- Seleção da pista antes do início do teste.
+- O sistema só inicia leituras após o piloto enviar a pista.
+
+#### 3.3.4.2. Arquitetura Física do Protótipo
+
+&emsp;A arquitetura física consiste na integração direta do ESP32 com os sensores, atuadores e subsistemas de exibição e comunicação. Todos os elementos físicos são conectados diretamente ao microcontrolador.
+
+##### **Componentes e Papéis**
+- **MPU6050 → ESP32** (via I2C):
+  - Fornece leituras de aceleração.
+- **Piezo → ESP32** (via ADC):
+  - Fornece vibração filtrada por média móvel.
+- **LCD 16x2 → ESP32** (via I2C):
+  - Exibe informações locais do sistema.
+- **LEDs → ESP32** (via GPIOs dedicados):
+  - Indicadores de severidade.
+- **BLE (interno ao ESP32):**
+  - Seleção de pista.
+- **Wi-Fi (interno ao ESP32):**
+  - MQTT + watchdog.
+
+#### 3.3.4.3. Arquitetura Lógica e Fluxo de Dados
+
+##### **Etapas do Fluxo**
+- **Coleta:** MPU6050 e Piezo alimentam o ESP32.
+- **Processamento:** média móvel, classificação de vibração, detecção de erros.
+- **Apresentação:** LCD e LEDs exibem níveis e status.
+- **Conectividade:** Watchdog → reconexão Wi-Fi/MQTT sem bloquear o loop.
+- **Transmissão:** dados publicados no broker MQTT.
+- **Back-end Ubidots:** organiza, armazena e exibe dashboards.
 
 
-4. **Regras de funcionamento importantes**
-- Agregação de leituras: aplicar média móvel de N amostras no piezo para reduzir ruído.
+#### 3.3.4.4. Tabela dos Componentes do Protótipo
 
-- Classificação de níveis de vibração (exemplo):
-  - NENHUMA: ADC < 1000
-  - BAIXA: 1000 ≤ ADC < 2000
-  - MÉDIA: 2000 ≤ ADC < 3000
-  - ALTA: 3000 ≤ ADC < 3500
-  - CRÍTICA: ADC ≥ 3500
 
-- LEDs:
-  - nível baixo → acende verde;
-  - moderado → acende amarelo;
-  - alto → acende vermelho;
-  - crítico → todos piscando (ex.: 200 ms ON / 200 ms OFF).
+| **Componente** | **Descrição Técnica Completa** | **Função no Sistema** | **Interface / Protocolo** | **Tipo** |
+|----------------|--------------------------------|-------------------------|----------------------------|----------|
+| **ESP32 DevKit (WROOM-32)** | MCU dual-core 240 MHz, Wi-Fi 802.11 b/g/n, Bluetooth BLE, ADC 12 bits, GPIOs | Processamento central; leitura dos sensores; controle de LEDs; exibição no LCD; BLE; MQTT | I2C, ADC, GPIO, Wi-Fi, BLE | Microcontrolador |
+| **MPU6050 – Acelerômetro/Giroscópio** | Acelerômetro triaxial ±2/4/8/16g; giroscópio ±250/500/1000/2000°/s | Captura aceleração dos eixos X/Y/Z em tempo real | I2C (SDA/SCL) | Sensor |
+| **Sensor Piezoelétrico** | Saída analógica proporcional à vibração; alta sensibilidade | Mede vibração/força; usado para identificar níveis de Squeak & Rattle | ADC (Analog Input) | Sensor |
+| **LCD 16x2 com módulo I2C** | Tela alfanumérica 16 colunas × 2 linhas; chipset PCF8574 | Exibe aceleração, vibração, erros e status da coleta | I2C (SDA/SCL) | Display |
+| **LEDs Verde / Amarelo / Vermelho** | LEDs 5 mm de alto brilho — 2 de cada cor | Indicação do nível de vibração e estados de alerta | GPIO digital | Atuadores |
+| **Botão de Reset** | Push-button momentâneo | Permite reinício manual do dispositivo | GPIO digital | Entrada |
+| **Driver do LED Display (código)** | Implementação C++ interna | Controla formatação, mensagens, estados de erro e atualizações | Software | Software |
+| **Biblioteca de Sensores (sensors.cpp)** | Lógica modular para MPU + Piezo | Reúne filtros, detecção de erro e normalização | Software | Software |
+| **Módulo BLE (ble_service.cpp)** | Serviço BLE customizado com características próprias | Seleção do tipo de pista antes da coleta; valida estado inicial | BLE | Conectividade |
+| **Módulo MQTT (mqtt.cpp)** | Cliente MQTT com reconexão e callback | Publicação de telemetria, recepção de comandos (reset, etc.) | MQTT sobre Wi-Fi | Software |
+| **Watchdog de Conectividade (connectivity.cpp)** | Supervisão Wi-Fi/MQTT; reconexão automática | Garante que o dispositivo nunca pare de enviar dados | Software | Software |
+| **Interface Wi-Fi** | Conexão 2.4 GHz embutida | Envia telemetria para a nuvem | TCP/IP | Conectividade |
+| **Broker MQTT (Ubidots/EMQX)** | Servidor MQTT autenticado | Recebe telemetria e distribui para os serviços da plataforma | MQTT | Cloud |
+| **Banco de Dados Ubidots** | Armazenamento de séries temporais | Guarda leituras de aceleração, vibração e pista | Cloud storage | Cloud |
+| **Dashboard Ubidots** | Web UI integrada | Exibe gráficos, métricas e histórico em tempo real | HTTP/HTTPS | Software Web |
+| **Pacote JSON de Telemetria** | Estrutura enviada pelo ESP32 | Carrega aceleração, vibração filtrada, pista e estado do sistema | MQTT payload | Dados |
+| **Fonte USB 5V** | Alimentação do protótipo | Fornece energia para o ESP32 e periféricos | USB | Energia |
+| **Protoboard / Jumpers** | Cabos e placa de prototipagem | Interliga fisicamente sensores e atuadores | Elétrico | Infraestrutura |
+| **Resistores para LEDs** | Resistores de 220–330 Ω | Limitação de corrente para LEDs | Elétrico | Componente Passivo |
 
-- Persistência local: gravar buffers em SD/enfileiramento local quando MQTT indisponível; reenviar quando recuperar a conexão.
-
-- Segurança: uso de token para autenticação MQTT e HTTPS para chamadas à API do dashboard.
-
-#### 3.3.4.2. Diagrama da Arquitetura do Protótipo
-
-```mermaid
-graph TD
-  A[Sensores: MPU6050, Piezo]
-  B[ESP32 DevKitC: Processamento e MQTT]
-  C[LCD 16x2 I2C: Exibe Dados]
-  D[LEDs RGB GPIO: Status]
-  E[Broker MQTT Ubidots: Nuvem]
-  F[Dashboard Ubidots: Visualizacao e Alertas]
-
-  A -->|Sinais I2C/ADC| B
-  B -->|Dados/Controle I2C| C
-  B -->|Controle GPIO| D
-  B -->|Dados Wi-Fi/MQTT| E
-  E -->|Visualizacao de Dados| F
-```
 
 ### 3.3.5. Arquitetura Refinada da Solução (sprint 5)
 
