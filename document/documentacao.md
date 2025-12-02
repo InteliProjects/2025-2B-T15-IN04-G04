@@ -855,6 +855,91 @@ Descreva a arquitetura usando um diagrama de blocos similar à visão anterior, 
 | E.g. ESP32 WROOM 32 Devkit | E.g. Trata-se de um microcontrolador amplamente usado na indústria e em projetos educacionais, que possui interfaces mais amigáveis para conexão de componentes diversos... | E.g. Microcontrolador |
 | E.g. sensor XPTO           | E.g. Este sensor mede o sinal de XYZ em unidades q/s, e possui tolerância de abcd...                                                                                        | E.g. Sensor           |
 
+### 3.3.4. Arquitetura do Protótipo (sprint 4)
+
+_Vídeo de explicação sobre a arquitetura do protótipo físico:_
+(cole aqui o link do vídeo)
+
+&emsp;A arquitetura do protótipo físico foi construída com base nas decisões tomadas nas sprints anteriores, organizando de forma coerente os sensores, microcontrolador, apresentadores de informação e serviços em nuvem utilizados para coleta, processamento e visualização dos dados. O objetivo é demonstrar a integração completa do sistema IoT, desde a captação dos sinais de aceleração e vibração até a exibição em dashboards especializados.
+
+#### 3.3.4.1 Visão de Tecnologia (Tecnologias Utilizadas)
+
+1. **Componentes e responsabilidades**
+| Componente | Função principal | Interface / protocolo | Observações |
+|---|---:|---|---|
+| ESP32 DevKitC | Unidade de processamento, comunicação e controle | Wi‑Fi (2.4 GHz), MQTT, I²C, ADC, GPIO, PWM | Ciclo de leitura ≈ 50 ms; publicação MQTT ≈ 500 ms |
+| MPU6050 | Acelerômetro + giroscópio (X,Y,Z) | I²C | Faixas ±2g a ±16g; convertido para m/s² no firmware |
+| Sensor piezoelétrico | Detecção de vibração/impacto (analógico) | ADC (0–3.3 V) | Leitura ADC mapeada para níveis de vibração |
+| LCD 16×2 (I²C) | Exibição local de status e leituras | I²C (compartilha barramento com MPU6050) | Mostra aceleração, nível de vibração, status |
+| LEDs indicadores | Alerta visual por níveis | GPIO (ou via shift register) | Verde / Amarelo / Vermelho; modo de piscar em crítico |
+| Broker MQTT (Ubidots) | Recepção e roteamento de telemetria | MQTT over TCP | Autenticação por token; tópicos organizados por dispositivo |
+| Dashboard (Ubidots) | Visualização e histórico | API REST / Dashboards nativos | Gráficos, indicadores e controles remotos (ex.: reset) |
+
+2. **Parâmetros operacionais e tópicos MQTT**
+- Taxa de leitura dos sensores: ~50 ms (20 Hz) — para processamento local.
+- Publicação MQTT: ~500 ms (ajustável conforme necessidade).
+- QoS recomendado: 0 para telemetria de alta frequência; QoS 1 para mensagens críticas.
+- Tópicos (exemplos):
+  - device/{device_id}/aceleracao
+  - device/{device_id}/vibracao
+  - device/{device_id}/nivel
+  - device/{device_id}/alerta
+- Exemplo de payload JSON (tópico de telemetria):
+
+```json
+{
+  "acc_x": 0.98,
+  "acc_y": 0.05,
+  "acc_z": 9.81,
+  "piezo_adc": 2033,
+}
+```
+
+3. **Mapeamento de pinos (ESP32)**
+- I²C: SDA → GPIO21, SCL → GPIO22 (MPU6050 + LCD)
+- ADC piezo: GPIO36 (ADC1_CH0)
+- LEDs: verde → GPIO26, amarelo → GPIO33, vermelho → GPIO19
+- Push button (reset/local): GPIO14 (INPUT_PULLUP)
+
+
+4. **Regras de funcionamento importantes**
+- Agregação de leituras: aplicar média móvel de N amostras no piezo para reduzir ruído.
+
+- Classificação de níveis de vibração (exemplo):
+  - NENHUMA: ADC < 1000
+  - BAIXA: 1000 ≤ ADC < 2000
+  - MÉDIA: 2000 ≤ ADC < 3000
+  - ALTA: 3000 ≤ ADC < 3500
+  - CRÍTICA: ADC ≥ 3500
+
+- LEDs:
+  - nível baixo → acende verde;
+  - moderado → acende amarelo;
+  - alto → acende vermelho;
+  - crítico → todos piscando (ex.: 200 ms ON / 200 ms OFF).
+
+- Persistência local: gravar buffers em SD/enfileiramento local quando MQTT indisponível; reenviar quando recuperar a conexão.
+
+- Segurança: uso de token para autenticação MQTT e HTTPS para chamadas à API do dashboard.
+
+#### 3.3.4.2. Diagrama da Arquitetura do Protótipo
+
+```mermaid
+graph TD
+  A[Sensores: MPU6050, Piezo]
+  B[ESP32 DevKitC: Processamento e MQTT]
+  C[LCD 16x2 I2C: Exibe Dados]
+  D[LEDs RGB GPIO: Status]
+  E[Broker MQTT Ubidots: Nuvem]
+  F[Dashboard Ubidots: Visualizacao e Alertas]
+
+  A -->|Sinais I2C/ADC| B
+  B -->|Dados/Controle I2C| C
+  B -->|Controle GPIO| D
+  B -->|Dados Wi-Fi/MQTT| E
+  E -->|Visualizacao de Dados| F
+```
+
 ### 3.3.5. Arquitetura Refinada da Solução (sprint 5)
 
 \_Descreva a revisão da arquitetura técnica da solução de forma detalhada (visão de arquitetura). <br>
@@ -1133,9 +1218,9 @@ Envia um publish no tópico `/v1.6/devices/esp32-reniot` com o conteúdo:
 #### Protótipo → Broker MQTT
 Ao tentar realizar o publish no Ubidots, ocorre falha devido a um dos fatores:
 
-- Broker MQTT indisponível  
-- Timeout  
-- Conexão recusada  
+- Broker MQTT indisponível
+- Timeout
+- Conexão recusada
 
 ### Resultado Final
 - Não foi possível enviar os dados ao broker.
