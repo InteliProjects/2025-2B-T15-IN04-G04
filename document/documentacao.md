@@ -1147,6 +1147,103 @@ Ao tentar realizar o publish no Ubidots, ocorre falha devido a um dos fatores:
 _Registre as situações de uso do sistema revisadas utilizando a modelagem UML para descrever os fluxos de teste. <br>
 Também inclua figuras da versão final do protótipo físico e dashboards, além de descrições dos testes realizados para ilustrar o funcionamento do protótipo._
 
+### 3.4.6 Testes de Usabilidade
+
+#### **Contexto dos Testes**
+
+Os testes de usabilidade foram realizados em **01/12/2025**, no campus do **INTELI**, seguindo o formato de testes de guerrilha. Os participantes eram alunos do próprio INTELI, já familiarizados com tecnologias de IoT, mas **sem conhecimento prévio sobre o projeto desenvolvido com a Renault** ou sobre os fluxos operacionais esperados.
+
+Os testes foram conduzidos individualmente, com duração aproximada de 8 minutos por participante e divididos em quatro etapas reais executadas durante o uso do protótipo:
+
+1. **Conexão ao protótipo via Bluetooth e identificação da pista exibida no display ao ligar o ESP32.**
+2. **Reset da corrida utilizando o painel do Ubidots.**
+3. **Análise dos dados em tempo real diretamente no display do protótipo.**
+4. **Análise dos dados registrados na plataforma Ubidots.**
+
+Foram utilizados o protótipo físico (ESP32 + display I2C), módulo BLE, fluxo MQTT e painel de visualização no Ubidots.
+
+---
+
+#### **Problemas Detectados e Resultados Obtidos**
+
+##### **1. Etapa 1 — Conexão BLE e identificação da pista no display**
+
+Apesar da familiaridade dos usuários com IoT, vários tiveram dificuldades relacionadas ao fluxo inicial:
+
+- Dúvida sobre **quando** conectar ao dispositivo BLE.
+- Falta de clareza sobre **se a conexão havia sido bem-sucedida**.
+- Dificuldade em interpretar as primeiras informações exibidas no display.
+- Processo descrito como “pouco intuitivo” por alguns participantes.
+
+Isso indica necessidade de maior clareza nas mensagens do display e feedback explícito de conexão.
+
+---
+
+##### **2. Etapa 2 — Reset da corrida no Ubidots**
+
+Nesta etapa, o desempenho foi **consistentemente positivo**:
+
+- Todos os usuários acessaram o painel do Ubidots sem dificuldade.
+- A variável de reset foi rapidamente identificada.
+- O botão foi acionado corretamente por todos.
+
+Os resultados mostram que o dashboard do Ubidots, para esta ação específica, está suficientemente claro e utilizável.
+
+---
+
+##### **3. Etapa 3 — Análise dos dados em tempo real no display**
+
+Os usuários conseguiram observar corretamente a mudança dos valores ao movimentar o protótipo.
+
+Principais observações:
+
+- Todos identificaram a variação de aceleração e vibração.
+- Alguns tiveram dificuldade em diferenciar valores altos e baixos.
+- O display cumpriu o propósito, mas sua limitação textual exige mensagens mais didáticas.
+
+---
+
+##### **4. Etapa 4 — Análise dos dados no Ubidots**
+
+Nesta etapa, os participantes:
+
+- Conseguiram interpretar os dados apresentados.
+- Identificaram corretamente quais valores correspondiam à vibração e aceleração.
+- Demonstraram boa compreensão da relação entre movimento e valores exibidos.
+
+O painel do Ubidots apresentou boa usabilidade, mas ainda pode ser otimizado com legendas e categorização mais clara.
+
+---
+
+#### **Próximos Passos**
+
+Com base nos problemas encontrados, recomenda-se:
+
+##### **1. Melhorar mensagens exibidas no display**
+Mesmo limitado, o display pode ser mais explícito:
+- “BLE CONECTADO”
+- “AGUARDANDO CONEXÃO…”
+- “PISTA ATIVA: X”
+
+##### **2. Tornar o fluxo Bluetooth mais claro e guiado**
+- Indicar sucesso ou falha da conexão por texto no display.
+- Criar instruções rápidas ou um mini-guia acessível via QR code.
+
+##### **3. Otimizar o dashboard no Ubidots**
+- Padronizar nomes de variáveis.
+- Adicionar legendas explicativas.
+- Destacar o estado atual da pista.
+
+##### **4. Realizar nova rodada de testes**
+Agora com melhorias aplicadas, testar:
+- Usuários totalmente leigos em IoT.
+- Situações mais próximas do uso real planejado pela Renault.
+
+Essas ações permitirão validar a experiência de forma mais ampla e garantir um fluxo intuitivo mesmo para usuários sem contexto técnico prévio.
+
+---
+
+
 ## <a name="c4"></a>4. Conclusões e Recomendações
 
 _Escreva, de forma resumida, sobre os principais resultados do seu projeto e faça recomendações formais ao seu parceiro de projeto em relação ao uso dessa solução. Você pode aproveitar este espaço para comentar sobre possíveis materiais extras._
