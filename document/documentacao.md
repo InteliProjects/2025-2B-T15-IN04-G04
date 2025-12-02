@@ -867,6 +867,7 @@ Descreva a arquitetura usando um diagrama de blocos similar à visão anterior, 
   <br>
   <sub>Figura X - Fonte: Material produzido pelos autores (2024)  (2025).</sub>
 </div>
+
 #### 3.3.4.1. Tecnologias Utilizadas
 
 | **Tecnologia** | **Funções Principais** | **Detalhes Técnicos** |
