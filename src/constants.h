@@ -14,7 +14,13 @@
 
 // Entradas
 #define PIN_PIEZO 36       // VP (Sensor de Vibração)
-#define PIN_BOTAO_RESET 14 // Botão Físico
+#define PIN_BOTAO_RESET 14 // Botão Físico (toggle de gravação SD)
+
+// SD Card (SPI)
+#define SD_CS_PIN 5        // Chip Select
+#define SD_MOSI_PIN 23     // Master Out Slave In
+#define SD_MISO_PIN 19     // Master In Slave Out
+#define SD_SCK_PIN 18      // Serial Clock
 
 // Saídas (LEDs)
 #define PIN_LED_VERDE_1 26
@@ -117,5 +123,11 @@ const unsigned long TRACK_SELECT_DELAY_MS = 200;
 // Piezo
 #define VALOR_PIEZO_DESCONECTADO -2 // valor mínimo considerado conectado
 #define VALOR_PIEZO_ERRO_TOTAL -999 // erro total na leitura do piezo
+
+/* ==========================================================================
+   11. CONFIGURAÇÃO DO CARTÃO SD (DATA LOGGER)
+   ========================================================================== */
+#define SD_LOG_FILE "/dados_sensores.txt"
+const unsigned long SD_WRITE_INTERVAL_MS = 1000; // Salvar dados a cada 1 segundo
 
 #endif // CONSTANTS_H
