@@ -834,26 +834,125 @@ _Vídeo de explicação sobre a arquitetura da solução: https://youtu.be/Bwv5R
 
 &emsp; Dessa forma, a arquitetura implementada garante aderência total aos requisitos funcionais e não funcionais, oferecendo um sistema modular, resiliente e compatível com o cenário automotivo proposto. Cada decisão técnica desde o uso do barramento I2C até a escolha do protocolo MQTT foi tomada para assegurar desempenho, rastreabilidade e escalabilidade, permitindo que o sistema evolua de forma segura nas próximas fases do projeto.
 
-### 3.3.4. Arquitetura do Protótipo(sprint 4)
+### 3.3.4. Arquitetura do Protótipo (sprint 4)
 
-_Vídeo de explicação sobre a arquitetura do protótipo físico: (coloque aqui o link do vídeo)_
+(Insira aqui o link do vídeo explicando a arquitetura do protótipo físico.)
 
-\_Descreva as tecnologias utilizadas de forma detalhada (visão de tecnologia).
+&emsp;O protótipo físico desenvolvido para a Sprint 4 integra sensores, conectividade sem fio e dashboard no browser, formando um sistema completo capaz de coletar sinais de aceleração e vibração durante testes automotivos. Ele é montado sobre um microcontrolador ESP32, responsável pelo processamento local, controle de hardware e transmissão de dados à nuvem via MQTT.
+&emsp;A arquitetura também inclui uma etapa inicial de configuração via Bluetooth Low Energy (BLE), utilizada para registrar o tipo de pista antes do início do teste.
 
-Descreva a arquitetura usando um diagrama de blocos similar à visão anterior, porém especificando as tecnologias utilizadas. O diagrama de arquitetura deve:\_
+<div align="center">
+  <img src="../assets/diagrama_prototipo.png" alt="Diagrama do Protótipo" />
+  <br>
+  <sub>Figura X - Fonte: Material produzido pelos autores (2024)  (2025).</sub>
+</div>
 
-- _Mostrar microcontroladores, incluindo descrições de sua função no sistema (por exemplo: "Irá processar o sinal dos sensores a cada X minutos")_
-- _Mostrar sensores, incluindo descrição de função e especificações técnicas do tipo de informação que será coletada_
-- _Mostrar apresentadores de informação (displays), incluindo descrição de que tipo de informação será apresentada (por exemplo, "Mostrar temperatura dos sensores")_
-- _Mostrar atuadores, caso existam na solução, incluindo descrições do que irão acionar (por exemplo, "Ligar motor de irrigação durante x minutos")_
-- _Mostrar o broker MQTT e o dashboard que é a interface do usuário_
-- _Mostrar ligações entre os elementos (com fio ou sem fio) – incluindo conexões com sensores e atuadores, conexão com WiFi, entre outros._
-  _Faça uma tabela dos possíveis componentes utilizados. Todos os componentes devem estar presentes na arquitetura._
+#### 3.3.4.1. Tecnologias Utilizadas
 
-| **Componente**             | **Descrição**                                                                                                                                                               | **Tipo**              |
-| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------- |
-| E.g. ESP32 WROOM 32 Devkit | E.g. Trata-se de um microcontrolador amplamente usado na indústria e em projetos educacionais, que possui interfaces mais amigáveis para conexão de componentes diversos... | E.g. Microcontrolador |
-| E.g. sensor XPTO           | E.g. Este sensor mede o sinal de XYZ em unidades q/s, e possui tolerância de abcd...                                                                                        | E.g. Sensor           |
+| Tecnologia | Funções Principais | Detalhes Técnicos |
+|-----------|--------------------|-------------------|
+| **ESP32 DevKit** | Processamento; controle de sensores/atuadores; Wi-Fi/BLE; MQTT | Loop ~50 ms; envio a cada ~500 ms; dual-core; ADC 12 bits; I²C/SPI/GPIO |
+| **MPU6050 (I²C)** | Aceleração (X, Y, Z); vibração estrutural | Biblioteca Adafruit |
+| **Sensor Piezoelétrico (ADC)** | Captura vibração mecânica | Filtragem por média móvel |
+| **LEDs Indicadores** | Mostram severidade do terreno | GPIO; thresholds configuráveis |
+| **LCD 16×2 (I²C)** | Exibe aceleração, vibração, pista e status | Atualização contínua |
+| **Wi-Fi 2.4 GHz + MQTT** | Telemetria e comandos | Reconexão automática; JSON |
+| **Bluetooth Low Energy (BLE)** | Seleção inicial da pista | Necessário para liberar coleta |
+| **Módulo microSD (SPI)** | Registro local das leituras | FAT32; arquivo por sessão |
+| **Watchdog de Conectividade** | Reconexões automáticas | Não bloqueia o loop |
+| **Alimentação USB 5V** | Alimentação principal do protótipo | Substitui o uso de pilhas |por botão dedicado |
+
+#### 3.3.4.2. Arquitetura Física do Protótipo
+
+&emsp;A arquitetura física consiste na integração direta do ESP32 com os sensores, atuadores e subsistemas de exibição e comunicação. Todos os elementos físicos são conectados diretamente ao microcontrolador.
+
+```mermaid
+graph TD
+    ESP32["ESP32 (Microcontrolador)"]
+    MPU["MPU6050 (Acelerômetro – I2C)"]
+    PIEZO["Sensor Piezoelétrico (ADC)"]
+    LCD["LCD 16x2 (I2C)"]
+    LEDS["LEDs Indicadores (GPIO)"]
+    BLE["Bluetooth Low Energy"]
+    WIFI["Wi-Fi 2.4 GHz"]
+    MQTT["Broker MQTT (Ubidots)"]
+    SD["Módulo microSD (SPI)"]
+    RESET["Botão de Reset (GPIO)"]
+    USB["Alimentação USB 5V"]
+
+    MPU -->|I2C| ESP32
+    PIEZO -->|ADC| ESP32
+    LCD -->|I2C| ESP32
+    LEDS -->|GPIO| ESP32
+    RESET -->|GPIO| ESP32
+    SD -->|SPI| ESP32
+    USB -->|5V| ESP32
+
+    BLE --> ESP32
+    WIFI --> ESP32
+    ESP32 -->|JSON| MQTT
+  
+```
+#### 3.3.4.3. Arquitetura Lógica e Fluxo de Dados
+
+### Etapas do Fluxo
+
+#### 1. Configuração (BLE)
+- O dispositivo inicia aguardando a seleção da pista via BLE.  
+- Apenas após essa seleção o loop de coleta é liberado.
+
+#### 2. Coleta
+- **MPU6050:** fornece vetores de aceleração (X, Y, Z).  
+- **Sensor Piezoelétrico:** fornece leitura analógica proporcional à vibração.
+
+#### 3. Processamento
+- Aplicação de **média móvel**.  
+- Cálculo de **magnitude da aceleração**.  
+- **Classificação de vibração** baseada em thresholds.  
+- Detecção de **eventos de impacto**.
+
+#### 4. Apresentação Local
+- LEDs indicam o nível de severidade da vibração.  
+- LCD exibe aceleração, vibração, pista selecionada e estados do sistema.
+
+#### 5. Armazenamento
+- Botão físico aciona o início e fim da gravação de dados no microSD.  
+- Cada sessão gera um arquivo separado.
+
+#### 6. Transmissão MQTT
+- Publicação de pacotes JSON a cada **~500 ms**.  
+- Envio imediato de eventos quando necessário (ex.: impacto).
+
+#### 7. Conectividade
+- Watchdog garante tentativa contínua de reconexão Wi-Fi e MQTT.  
+- O sistema continua operando localmente mesmo sem conexão.
+
+#### 8. Back-end (Ubidots)
+- Armazenamento das séries temporais recebidas via MQTT.  
+- Dashboards permitem visualização e análise dos dados.
+
+---
+
+## 3.3.4.4 Tabela dos Componentes do Protótipo
+
+| Componente | Descrição | Tipo |
+|-----------|-----------|------|
+| **ESP32 DevKit** | Processamento central; controle de sensores e atuadores; envio via MQTT | Microcontrolador |
+| **MPU6050** | Sensor triaxial de aceleração | Sensor |
+| **Sensor Piezoelétrico** | Captura vibração mecânica | Sensor |
+| **LCD 16×2** | Exibição de métricas e status | Display |
+| **LEDs (3 cores)** | Indicadores de severidade | Atuadores |
+| **Botão de Gravação** | Inicia/finaliza a gravação no microSD | Interface física |
+| **Botão de Reset** | Reinicializa o sistema | Interface física |
+| **Módulo microSD** | Armazenamento local das leituras | Armazenamento |
+| **BLE interno** | Seleção inicial da pista | Conectividade |
+| **Wi-Fi 2.4 GHz** | Telemetria MQTT em tempo real | Conectividade |
+| **Cliente MQTT** | Publicação e assinatura de tópicos | Software |
+| **Watchdog** | Garante reconexão Wi-Fi/MQTT | Software |
+| **Broker MQTT** | Recepção e armazenamento dos dados publicados | Nuvem |
+| **Dashboards Ubidots** | Visualização e análise dos dados | Nuvem |
+| **Alimentação USB 5V** | Fonte estável de alimentação do protótipo | Alimentação |
+
 
 ### 3.3.5. Arquitetura Refinada da Solução (sprint 5)
 
@@ -1133,9 +1232,9 @@ Envia um publish no tópico `/v1.6/devices/esp32-reniot` com o conteúdo:
 #### Protótipo → Broker MQTT
 Ao tentar realizar o publish no Ubidots, ocorre falha devido a um dos fatores:
 
-- Broker MQTT indisponível  
-- Timeout  
-- Conexão recusada  
+- Broker MQTT indisponível
+- Timeout
+- Conexão recusada
 
 ### Resultado Final
 - Não foi possível enviar os dados ao broker.
