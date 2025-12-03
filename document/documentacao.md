@@ -834,27 +834,6 @@ _Vídeo de explicação sobre a arquitetura da solução: https://youtu.be/Bwv5R
 
 &emsp; Dessa forma, a arquitetura implementada garante aderência total aos requisitos funcionais e não funcionais, oferecendo um sistema modular, resiliente e compatível com o cenário automotivo proposto. Cada decisão técnica desde o uso do barramento I2C até a escolha do protocolo MQTT foi tomada para assegurar desempenho, rastreabilidade e escalabilidade, permitindo que o sistema evolua de forma segura nas próximas fases do projeto.
 
-### 3.3.4. Arquitetura do Protótipo(sprint 4)
-
-_Vídeo de explicação sobre a arquitetura do protótipo físico: (coloque aqui o link do vídeo)_
-
-\_Descreva as tecnologias utilizadas de forma detalhada (visão de tecnologia).
-
-Descreva a arquitetura usando um diagrama de blocos similar à visão anterior, porém especificando as tecnologias utilizadas. O diagrama de arquitetura deve:\_
-
-- _Mostrar microcontroladores, incluindo descrições de sua função no sistema (por exemplo: "Irá processar o sinal dos sensores a cada X minutos")_
-- _Mostrar sensores, incluindo descrição de função e especificações técnicas do tipo de informação que será coletada_
-- _Mostrar apresentadores de informação (displays), incluindo descrição de que tipo de informação será apresentada (por exemplo, "Mostrar temperatura dos sensores")_
-- _Mostrar atuadores, caso existam na solução, incluindo descrições do que irão acionar (por exemplo, "Ligar motor de irrigação durante x minutos")_
-- _Mostrar o broker MQTT e o dashboard que é a interface do usuário_
-- _Mostrar ligações entre os elementos (com fio ou sem fio) – incluindo conexões com sensores e atuadores, conexão com WiFi, entre outros._
-  _Faça uma tabela dos possíveis componentes utilizados. Todos os componentes devem estar presentes na arquitetura._
-
-| **Componente**             | **Descrição**                                                                                                                                                               | **Tipo**              |
-| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------- |
-| E.g. ESP32 WROOM 32 Devkit | E.g. Trata-se de um microcontrolador amplamente usado na indústria e em projetos educacionais, que possui interfaces mais amigáveis para conexão de componentes diversos... | E.g. Microcontrolador |
-| E.g. sensor XPTO           | E.g. Este sensor mede o sinal de XYZ em unidades q/s, e possui tolerância de abcd...                                                                                        | E.g. Sensor           |
-
 ### 3.3.4. Arquitetura do Protótipo (sprint 4)
 
 (Insira aqui o link do vídeo explicando a arquitetura do protótipo físico.)
