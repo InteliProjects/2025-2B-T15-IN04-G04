@@ -849,85 +849,109 @@ _Vídeo de explicação sobre a arquitetura da solução: https://youtu.be/Bwv5R
 
 #### 3.3.4.1. Tecnologias Utilizadas
 
-| **Tecnologia** | **Funções Principais** | **Detalhes Técnicos** |
-|----------------|------------------------|------------------------|
-| **ESP32 DevKit** | Processamento central; controle de LEDs, LCD; Wi-Fi + BLE; envio MQTT; watchdog de conectividade | Aferição a cada ~50 ms; envio a cada ~500 ms; microcontrolador dual-core com ADC, I2C, BLE e Wi-Fi integrados |
-| **MPU6050 – Acelerômetro (I2C)** | Medição da aceleração (X, Y, Z); detecção de impacto e vibração estrutural | Barramento I2C; uso da biblioteca Adafruit MPU6050 |
-| **Sensor Piezoelétrico (ADC)** | Medição de vibração mecânica; classificação automática | Ligado ao ADC de 12 bits; filtragem por média móvel |
-| **LEDs Indicadores (3 cores)** | Indicação visual de severidade; feedback imediato ao piloto | Controle via GPIO; lógica baseada em thresholds |
-| **Display LCD 16x2 (I2C)** | Exibe aceleração, vibração, erros, pista e status | Atualização contínua sincronizada ao loop do sistema |
-| **Wi-Fi 2.4 GHz + MQTT** | Comunicação com Ubidots; telemetria e comandos | Reconexão automática; envio de JSON com dados completos |
-| **Bluetooth Low Energy (BLE)** | Seleção inicial da pista; desbloqueia início do teste | Sistema aguarda seleção antes de iniciar leituras |
-|**Módulo microSD (SPI)** | Registro local das leituras de vibração e aceleração; geração automática de arquivos por teste | Conexão via barramento SPI; compatível com cartões maiores, mas filesystem FAT32 do ESP32 reconhece até 4 GB; gravação acionada por botão dedicado |
+| Tecnologia | Funções Principais | Detalhes Técnicos |
+|-----------|--------------------|-------------------|
+| **ESP32 DevKit** | Processamento; controle de sensores/atuadores; Wi-Fi/BLE; MQTT | Loop ~50 ms; envio a cada ~500 ms; dual-core; ADC 12 bits; I²C/SPI/GPIO |
+| **MPU6050 (I²C)** | Aceleração (X, Y, Z); vibração estrutural | Biblioteca Adafruit |
+| **Sensor Piezoelétrico (ADC)** | Captura vibração mecânica | Filtragem por média móvel |
+| **LEDs Indicadores** | Mostram severidade do terreno | GPIO; thresholds configuráveis |
+| **LCD 16×2 (I²C)** | Exibe aceleração, vibração, pista e status | Atualização contínua |
+| **Wi-Fi 2.4 GHz + MQTT** | Telemetria e comandos | Reconexão automática; JSON |
+| **Bluetooth Low Energy (BLE)** | Seleção inicial da pista | Necessário para liberar coleta |
+| **Módulo microSD (SPI)** | Registro local das leituras | FAT32; arquivo por sessão |
+| **Watchdog de Conectividade** | Reconexões automáticas | Não bloqueia o loop |
+| **Alimentação USB 5V** | Alimentação principal do protótipo | Substitui o uso de pilhas |por botão dedicado |
+
 #### 3.3.4.2. Arquitetura Física do Protótipo
 
 &emsp;A arquitetura física consiste na integração direta do ESP32 com os sensores, atuadores e subsistemas de exibição e comunicação. Todos os elementos físicos são conectados diretamente ao microcontrolador.
 
 ```mermaid
 graph TD
-    %% ===== ESTILO DARK MODE =====
-    classDef node fill:#0d1117,stroke:#30363d,stroke-width:1px,color:#ffffff,border-radius:6px;
+    ESP32["ESP32 (Microcontrolador)"]
+    MPU["MPU6050 (Acelerômetro – I2C)"]
+    PIEZO["Sensor Piezoelétrico (ADC)"]
+    LCD["LCD 16x2 (I2C)"]
+    LEDS["LEDs Indicadores (GPIO)"]
+    BLE["Bluetooth Low Energy"]
+    WIFI["Wi-Fi 2.4 GHz"]
+    MQTT["Broker MQTT (Ubidots)"]
+    SD["Módulo microSD (SPI)"]
+    RESET["Botão de Reset (GPIO)"]
+    USB["Alimentação USB 5V"]
 
-    %% ===== NÓS PRINCIPAIS =====
-    ESP32["ESP32<br>(Microcontrolador)"]:::node
-    MPU["MPU6050<br>(Acelerômetro – I2C)"]:::node
-    PIEZO["Sensor Piezoelétrico<br>(Entrada ADC)"]:::node
-    LCD["LCD 16x2<br>(I2C)"]:::node
-    LEDS["LEDs Indicadores<br>(GPIO)"]:::node
-    BLE["Bluetooth Low Energy<br>(Integrado)"]:::node
-    WIFI["Wi-Fi 2.4 GHz<br>(Integrado)"]:::node
-    MQTT["Broker MQTT<br>(Ubidots)"]:::node
-    SD["Módulo microSD<br>(SPI – até 4GB acessível)"]:::node
-    RESET["Botão de Reset<br>(GPIO)"]:::node
-    BATERIA["Porta-pilhas AAA<br>(Alimentação 3–4.5V)"]:::node
-
-    %% ===== CONEXÕES =====
     MPU -->|I2C| ESP32
     PIEZO -->|ADC| ESP32
     LCD -->|I2C| ESP32
     LEDS -->|GPIO| ESP32
     RESET -->|GPIO| ESP32
     SD -->|SPI| ESP32
-    BATERIA -->|Alimentação| ESP32
+    USB -->|5V| ESP32
 
-    BLE -->|Seleção da pista| ESP32
-    WIFI -->|Conectividade| ESP32
-    ESP32 -->|Publicação JSON| MQTT
+    BLE --> ESP32
+    WIFI --> ESP32
+    ESP32 -->|JSON| MQTT
   
 ```
 #### 3.3.4.3. Arquitetura Lógica e Fluxo de Dados
 
-##### **Etapas do Fluxo**
-- **Coleta:** MPU6050 e Piezo alimentam o ESP32.
-- **Processamento:** média móvel, classificação de vibração, detecção de erros.
-- **Apresentação:** LCD e LEDs exibem níveis e status.
-- **Conectividade:** Watchdog → reconexão Wi-Fi/MQTT sem bloquear o loop.
-- **Transmissão:** dados publicados no broker MQTT.
-- **Back-end Ubidots:** organiza, armazena e exibe dashboards.
+### Etapas do Fluxo
 
+#### 1. Configuração (BLE)
+- O dispositivo inicia aguardando a seleção da pista via BLE.  
+- Apenas após essa seleção o loop de coleta é liberado.
 
-#### 3.3.4.4. Tabela dos Componentes do Protótipo
+#### 2. Coleta
+- **MPU6050:** fornece vetores de aceleração (X, Y, Z).  
+- **Sensor Piezoelétrico:** fornece leitura analógica proporcional à vibração.
 
-| **Componente** | **Descrição** | **Tipo** |
-|----------------|---------------|----------|
-| **ESP32 DevKit (WROOM-32)** | Microcontrolador principal com Wi-Fi, BLE, ADC de 12 bits, barramento I2C, SPI e diversos GPIOs. Responsável pelo processamento dos sensores, controle do display, LEDs, gravação no microSD e envio MQTT. | Microcontrolador |
-| **MPU6050 – Acelerômetro Triaxial** | Sensor MEMS (I2C) que mede aceleração nos eixos X, Y e Z. Permite identificar vibração estrutural, impactos e comportamento dinâmico do veículo. | Sensor |
-| **Sensor Piezoelétrico** | Captura vibração mecânica. Conectado ao ADC do ESP32, fornece leitura analógica proporcional à intensidade da vibração. | Sensor |
-| **LCD 16×2 (I2C)** | Display para exibir valores de vibração, aceleração, pista selecionada e estados do sistema. | Display |
-| **LEDs Indicadores** | LEDs verde/amarelo/vermelho usados para indicar níveis de vibração segundo thresholds configurados. | Atuador |
-| **Botão de Gravação** | Entrada digital para iniciar e finalizar a gravação de dados no microSD. | Interface Física |
-| **Botão de Reset** | Entrada física conectada ao pino EN/RST do ESP32. Permite reiniciar o sistema manualmente. | Interface Física |
-| **Módulo microSD (SPI)** | Módulo de armazenamento externo conectado via SPI. Suporta cartões ≥64 GB, mas o ESP32 acessa apenas até **4 GB** devido ao FAT32. | Armazenamento |
-| **BLE (Interno ao ESP32)** | Comunicação BLE usada para seleção inicial da pista antes da coleta. | Conectividade |
-| **Wi-Fi 2.4 GHz (Interno ao ESP32)** | Telemetria MQTT em tempo real; reconexão automática via watchdog. | Conectividade |
-| **Cliente MQTT** | Software interno para publicação de dados (JSON) e recepção de comandos, incluindo reset. | Software |
-| **Watchdog de Conectividade** | Mecanismo que monitora Wi-Fi/MQTT e executa reconexões ou resets automáticos. | Software |
-| **Broker MQTT (Ubidots/EMQX)** | Serviço de nuvem responsável por receber e armazenar os dados publicados pelo ESP32. | Nuvem |
-| **Base de Dados Ubidots** | Armazena séries temporais de vibração, aceleração e metadados de cada sessão de teste. | Nuvem |
-| **Dashboard Ubidots** | Interface web para visualização e análise dos dados coletados. | Software Web |
-| **Porta-pilhas AAA + Pilhas** | Alimentação autônoma do sistema, sem depender do veículo. | Alimentação |
-| **Fita Dupla Face Automotiva** | Fixação do sensor no veículo com boa transmissão de vibração. | Instalação |
-| **Álcool Isopropílico + Pano** | Limpeza e preparação da superfície de instalação do sensor. | Acessório |
+#### 3. Processamento
+- Aplicação de **média móvel**.  
+- Cálculo de **magnitude da aceleração**.  
+- **Classificação de vibração** baseada em thresholds.  
+- Detecção de **eventos de impacto**.
+
+#### 4. Apresentação Local
+- LEDs indicam o nível de severidade da vibração.  
+- LCD exibe aceleração, vibração, pista selecionada e estados do sistema.
+
+#### 5. Armazenamento
+- Botão físico aciona o início e fim da gravação de dados no microSD.  
+- Cada sessão gera um arquivo separado.
+
+#### 6. Transmissão MQTT
+- Publicação de pacotes JSON a cada **~500 ms**.  
+- Envio imediato de eventos quando necessário (ex.: impacto).
+
+#### 7. Conectividade
+- Watchdog garante tentativa contínua de reconexão Wi-Fi e MQTT.  
+- O sistema continua operando localmente mesmo sem conexão.
+
+#### 8. Back-end (Ubidots)
+- Armazenamento das séries temporais recebidas via MQTT.  
+- Dashboards permitem visualização e análise dos dados.
+
+---
+
+## 3.3.4.4 Tabela dos Componentes do Protótipo
+
+| Componente | Descrição | Tipo |
+|-----------|-----------|------|
+| **ESP32 DevKit** | Processamento central; controle de sensores e atuadores; envio via MQTT | Microcontrolador |
+| **MPU6050** | Sensor triaxial de aceleração | Sensor |
+| **Sensor Piezoelétrico** | Captura vibração mecânica | Sensor |
+| **LCD 16×2** | Exibição de métricas e status | Display |
+| **LEDs (3 cores)** | Indicadores de severidade | Atuadores |
+| **Botão de Gravação** | Inicia/finaliza a gravação no microSD | Interface física |
+| **Botão de Reset** | Reinicializa o sistema | Interface física |
+| **Módulo microSD** | Armazenamento local das leituras | Armazenamento |
+| **BLE interno** | Seleção inicial da pista | Conectividade |
+| **Wi-Fi 2.4 GHz** | Telemetria MQTT em tempo real | Conectividade |
+| **Cliente MQTT** | Publicação e assinatura de tópicos | Software |
+| **Watchdog** | Garante reconexão Wi-Fi/MQTT | Software |
+| **Broker MQTT** | Recepção e armazenamento dos dados publicados | Nuvem |
+| **Dashboards Ubidots** | Visualização e análise dos dados | Nuvem |
+| **Alimentação USB 5V** | Fonte estável de alimentação do protótipo | Alimentação |
 
 
 ### 3.3.5. Arquitetura Refinada da Solução (sprint 5)
