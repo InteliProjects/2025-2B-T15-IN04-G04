@@ -879,34 +879,42 @@ Descreva a arquitetura usando um diagrama de blocos similar à visão anterior, 
 | **Display LCD 16x2 (I2C)** | Exibe aceleração, vibração, erros, pista e status | Atualização contínua sincronizada ao loop do sistema |
 | **Wi-Fi 2.4 GHz + MQTT** | Comunicação com Ubidots; telemetria e comandos | Reconexão automática; envio de JSON com dados completos |
 | **Bluetooth Low Energy (BLE)** | Seleção inicial da pista; desbloqueia início do teste | Sistema aguarda seleção antes de iniciar leituras |
-
+|**Módulo microSD (SPI)** | Registro local das leituras de vibração e aceleração; geração automática de arquivos por teste | Conexão via barramento SPI; compatível com cartões maiores, mas filesystem FAT32 do ESP32 reconhece até 4 GB; gravação acionada por botão dedicado |
 #### 3.3.4.2. Arquitetura Física do Protótipo
 
 &emsp;A arquitetura física consiste na integração direta do ESP32 com os sensores, atuadores e subsistemas de exibição e comunicação. Todos os elementos físicos são conectados diretamente ao microcontrolador.
 
 ```mermaid
 graph TD
-    %% ===== ESTILO DARK MODE (GitHub) =====
+    %% ===== ESTILO DARK MODE =====
     classDef node fill:#0d1117,stroke:#30363d,stroke-width:1px,color:#ffffff,border-radius:6px;
 
     %% ===== NÓS PRINCIPAIS =====
     ESP32["ESP32<br>(Microcontrolador)"]:::node
-    MPU["MPU6050<br>(I2C)"]:::node
-    PIEZO["Sensor Piezoelétrico<br>(ADC)"]:::node
+    MPU["MPU6050<br>(Acelerômetro – I2C)"]:::node
+    PIEZO["Sensor Piezoelétrico<br>(Entrada ADC)"]:::node
     LCD["LCD 16x2<br>(I2C)"]:::node
     LEDS["LEDs Indicadores<br>(GPIO)"]:::node
-    BLE["BLE Interno<br>(ESP32)"]:::node
-    WIFI["Wi-Fi Interno<br>(ESP32)"]:::node
-    MQTT["MQTT + Watchdog"]:::node
+    BLE["Bluetooth Low Energy<br>(Integrado)"]:::node
+    WIFI["Wi-Fi 2.4 GHz<br>(Integrado)"]:::node
+    MQTT["Broker MQTT<br>(Ubidots)"]:::node
+    SD["Módulo microSD<br>(SPI – até 4GB acessível)"]:::node
+    RESET["Botão de Reset<br>(GPIO)"]:::node
+    BATERIA["Porta-pilhas AAA<br>(Alimentação 3–4.5V)"]:::node
 
-    %% ===== RELAÇÕES TÉCNICAS =====
+    %% ===== CONEXÕES =====
     MPU -->|I2C| ESP32
     PIEZO -->|ADC| ESP32
     LCD -->|I2C| ESP32
     LEDS -->|GPIO| ESP32
-    BLE -->|Configuração de pista| ESP32
+    RESET -->|GPIO| ESP32
+    SD -->|SPI| ESP32
+    BATERIA -->|Alimentação| ESP32
+
+    BLE -->|Seleção da pista| ESP32
     WIFI -->|Conectividade| ESP32
-    ESP32 -->|Publicação| MQTT
+    ESP32 -->|Publicação JSON| MQTT
+  
 ```
 #### 3.3.4.3. Arquitetura Lógica e Fluxo de Dados
 
@@ -922,24 +930,25 @@ graph TD
 #### 3.3.4.4. Tabela dos Componentes do Protótipo
 
 | **Componente** | **Descrição** | **Tipo** |
-|----------------|----------------|----------|
-| **ESP32 DevKit (WROOM-32)** | Trata-se de um microcontrolador de alta integração, amplamente utilizado em projetos industriais e educacionais. Possui conectividade Wi-Fi e Bluetooth BLE embarcadas, ADC de 12 bits, barramento I2C e diversos GPIOs. É responsável por processar os sinais dos sensores, controlar LEDs e o display LCD, manter a conectividade com a nuvem e transmitir dados via protocolo MQTT. | Microcontrolador |
-| **MPU6050 – Acelerômetro Triaxial** | Sensor MEMS capaz de medir aceleração nos três eixos (X, Y e Z). Opera via barramento I2C e fornece dados essenciais para a detecção de vibração e impacto. É utilizado para identificar irregularidades na pista e comportamentos dinâmicos do veículo. | Sensor |
-| **Sensor Piezoelétrico** | Componente sensível a vibrações mecânicas. Produz um sinal analógico proporcional à intensidade da vibração, que é lido pelo conversor ADC do ESP32. Permite detectar batidas, oscilações e padrões de Squeak & Rattle. | Sensor |
-| **LCD 16x2 com Interface I2C** | Display alfanumérico composto por 16 colunas e 2 linhas, com módulo controlador PCF8574. É utilizado para apresentar informações em tempo real, como valores de aceleração, vibração, pista selecionada e estados de erro do sistema. | Display |
-| **LEDs Verde / Amarelo / Vermelho** | LEDs de alto brilho utilizados como indicadores visuais de severidade. Funcionam como feedback instantâneo para o piloto, sinalizando se a vibração atual está baixa, moderada ou crítica. | Atuador |
-| **Botão de Reset** | Interruptor mecânico momentâneo conectado ao microcontrolador. Permite reiniciar manualmente todo o sistema em caso de falhas ou quando necessário reiniciar o teste. | Entrada |
-| **Módulo BLE (interno ao ESP32)** | Implementação de Bluetooth Low Energy utilizada para a seleção inicial do tipo de pista antes da coleta de dados. Garante que a sessão seja rastreável e que o piloto configure corretamente o perfil do teste. | Conectividade |
-| **Interface Wi-Fi 2.4 GHz (interno ao ESP32)** | Conexão sem fio utilizada para envio de telemetria em tempo real à nuvem. Inclui reconexão automática via watchdog, garantindo operação contínua mesmo em condições adversas. | Conectividade |
-| **Cliente MQTT (software interno)** | Rotina de publicação de dados estruturados em JSON (aceleração, vibração e pista). Atua também na recepção de comandos remotos, como reset. | Software |
-| **Watchdog de Conectividade** | Mecanismo de software responsável por monitorar permanentemente o estado da conexão Wi-Fi e MQTT. Reinicia módulos e executa reconexões automáticas quando necessário. | Software |
-| **Broker MQTT (Ubidots/EMQX)** | Serviço de nuvem responsável por receber, autenticar e armazenar as mensagens publicadas pelo ESP32. Permite integração com dashboards e APIs da plataforma. | Nuvem |
-| **Base de Dados Ubidots** | Armazena séries temporais contendo aceleração, vibração e metadados dos testes. Serve como repositório para análises posteriores. | Nuvem |
-| **Dashboard Ubidots** | Interface web utilizada para visualizar os dados coletados em tempo real e analisar sessões anteriores. Exibe gráficos, indicadores e métricas configuráveis. | Software Web |
-| **Fonte USB 5V** | Fonte de alimentação utilizada para energizar o microcontrolador e todos os componentes periféricos. Garante fornecimento estável para operação contínua. | Alimentação |
-| **Protoboard e Cabos Jumpers** | Conjunto de elementos físicos utilizados para montagem e prototipagem do circuito. Permitem conexões rápidas e reorganização dos componentes. | Infraestrutura |
-| **Resistores de 220–330 Ω** | Utilizados para limitar a corrente dos LEDs, evitando danos ao microcontrolador e aos próprios LEDs. | Componente Passivo |
-
+|----------------|---------------|----------|
+| **ESP32 DevKit (WROOM-32)** | Microcontrolador principal com Wi-Fi, BLE, ADC de 12 bits, barramento I2C, SPI e diversos GPIOs. Responsável pelo processamento dos sensores, controle do display, LEDs, gravação no microSD e envio MQTT. | Microcontrolador |
+| **MPU6050 – Acelerômetro Triaxial** | Sensor MEMS (I2C) que mede aceleração nos eixos X, Y e Z. Permite identificar vibração estrutural, impactos e comportamento dinâmico do veículo. | Sensor |
+| **Sensor Piezoelétrico** | Captura vibração mecânica. Conectado ao ADC do ESP32, fornece leitura analógica proporcional à intensidade da vibração. | Sensor |
+| **LCD 16×2 (I2C)** | Display para exibir valores de vibração, aceleração, pista selecionada e estados do sistema. | Display |
+| **LEDs Indicadores** | LEDs verde/amarelo/vermelho usados para indicar níveis de vibração segundo thresholds configurados. | Atuador |
+| **Botão de Gravação** | Entrada digital para iniciar e finalizar a gravação de dados no microSD. | Interface Física |
+| **Botão de Reset** | Entrada física conectada ao pino EN/RST do ESP32. Permite reiniciar o sistema manualmente. | Interface Física |
+| **Módulo microSD (SPI)** | Módulo de armazenamento externo conectado via SPI. Suporta cartões ≥64 GB, mas o ESP32 acessa apenas até **4 GB** devido ao FAT32. | Armazenamento |
+| **BLE (Interno ao ESP32)** | Comunicação BLE usada para seleção inicial da pista antes da coleta. | Conectividade |
+| **Wi-Fi 2.4 GHz (Interno ao ESP32)** | Telemetria MQTT em tempo real; reconexão automática via watchdog. | Conectividade |
+| **Cliente MQTT** | Software interno para publicação de dados (JSON) e recepção de comandos, incluindo reset. | Software |
+| **Watchdog de Conectividade** | Mecanismo que monitora Wi-Fi/MQTT e executa reconexões ou resets automáticos. | Software |
+| **Broker MQTT (Ubidots/EMQX)** | Serviço de nuvem responsável por receber e armazenar os dados publicados pelo ESP32. | Nuvem |
+| **Base de Dados Ubidots** | Armazena séries temporais de vibração, aceleração e metadados de cada sessão de teste. | Nuvem |
+| **Dashboard Ubidots** | Interface web para visualização e análise dos dados coletados. | Software Web |
+| **Porta-pilhas AAA + Pilhas** | Alimentação autônoma do sistema, sem depender do veículo. | Alimentação |
+| **Fita Dupla Face Automotiva** | Fixação do sensor no veículo com boa transmissão de vibração. | Instalação |
+| **Álcool Isopropílico + Pano** | Limpeza e preparação da superfície de instalação do sensor. | Acessório |
 
 
 ### 3.3.5. Arquitetura Refinada da Solução (sprint 5)
