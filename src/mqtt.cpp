@@ -102,7 +102,6 @@ void callback(char* topic, byte* payload, unsigned int length) {
   if (String(topic) == MQTT_TOPIC_RESET) {
     if (message.indexOf("1") != -1) {
       Serial.println("Comando de reset recebido do Ubidots! Reiniciando...");
-      delay(300);
       ESP.restart();
     }
   }
