@@ -21,6 +21,26 @@ static int estadoWiFi = 0;
 static unsigned long ultimoMillisWiFi = 0;
 static int tentativasConexaoWiFi = 0;
 
+void iniciarWiFi() {
+  Serial.println("Conectando ao WiFi...");
+  WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
+
+  int tentativas = 0;
+  while (WiFi.status() != WL_CONNECTED && tentativas < WIFI_MAX_TENTATIVAS) {
+    delay(WIFI_DELAY_TENTATIVA_MS);
+    Serial.print(".");
+    tentativas++;
+  }
+
+  if (WiFi.status() == WL_CONNECTED) {
+    Serial.println("\nWiFi conectado!");
+    Serial.print("IP: ");
+    Serial.println(WiFi.localIP());
+  } else {
+    Serial.println("\nFalha ao conectar no WiFi!");
+  }
+}
+
 void tentarReconectarWiFi() {
     unsigned long agora = millis();
 
