@@ -9,6 +9,7 @@
 #include "mqtt.h"
 #include "ble_service.h"
 #include "connectivity/connectivity.h"
+#include "sd_logger.h"
 
 /* ============================================================
    OBJETOS GLOBAIS
@@ -26,6 +27,11 @@ GerenciadorLEDs gerenciadorLEDs(
 int leiturasPiezo[PIEZO_NUM_LEITURAS];
 int indiceLeitura = 0;
 int totalLeituras = 0;
+
+// SD Card - controle de gravação
+bool gravandoDados = false;
+unsigned long ultimaGravacaoSD = 0;
+unsigned long contadorGravacao = 0;
 
 /* ============================================================
    FUNÇÃO: Média móvel do Piezo
@@ -81,6 +87,9 @@ void setup() {
   mpu.setAccelerometerRange(MPU6050_RANGE_4_G);
   mpu.setFilterBandwidth(MPU6050_BAND_21_HZ);
 
+  /* ----------- Cartão SD ----------- */
+  sdLoggerSetup();
+
   /* ----------- Watchdog de conectividade ----------- */
   iniciarWatchdogConectividade();
 
@@ -105,7 +114,7 @@ void loop() {
   /* ----------- MQTT KeepAlive ----------- */
   verificarConectividade();
 
-  /* ----------- Botão de Reset ----------- */
+  /* ----------- Botão de Toggle Gravação SD ----------- */
   static unsigned long lastDebounce = 0;
   static int estado = HIGH;
   static int ultimoEstado = HIGH;
@@ -117,8 +126,18 @@ void loop() {
     if (leitura != estado) {
       estado = leitura;
       if (estado == LOW) {
-        LCD(MSG_LCD_REINICIANDO, "", 500);
-        ESP.restart();
+        // Toggle do estado de gravação
+        gravandoDados = !gravandoDados;
+        
+        if (gravandoDados) {
+          LCD("Gravacao ON", "Salvando dados...", 800);
+          Serial.println(">>> INICIANDO GRAVAÇÃO DE DADOS NO SD <<<");
+          contadorGravacao = 0;
+        } else {
+          LCD("Gravacao OFF", "Dados pausados", 800);
+          Serial.println(">>> GRAVAÇÃO DE DADOS PAUSADA <<<");
+          Serial.printf("Total de registros gravados: %lu\n", contadorGravacao);
+        }
       }
     }
   }
@@ -155,6 +174,36 @@ void loop() {
 
   /* ----------- Envio MQTT ----------- */
   enviarDadosMQTT(ax, ay, az, vib, nivel);
+
+  /* ----------- Salvamento no SD Card ----------- */
+  if (gravandoDados && sdLoggerIsInitialized()) {
+    unsigned long agora = millis();
+    
+    if (agora - ultimaGravacaoSD >= SD_WRITE_INTERVAL_MS) {
+      ultimaGravacaoSD = agora;
+      
+      // Obter timestamp (em um sistema real, use RTC)
+      unsigned long tempoDecorrido = millis() / 1000;
+      char data[20];
+      char horario[20];
+      
+      // Formato simples de tempo desde boot
+      unsigned long dias = tempoDecorrido / 86400;
+      unsigned long horas = (tempoDecorrido % 86400) / 3600;
+      unsigned long minutos = (tempoDecorrido % 3600) / 60;
+      unsigned long segundos = tempoDecorrido % 60;
+      
+      snprintf(data, sizeof(data), "%02lu/%02lu", dias, horas);
+      snprintf(horario, sizeof(horario), "%02lu:%02lu:%02lu", horas, minutos, segundos);
+      
+      // Obter tipo de pista
+      String tipoPista = getCurrentTrack().c_str();
+      
+      // Salvar dados
+      sdLoggerWriteData(data, horario, tipoPista.c_str(), ax, vib);
+      contadorGravacao++;
+    }
+  }
 
   delay(MAIN_LOOP_DELAY_MS);
 }

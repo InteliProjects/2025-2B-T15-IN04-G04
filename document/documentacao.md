@@ -834,26 +834,125 @@ _Vídeo de explicação sobre a arquitetura da solução: https://youtu.be/Bwv5R
 
 &emsp; Dessa forma, a arquitetura implementada garante aderência total aos requisitos funcionais e não funcionais, oferecendo um sistema modular, resiliente e compatível com o cenário automotivo proposto. Cada decisão técnica desde o uso do barramento I2C até a escolha do protocolo MQTT foi tomada para assegurar desempenho, rastreabilidade e escalabilidade, permitindo que o sistema evolua de forma segura nas próximas fases do projeto.
 
-### 3.3.4. Arquitetura do Protótipo(sprint 4)
+### 3.3.4. Arquitetura do Protótipo (sprint 4)
 
-_Vídeo de explicação sobre a arquitetura do protótipo físico: (coloque aqui o link do vídeo)_
+(Insira aqui o link do vídeo explicando a arquitetura do protótipo físico.)
 
-\_Descreva as tecnologias utilizadas de forma detalhada (visão de tecnologia).
+&emsp;O protótipo físico desenvolvido para a Sprint 4 integra sensores, conectividade sem fio e dashboard no browser, formando um sistema completo capaz de coletar sinais de aceleração e vibração durante testes automotivos. Ele é montado sobre um microcontrolador ESP32, responsável pelo processamento local, controle de hardware e transmissão de dados à nuvem via MQTT.
+&emsp;A arquitetura também inclui uma etapa inicial de configuração via Bluetooth Low Energy (BLE), utilizada para registrar o tipo de pista antes do início do teste.
 
-Descreva a arquitetura usando um diagrama de blocos similar à visão anterior, porém especificando as tecnologias utilizadas. O diagrama de arquitetura deve:\_
+<div align="center">
+  <img src="../assets/diagrama_prototipo.png" alt="Diagrama do Protótipo" />
+  <br>
+  <sub>Figura X - Fonte: Material produzido pelos autores (2024)  (2025).</sub>
+</div>
 
-- _Mostrar microcontroladores, incluindo descrições de sua função no sistema (por exemplo: "Irá processar o sinal dos sensores a cada X minutos")_
-- _Mostrar sensores, incluindo descrição de função e especificações técnicas do tipo de informação que será coletada_
-- _Mostrar apresentadores de informação (displays), incluindo descrição de que tipo de informação será apresentada (por exemplo, "Mostrar temperatura dos sensores")_
-- _Mostrar atuadores, caso existam na solução, incluindo descrições do que irão acionar (por exemplo, "Ligar motor de irrigação durante x minutos")_
-- _Mostrar o broker MQTT e o dashboard que é a interface do usuário_
-- _Mostrar ligações entre os elementos (com fio ou sem fio) – incluindo conexões com sensores e atuadores, conexão com WiFi, entre outros._
-  _Faça uma tabela dos possíveis componentes utilizados. Todos os componentes devem estar presentes na arquitetura._
+#### 3.3.4.1. Tecnologias Utilizadas
 
-| **Componente**             | **Descrição**                                                                                                                                                               | **Tipo**              |
-| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------- |
-| E.g. ESP32 WROOM 32 Devkit | E.g. Trata-se de um microcontrolador amplamente usado na indústria e em projetos educacionais, que possui interfaces mais amigáveis para conexão de componentes diversos... | E.g. Microcontrolador |
-| E.g. sensor XPTO           | E.g. Este sensor mede o sinal de XYZ em unidades q/s, e possui tolerância de abcd...                                                                                        | E.g. Sensor           |
+| Tecnologia | Funções Principais | Detalhes Técnicos |
+|-----------|--------------------|-------------------|
+| **ESP32 DevKit** | Processamento; controle de sensores/atuadores; Wi-Fi/BLE; MQTT | Loop ~50 ms; envio a cada ~500 ms; dual-core; ADC 12 bits; I²C/SPI/GPIO |
+| **MPU6050 (I²C)** | Aceleração (X, Y, Z); vibração estrutural | Biblioteca Adafruit |
+| **Sensor Piezoelétrico (ADC)** | Captura vibração mecânica | Filtragem por média móvel |
+| **LEDs Indicadores** | Mostram severidade do terreno | GPIO; thresholds configuráveis |
+| **LCD 16×2 (I²C)** | Exibe aceleração, vibração, pista e status | Atualização contínua |
+| **Wi-Fi 2.4 GHz + MQTT** | Telemetria e comandos | Reconexão automática; JSON |
+| **Bluetooth Low Energy (BLE)** | Seleção inicial da pista | Necessário para liberar coleta |
+| **Módulo microSD (SPI)** | Registro local das leituras | FAT32; arquivo por sessão |
+| **Watchdog de Conectividade** | Reconexões automáticas | Não bloqueia o loop |
+| **Alimentação USB 5V** | Alimentação principal do protótipo | Substitui o uso de pilhas |por botão dedicado |
+
+#### 3.3.4.2. Arquitetura Física do Protótipo
+
+&emsp;A arquitetura física consiste na integração direta do ESP32 com os sensores, atuadores e subsistemas de exibição e comunicação. Todos os elementos físicos são conectados diretamente ao microcontrolador.
+
+```mermaid
+graph TD
+    ESP32["ESP32 (Microcontrolador)"]
+    MPU["MPU6050 (Acelerômetro – I2C)"]
+    PIEZO["Sensor Piezoelétrico (ADC)"]
+    LCD["LCD 16x2 (I2C)"]
+    LEDS["LEDs Indicadores (GPIO)"]
+    BLE["Bluetooth Low Energy"]
+    WIFI["Wi-Fi 2.4 GHz"]
+    MQTT["Broker MQTT (Ubidots)"]
+    SD["Módulo microSD (SPI)"]
+    RESET["Botão de Reset (GPIO)"]
+    USB["Alimentação USB 5V"]
+
+    MPU -->|I2C| ESP32
+    PIEZO -->|ADC| ESP32
+    LCD -->|I2C| ESP32
+    LEDS -->|GPIO| ESP32
+    RESET -->|GPIO| ESP32
+    SD -->|SPI| ESP32
+    USB -->|5V| ESP32
+
+    BLE --> ESP32
+    WIFI --> ESP32
+    ESP32 -->|JSON| MQTT
+  
+```
+#### 3.3.4.3. Arquitetura Lógica e Fluxo de Dados
+
+### Etapas do Fluxo
+
+#### 1. Configuração (BLE)
+- O dispositivo inicia aguardando a seleção da pista via BLE.  
+- Apenas após essa seleção o loop de coleta é liberado.
+
+#### 2. Coleta
+- **MPU6050:** fornece vetores de aceleração (X, Y, Z).  
+- **Sensor Piezoelétrico:** fornece leitura analógica proporcional à vibração.
+
+#### 3. Processamento
+- Aplicação de **média móvel**.  
+- Cálculo de **magnitude da aceleração**.  
+- **Classificação de vibração** baseada em thresholds.  
+- Detecção de **eventos de impacto**.
+
+#### 4. Apresentação Local
+- LEDs indicam o nível de severidade da vibração.  
+- LCD exibe aceleração, vibração, pista selecionada e estados do sistema.
+
+#### 5. Armazenamento
+- Botão físico aciona o início e fim da gravação de dados no microSD.  
+- Cada sessão gera um arquivo separado.
+
+#### 6. Transmissão MQTT
+- Publicação de pacotes JSON a cada **~500 ms**.  
+- Envio imediato de eventos quando necessário (ex.: impacto).
+
+#### 7. Conectividade
+- Watchdog garante tentativa contínua de reconexão Wi-Fi e MQTT.  
+- O sistema continua operando localmente mesmo sem conexão.
+
+#### 8. Back-end (Ubidots)
+- Armazenamento das séries temporais recebidas via MQTT.  
+- Dashboards permitem visualização e análise dos dados.
+
+---
+
+## 3.3.4.4 Tabela dos Componentes do Protótipo
+
+| Componente | Descrição | Tipo |
+|-----------|-----------|------|
+| **ESP32 DevKit** | Processamento central; controle de sensores e atuadores; envio via MQTT | Microcontrolador |
+| **MPU6050** | Sensor triaxial de aceleração | Sensor |
+| **Sensor Piezoelétrico** | Captura vibração mecânica | Sensor |
+| **LCD 16×2** | Exibição de métricas e status | Display |
+| **LEDs (3 cores)** | Indicadores de severidade | Atuadores |
+| **Botão de Gravação** | Inicia/finaliza a gravação no microSD | Interface física |
+| **Botão de Reset** | Reinicializa o sistema | Interface física |
+| **Módulo microSD** | Armazenamento local das leituras | Armazenamento |
+| **BLE interno** | Seleção inicial da pista | Conectividade |
+| **Wi-Fi 2.4 GHz** | Telemetria MQTT em tempo real | Conectividade |
+| **Cliente MQTT** | Publicação e assinatura de tópicos | Software |
+| **Watchdog** | Garante reconexão Wi-Fi/MQTT | Software |
+| **Broker MQTT** | Recepção e armazenamento dos dados publicados | Nuvem |
+| **Dashboards Ubidots** | Visualização e análise dos dados | Nuvem |
+| **Alimentação USB 5V** | Fonte estável de alimentação do protótipo | Alimentação |
+
 
 ### 3.3.5. Arquitetura Refinada da Solução (sprint 5)
 
@@ -1133,9 +1232,9 @@ Envia um publish no tópico `/v1.6/devices/esp32-reniot` com o conteúdo:
 #### Protótipo → Broker MQTT
 Ao tentar realizar o publish no Ubidots, ocorre falha devido a um dos fatores:
 
-- Broker MQTT indisponível  
-- Timeout  
-- Conexão recusada  
+- Broker MQTT indisponível
+- Timeout
+- Conexão recusada
 
 ### Resultado Final
 - Não foi possível enviar os dados ao broker.
@@ -1149,97 +1248,102 @@ Também inclua figuras da versão final do protótipo físico e dashboards, alé
 
 ### 3.4.6 Testes de Usabilidade
 
+&emsp; Os testes de usabilidade são uma etapa fundamental no desenvolvimento de soluções tecnológicas, pois permitem avaliar a qualidade do produto a partir da perspectiva de seus usuários reais. Como destaca Rock Content (2020), esse tipo de teste possibilita identificar se a interface é intuitiva, se a navegação ocorre de forma fluida e se o conteúdo está claro para o público-alvo. Além de verificar o funcionamento do sistema, essa prática ajuda a compreender a experiência completa do usuário durante sua interação com o produto.
+
+&emsp; Para que os resultados sejam representativos, é recomendado que os testes sejam realizados com participantes que possuam características semelhantes às da persona definida. Segundo Rock Content (2020), essa abordagem garante que os insights obtidos reflitam o comportamento, as necessidades e as expectativas do público que realmente utilizará a solução. Assim, a equipe pode realizar ajustes mais precisos, aprimorando a usabilidade e aumentando a efetividade do produto final.
+
 #### **Contexto dos Testes**
 
-Os testes de usabilidade foram realizados em **01/12/2025**, no campus do **INTELI**, seguindo o formato de testes de guerrilha. Os participantes eram alunos do próprio INTELI, já familiarizados com tecnologias de IoT, mas **sem conhecimento prévio sobre o projeto desenvolvido com a Renault** ou sobre os fluxos operacionais esperados.
+Os testes de usabilidade foram realizados em **01/12/2025**, no campus do **INTELI**, seguindo o formato de *testes de guerrilha*. Os participantes eram alunos do próprio INTELI, com familiaridade em tecnologias de IoT, mas **sem conhecimento prévio sobre o projeto desenvolvido com a Renault** ou sobre seus fluxos operacionais.
 
-Os testes foram conduzidos individualmente, com duração aproximada de 8 minutos por participante e divididos em quatro etapas reais executadas durante o uso do protótipo:
+Cada sessão durou aproximadamente **8 minutos por participante**, conduzida de forma individual. Os testes foram divididos em quatro etapas, refletindo ações reais realizadas com o protótipo:
 
-1. **Conexão ao protótipo via Bluetooth e identificação da pista exibida no display ao ligar o ESP32.**
+1. **Conexão ao protótipo via Bluetooth e identificação da pista exibida ao ligar o ESP32.**
 2. **Reset da corrida utilizando o painel do Ubidots.**
-3. **Análise dos dados em tempo real diretamente no display do protótipo.**
-4. **Análise dos dados registrados na plataforma Ubidots.**
+3. **Análise dos dados em tempo real no display do protótipo.**
+4. **Análise dos dados armazenados no Ubidots.**
 
-Foram utilizados o protótipo físico (ESP32 + display I2C), módulo BLE, fluxo MQTT e painel de visualização no Ubidots.
+O ambiente de teste incluiu o protótipo físico (ESP32 + display I2C), módulo BLE, publicação MQTT e o dashboard no Ubidots.
+
+**Planilha com os resultados completos dos Testes de Guerrilha:**   **[Teste de Guerrilha](https://docs.google.com/spreadsheets/d/1DKTs8YhGd6ZSjySTjI7c-XBcIdCDytdYwxPfqAGeUd4/edit?usp=sharing)**
 
 ---
 
 #### **Problemas Detectados e Resultados Obtidos**
 
-##### **1. Etapa 1 — Conexão BLE e identificação da pista no display**
+##### **1. Tarefa 1 — Conexão BLE e Identificação da Pista**
 
-Apesar da familiaridade dos usuários com IoT, vários tiveram dificuldades relacionadas ao fluxo inicial:
+Os participantes, apesar da familiaridade com IoT, apresentaram dificuldades no fluxo inicial:
 
-- Dúvida sobre **quando** conectar ao dispositivo BLE.
-- Falta de clareza sobre **se a conexão havia sido bem-sucedida**.
-- Dificuldade em interpretar as primeiras informações exibidas no display.
-- Processo descrito como “pouco intuitivo” por alguns participantes.
+- Incerteza sobre **quando** conectar ao dispositivo BLE.
+- Falta de clareza se a conexão havia sido **bem-sucedida**.
+- Dificuldade na interpretação inicial das informações do display.
+- Descrição do processo como **“pouco intuitivo”** por alguns usuários.
 
-Isso indica necessidade de maior clareza nas mensagens do display e feedback explícito de conexão.
-
----
-
-##### **2. Etapa 2 — Reset da corrida no Ubidots**
-
-Nesta etapa, o desempenho foi **consistentemente positivo**:
-
-- Todos os usuários acessaram o painel do Ubidots sem dificuldade.
-- A variável de reset foi rapidamente identificada.
-- O botão foi acionado corretamente por todos.
-
-Os resultados mostram que o dashboard do Ubidots, para esta ação específica, está suficientemente claro e utilizável.
+Esses pontos indicam a necessidade de melhorar o feedback de conexão e tornar o fluxo de uso mais guiado.
 
 ---
 
-##### **3. Etapa 3 — Análise dos dados em tempo real no display**
+##### **2. Tarefa 2 — Reset da Corrida no Ubidots**
 
-Os usuários conseguiram observar corretamente a mudança dos valores ao movimentar o protótipo.
+O desempenho nesta tarefa foi **consistentemente positivo**:
+
+- Todos os usuários acessaram o dashboard sem dificuldade.
+- A variável responsável pelo reset foi rapidamente localizada.
+- O botão foi acionado corretamente por todos os participantes.
+
+O fluxo do Ubidots está adequado para esta ação, mantendo boa clareza e usabilidade.
+
+---
+
+##### **3. Tarefa 3 — Análise dos Dados em Tempo Real (Display LCD)**
+
+De modo geral, os usuários conseguiram observar corretamente a mudança dos valores ao movimentar o protótipo.
 
 Principais observações:
 
 - Todos identificaram a variação de aceleração e vibração.
-- Alguns tiveram dificuldade em diferenciar valores altos e baixos.
-- O display cumpriu o propósito, mas sua limitação textual exige mensagens mais didáticas.
+- Alguns tiveram dificuldade em diferenciar **valores altos e baixos**.
+- O display cumpriu o propósito, mas sua limitação textual sugere a necessidade de mensagens mais didáticas.
 
 ---
 
-##### **4. Etapa 4 — Análise dos dados no Ubidots**
+##### **4. Tarefa 4 — Análise dos Dados no Ubidots**
 
-Nesta etapa, os participantes:
+Os participantes demonstraram boa compreensão dos dados apresentados:
 
-- Conseguiram interpretar os dados apresentados.
-- Identificaram corretamente quais valores correspondiam à vibração e aceleração.
-- Demonstraram boa compreensão da relação entre movimento e valores exibidos.
+- Identificaram corretamente vibração e aceleração.
+- Compreenderam a relação entre movimento e valores exibidos.
+- Conseguiram navegar pelos gráficos e variáveis com facilidade.
 
-O painel do Ubidots apresentou boa usabilidade, mas ainda pode ser otimizado com legendas e categorização mais clara.
+Há espaço para melhorias pontuais, como legendas mais claras e categorização visual reforçada.
 
 ---
 
 #### **Próximos Passos**
 
-Com base nos problemas encontrados, recomenda-se:
+Com base nas ocorrências registradas, recomenda-se:
 
-##### **1. Melhorar mensagens exibidas no display**
-Mesmo limitado, o display pode ser mais explícito:
-- “BLE CONECTADO”
-- “AGUARDANDO CONEXÃO…”
-- “PISTA ATIVA: X”
+##### **1. Aprimorar Mensagens do Display**
+- Utilizar mensagens mais claras, como:  
+  - “BLE CONECTADO”  
+  - “AGUARDANDO CONEXÃO…”  
+  - “PISTA ATIVA: X”
 
-##### **2. Tornar o fluxo Bluetooth mais claro e guiado**
-- Indicar sucesso ou falha da conexão por texto no display.
-- Criar instruções rápidas ou um mini-guia acessível via QR code.
+##### **2. Tornar o Fluxo de Conexão Bluetooth Mais Claro**
+- Indicar explicitamente sucesso ou falha da conexão.  
 
-##### **3. Otimizar o dashboard no Ubidots**
-- Padronizar nomes de variáveis.
-- Adicionar legendas explicativas.
-- Destacar o estado atual da pista.
+##### **3. Otimizar o Dashboard no Ubidots**
+- Padronizar nomes e descrições das variáveis.  
+- Adicionar legendas explicativas e separar categorias.  
+- Destacar mais claramente o **estado atual da pista**.
 
-##### **4. Realizar nova rodada de testes**
-Agora com melhorias aplicadas, testar:
-- Usuários totalmente leigos em IoT.
-- Situações mais próximas do uso real planejado pela Renault.
+##### **4. Nova Rodada de Testes**
+Após implementar as melhorias, recomenda-se testar novamente com:
+- Usuários **sem conhecimento técnico em IoT**.  
+- Cenários mais próximos do uso real previsto pela Renault.
 
-Essas ações permitirão validar a experiência de forma mais ampla e garantir um fluxo intuitivo mesmo para usuários sem contexto técnico prévio.
+Essas ações ajudarão a validar o fluxo completo e garantir uma experiência intuitiva para qualquer perfil de usuário.
 
 ---
 
@@ -1267,6 +1371,9 @@ ROTHER, Mike; SHOOK, John. Aprendendo a Enxergar: mapeando o fluxo de valor para
 TECNICON. **O que é Bill of Materials (BOM), para que serve e como usar na manufatura**. Tecnicon Blog, 14 out. 2022. Disponível em: https://www.tecnicon.com.br/blog/534-O_que_e_Bill_of_Materials_BOM_para_que_serve_e_como_usar_na_manufatura. Acesso em: 23 out. 2025.
 
 TRIBUNAL REGIONAL DO TRABALHO (9. Região). PDS – Processo de Desenvolvimento de Software do TRT 9ª Região. Curitiba: Secretaria de Tecnologia da Informação (STI), [s.d.]. Disponível em: https://www.trt9.jus.br/pds/index.htm. Acesso em: 22 out. 2025.
+
+ROCK CONTENT. Teste de usabilidade: entenda o que é e como realizar. 10 abr. 2020. Disponível em: https://rockcontent.com/br/blog/teste-de-usabilidade/
+. Acesso em: 01 dez. 2025.
 
 ## <a name="c6"></a>6. Anexos
 
