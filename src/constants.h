@@ -27,8 +27,8 @@
 #define PIN_LED_VERDE_2 25
 #define PIN_LED_AMARELO_1 33
 #define PIN_LED_AMARELO_2 32
-#define PIN_LED_VERMELHO_1 19
-#define PIN_LED_VERMELHO_2 18
+#define PIN_LED_VERMELHO_1 27
+#define PIN_LED_VERMELHO_2 12
 
 /* ==========================================================================
    2. CONFIGURAÇÃO DE REDE - WIFI
@@ -59,6 +59,7 @@ const int WIFI_DELAY_TENTATIVA_MS = 500;
 // Timers MQTT
 const unsigned long MQTT_RECONNECT_MS = 2000;     // Usado no main.cpp
 const unsigned long MQTT_MIN_TENTATIVA_MS = 3000; // Intervalo mínimo entre tentativas
+const unsigned long MQTT_PUBLISH_INTERVAL_MS = 1000;  // Envio de dados 
 
 /* ==========================================================================
    4. REGRAS DE NEGÓCIO - ACELERAÇÃO (MPU6050)
@@ -91,8 +92,7 @@ const int PIEZO_NUM_LEITURAS = 10;
    7. WATCHDOG DE CONECTIVIDADE
    ========================================================================== */
 const unsigned long WIFI_CHECK_INTERVAL_MS = 10000; // Verifica WiFi a cada 10s
-const unsigned long MQTT_CHECK_INTERVAL_MS = 5000;  // Verifica MQTT a cada 5s
-const unsigned long WIFI_RETRY_INTERVAL_MS = 30000; // Tenta reconectar WiFi a cada 30s
+const unsigned long WIFI_RETRY_INTERVAL_MS = 10000; // Tenta reconectar WiFi a cada 10s
 const int WIFI_MAX_TENTATIVAS_CONTINUAS = 3;        // Tentativas antes de esperar mais
 
 /* ==========================================================================
@@ -100,9 +100,9 @@ const int WIFI_MAX_TENTATIVAS_CONTINUAS = 3;        // Tentativas antes de esper
    ========================================================================== */
 const unsigned long BUTTON_DEBOUNCE_MS = 50;
 const unsigned long BLINK_INTERVAL_MS = 200; // Velocidade do pisca no alerta
-const unsigned long MAIN_LOOP_DELAY_MS = 50; // Delay final do loop
+const unsigned long MAIN_LOOP_DELAY_MS = 10; // Delay final do loop
 const unsigned long SENSOR_ERROR_DELAY_MS = 500;
-const unsigned long TRACK_SELECT_DELAY_MS = 200;
+const unsigned long TRACK_SELECT_DELAY_MS = 100;
 
 /* ==========================================================================
    9. MENSAGENS DE LCD
