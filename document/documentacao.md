@@ -1184,6 +1184,7 @@ O protótipo foi desenvolvido utilizando o microcontrolador **ESP32**, integrado
 <img src="../assets/piezo.png" />
 <sup>Fonte: Material produzido pelos autores (2025).</sup>
 </div>
+
 ### Saídas Informacionais (LEDs)
 
 * **LED Verde (Status de aceleração):** Indica que a aceleração está dentro dos padrões e está conectado ao Broker MQTT.
@@ -1203,7 +1204,7 @@ O protótipo foi desenvolvido utilizando o microcontrolador **ESP32**, integrado
 
 <div align='center'>
 <sup>Figura X: Botões de navegação</sup>
-<img src="../assets/BOT.png" />
+<img src="../assets/bot.png" />
 <sup>Fonte: Material produzido pelos autores (2025).</sup>
 </div>
 
