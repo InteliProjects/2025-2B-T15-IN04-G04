@@ -59,7 +59,9 @@ void setup() {
   delay(300);
 
   /* ----------- Inicialização do Hardware ----------- */
-  Wire.begin(PIN_I2C_SDA, PIN_I2C_SCL);
+  // Wire será inicializado pelo mpu.begin() automaticamente
+  // Wire.begin(PIN_I2C_SDA, PIN_I2C_SCL); // REMOVIDO - causa conflito
+  
   lcd.init();
   lcd.backlight();
   gerenciadorLEDs.inicializar();
@@ -79,13 +81,31 @@ void setup() {
 
   /* ----------- MPU6050 ----------- */
   Serial.println("Inicializando MPU6050...");
-  if (!mpu.begin(I2C_ADDR_MPU, &Wire)) {
+  
+#ifndef MODO_SEM_MPU6050
+  // Tenta inicializar MPU6050 (usa pinos padrão: SDA=21, SCL=22)
+  if (!mpu.begin()) {
+    Serial.println("ERRO: MPU6050 não encontrado!");
+    Serial.println("Verifique as conexões I2C:");
+    Serial.println("  VCC -> 3.3V");
+    Serial.println("  GND -> GND");
+    Serial.println("  SDA -> GPIO 21");
+    Serial.println("  SCL -> GPIO 22");
     LCD(MSG_ERRO_MPU, MSG_LCD_VERIFIQUE);
-    while(true) delay(500);
+    while(true) {
+      Serial.println("MPU6050 não detectado. Verifique conexões.");
+      delay(2000);
+    }
   }
-
+  
+  Serial.println("MPU6050 encontrado!");
+  
   mpu.setAccelerometerRange(MPU6050_RANGE_4_G);
   mpu.setFilterBandwidth(MPU6050_BAND_21_HZ);
+  Serial.println("MPU6050 configurado com sucesso!");
+#else
+  Serial.println("MODO SEM MPU6050 ATIVADO - usando dados simulados");
+#endif
 
   /* ----------- Cartão SD ----------- */
   sdLoggerSetup();
@@ -144,12 +164,21 @@ void loop() {
   ultimoEstado = leitura;
 
   /* ----------- MPU6050 ----------- */
+  float ax, ay, az;
+  
+#ifndef MODO_SEM_MPU6050
   sensors_event_t accel, gyro, temp;
   mpu.getEvent(&accel, &gyro, &temp);
 
-  float ax = accel.acceleration.x;
-  float ay = accel.acceleration.y;
-  float az = accel.acceleration.z;
+  ax = accel.acceleration.x;
+  ay = accel.acceleration.y;
+  az = accel.acceleration.z;
+#else
+  // Dados simulados quando MPU6050 não está disponível
+  ax = random(-20, 20) / 10.0;  // -2.0 a 2.0
+  ay = random(-20, 20) / 10.0;
+  az = random(80, 120) / 10.0;  // ~9.8 (gravidade)
+#endif
 
   Serial.printf("AX: %.2f | AY: %.2f | AZ: %.2f\n", ax, ay, az);
 
