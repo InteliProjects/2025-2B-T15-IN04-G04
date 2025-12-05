@@ -1267,6 +1267,8 @@ O ambiente de teste incluiu o protótipo físico (ESP32 + display I2C), módulo 
 
 **Planilha com os resultados completos dos Testes de Guerrilha:**   **[Teste de Guerrilha](https://docs.google.com/spreadsheets/d/1DKTs8YhGd6ZSjySTjI7c-XBcIdCDytdYwxPfqAGeUd4/edit?usp=sharing)**
 
+**Link com videos e fotos do Testes de Guerrilha:** **[Videos e Fotos](https://drive.google.com/drive/folders/1qeZW02sSxpUncB_VPWqRKRhpAScYReY5?usp=sharing)**
+
 ---
 
 #### **Problemas Detectados e Resultados Obtidos**
