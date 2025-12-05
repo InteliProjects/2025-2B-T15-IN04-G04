@@ -1217,6 +1217,7 @@ _Nesta seção, detalhe os resultados obtidos com a implementação, de acordo c
 <sup>Figura X: Indicador sonoro (buzzer)
 
 </sup>
+
 <img src="../assets/buzzer.png" />
 
 <sup>Fonte: Material produzido pelos autores (2025).
@@ -1260,7 +1261,7 @@ _Nesta seção, detalhe os resultados obtidos com a implementação, de acordo c
 
 Os diagramas de sequência a seguir descrevem os fluxos de interação entre os objetos do sistema, demonstrando o comportamento esperado em situações de sucesso e falha.
 
-#### 3.1. Caso de Teste 1 - Sucesso (Inicialização e Envio Normal)
+#### Caso de Teste 1 - Sucesso (Inicialização e Envio Normal)
 
 **Objetivo:** Verificar o fluxo completo de inicialização do sistema, configuração do BLE, leitura dos sensores e envio contínuo dos dados via MQTT sob condições operacionais normais.
 
@@ -1313,7 +1314,7 @@ loop {
 }
 ```
 
-#### 3.2. Caso de Teste 2 - Fracasso (Falha no envio para Ubidots)
+#### Caso de Teste 2 - Fracasso (Falha no envio para Ubidots)
 
 **Objetivo:** Verificar a reação do sistema quando ocorre uma falha na publicação dos dados no Broker MQTT, garantindo que o sistema sinalize o erro (LED Amarelo/Vermelho) e mantenha o monitoramento.
 
