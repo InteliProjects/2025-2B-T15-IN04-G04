@@ -4,6 +4,12 @@
 #include <Arduino.h>
 
 /* ==========================================================================
+   0. MODO DE OPERAÇÃO
+   ========================================================================== */
+// Descomente a linha abaixo para operar SEM o MPU6050 (modo de teste)
+// #define MODO_SEM_MPU6050
+
+/* ==========================================================================
    1. PINAGEM DO HARDWARE (PINOUT)
    ========================================================================== */
 // I2C (MPU6050, LCD)
@@ -13,8 +19,9 @@
 #define I2C_ADDR_LCD 0x27
 
 // Entradas
-#define PIN_PIEZO 36       // VP (Sensor de Vibração)
-#define PIN_BOTAO_RESET 14 // Botão Físico (toggle de gravação SD)
+#define PIN_PIEZO 36         // VP (Sensor de Vibração)
+#define PIN_BOTAO_RESET 4    // Botão de Reset do Sistema
+#define PIN_BOTAO_GRAVACAO 14 // Botão de Toggle Gravação SD
 
 // SD Card (SPI)
 #define SD_CS_PIN 5        // Chip Select
@@ -22,13 +29,16 @@
 #define SD_MISO_PIN 19     // Master In Slave Out
 #define SD_SCK_PIN 18      // Serial Clock
 
-// Saídas (LEDs)
+// Saídas (LEDs) - Pinos ajustados para evitar conflito com SD Card
 #define PIN_LED_VERDE_1 26
 #define PIN_LED_VERDE_2 25
 #define PIN_LED_AMARELO_1 33
 #define PIN_LED_AMARELO_2 32
-#define PIN_LED_VERMELHO_1 27
-#define PIN_LED_VERMELHO_2 12
+#define PIN_LED_VERMELHO_1 27  
+#define PIN_LED_VERMELHO_2 12 
+
+// Buzzer
+#define PIN_BUZZER 13          // Buzzer piezoelétrico para alertas sonoros
 
 /* ==========================================================================
    2. CONFIGURAÇÃO DE REDE - WIFI
@@ -82,14 +92,22 @@ const int THRESHOLD_PIEZO_CRITICO = 900;
 const int PIEZO_NUM_LEITURAS = 10;
 
 /* ==========================================================================
-   6. CONFIGURAÇÃO BLE (BLUETOOTH LOW ENERGY)
+   6. CONFIGURAÇÃO DO BUZZER
+   ========================================================================== */
+const int BUZZER_FREQ_ALERTA = 2000;      // Frequência em Hz para alerta
+const int BUZZER_FREQ_CRITICO = 3000;     // Frequência em Hz para crítico
+const int BUZZER_DURACAO_BEEP_MS = 200;   // Duração do beep em ms
+const int BUZZER_INTERVALO_BEEP_MS = 100; // Intervalo entre beeps
+
+/* ==========================================================================
+   7. CONFIGURAÇÃO BLE (BLUETOOTH LOW ENERGY)
    ========================================================================== */
 #define BLE_DEVICE_NAME "ESP32-CarSensor"
 #define BLE_SERVICE_UUID "181A"        // Serviço genérico
 #define BLE_CHARACTERISTIC_UUID "2A57" // Característica de tipo de pista
 
 /* ==========================================================================
-   7. WATCHDOG DE CONECTIVIDADE
+   8. WATCHDOG DE CONECTIVIDADE
    ========================================================================== */
 const unsigned long WIFI_CHECK_INTERVAL_MS = 10000; // Verifica WiFi a cada 10s
 const unsigned long WIFI_RETRY_INTERVAL_MS = 10000; // Tenta reconectar WiFi a cada 10s

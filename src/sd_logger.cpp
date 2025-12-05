@@ -9,9 +9,20 @@ static bool sdInitialized = false;
 /* ===== SETUP SD CARD ===== */
 void sdLoggerSetup() {
     Serial.println("Inicializando cartão SD...");
+    Serial.printf("Configuração SPI: CS=%d, MOSI=%d, MISO=%d, SCK=%d\n", 
+                  SD_CS_PIN, SD_MOSI_PIN, SD_MISO_PIN, SD_SCK_PIN);
+    
+    // Configura os pinos SPI manualmente antes de inicializar
+    SPI.begin(SD_SCK_PIN, SD_MISO_PIN, SD_MOSI_PIN, SD_CS_PIN);
     
     if (!SD.begin(SD_CS_PIN)) {
         Serial.println("Falha na inicialização do SD!");
+        Serial.println("Possíveis causas:");
+        Serial.println("  - Cartão SD não inserido ou mal conectado");
+        Serial.println("  - Conexões SPI incorretas");
+        Serial.println("  - Cartão SD com defeito ou mal formatado");
+        Serial.println("  - Use cartão SD formatado em FAT32");
+        Serial.println("Continuando sem registro em SD Card...");
         sdInitialized = false;
         return;
     }

@@ -842,7 +842,7 @@ _Vídeo de explicação sobre a arquitetura da solução: https://youtu.be/Bwv5R
 &emsp;A arquitetura também inclui uma etapa inicial de configuração via Bluetooth Low Energy (BLE), utilizada para registrar o tipo de pista antes do início do teste.
 
 <div align="center">
-  <img src="../assets/diagrama_prototipo.png" alt="Diagrama do Protótipo" />
+  <img src="../assets/diagramaArtefato.png" alt="Diagrama do Protótipo" />
   <br>
   <sub>Figura X - Fonte: Material produzido pelos autores (2024)  (2025).</sub>
 </div>
@@ -891,44 +891,44 @@ graph TD
     BLE --> ESP32
     WIFI --> ESP32
     ESP32 -->|JSON| MQTT
-  
+
 ```
 #### 3.3.4.3. Arquitetura Lógica e Fluxo de Dados
 
 ### Etapas do Fluxo
 
 #### 1. Configuração (BLE)
-- O dispositivo inicia aguardando a seleção da pista via BLE.  
+- O dispositivo inicia aguardando a seleção da pista via BLE.
 - Apenas após essa seleção o loop de coleta é liberado.
 
 #### 2. Coleta
-- **MPU6050:** fornece vetores de aceleração (X, Y, Z).  
+- **MPU6050:** fornece vetores de aceleração (X, Y, Z).
 - **Sensor Piezoelétrico:** fornece leitura analógica proporcional à vibração.
 
 #### 3. Processamento
-- Aplicação de **média móvel**.  
-- Cálculo de **magnitude da aceleração**.  
-- **Classificação de vibração** baseada em thresholds.  
+- Aplicação de **média móvel**.
+- Cálculo de **magnitude da aceleração**.
+- **Classificação de vibração** baseada em thresholds.
 - Detecção de **eventos de impacto**.
 
 #### 4. Apresentação Local
-- LEDs indicam o nível de severidade da vibração.  
+- LEDs indicam o nível de severidade da vibração.
 - LCD exibe aceleração, vibração, pista selecionada e estados do sistema.
 
 #### 5. Armazenamento
-- Botão físico aciona o início e fim da gravação de dados no microSD.  
+- Botão físico aciona o início e fim da gravação de dados no microSD.
 - Cada sessão gera um arquivo separado.
 
 #### 6. Transmissão MQTT
-- Publicação de pacotes JSON a cada **~500 ms**.  
+- Publicação de pacotes JSON a cada **~500 ms**.
 - Envio imediato de eventos quando necessário (ex.: impacto).
 
 #### 7. Conectividade
-- Watchdog garante tentativa contínua de reconexão Wi-Fi e MQTT.  
+- Watchdog garante tentativa contínua de reconexão Wi-Fi e MQTT.
 - O sistema continua operando localmente mesmo sem conexão.
 
 #### 8. Back-end (Ubidots)
-- Armazenamento das séries temporais recebidas via MQTT.  
+- Armazenamento das séries temporais recebidas via MQTT.
 - Dashboards permitem visualização e análise dos dados.
 
 ---
