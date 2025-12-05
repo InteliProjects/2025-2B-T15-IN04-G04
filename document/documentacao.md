@@ -1156,18 +1156,14 @@ _Nesta seção, detalhe os resultados obtidos com a implementação, de acordo c
 
 ### 3.4.4. Protótipo Físico do Projeto (online) (sprint 4)
 
-Esta seção apresenta o comportamento do protótipo físico desenvolvido nesta sprint, incluindo casos de sucesso e de falha. O objetivo é demonstrar a capacidade do sistema de:
+&emsp;Esta seção descreve cenários de uso representativos do dispositivo IoT, evidenciando exemplos de interação entre o usuário e o sistema. São contemplados tanto casos de sucesso quanto situações de falha, sempre em conformidade com os objetivos definidos para a solução. Para facilitar a compreensão, os fluxos de teste são apresentados por meio de diagramas de sequência UML, complementados por ilustrações do dashboard e descrições detalhadas dos testes realizados.  
 
-- Capturar sinais dos sensores.
-- Processar e interpretar os dados conforme regras de negócio.
-- Acionar LEDs como alertas visuais.
-- Publicar as informações no broker MQTT e registrá-las no dashboard.
+&emsp;Um protótipo físico foi desenvolvido com o propósito de oferecer uma visão concreta da solução e possibilitar a validação preliminar das funcionalidades planejadas. Esse protótipo também viabiliza a execução de testes funcionais, assegurando que a interface e a experiência do usuário estejam alinhadas às expectativas.  
 
-Os fluxos são representados utilizando diagramas de sequência UML, conforme solicitado.
+&emsp;O diagrama de sequência UML (GeeksforGeeks, 2017) representa as interações dinâmicas e a ordem das mensagens trocadas entre os diferentes componentes do sistema. Ele fornece uma visão estruturada dos processos, favorecendo a compreensão do fluxo de informações e servindo como documentação essencial para futuras manutenções, expansões ou melhorias.  
 
----
 
-## Caso de Teste 1 — Sucesso
+### Caso de Teste - Sucesso
 
 #### Diagrama de Classe
 
@@ -1216,9 +1212,9 @@ loop {
 }
 
 ```
-## Caso de Teste 2 — Fracasso
+### Caso de Teste - Fracasso
 
-#### Diagrama de classe (Erro – Falha no envio para Ubidots)
+#### Diagrama de classe (Falha no envio para Ubidots)
 <img src="../assets/caso_erro.png"/>
 
 ```
@@ -1258,6 +1254,10 @@ loop {
 
 }
 ```
+
+##### Conclusão
+&emsp;O dispositivo IoT opera segundo uma sequência estruturada, capaz de ser adaptada a diferentes contextos de uso. Foram definidos cenários representativos que demonstram o funcionamento do sistema, acompanhados de casos de teste voltados à sua validação. A utilização de diagramas de sequência UML, em conjunto com a análise detalhada do comportamento do sistema, garante uma operação eficiente e confiável. 
+
 
 ### 3.4.5. Protótipo Final do Projeto (sprint 5)
 
