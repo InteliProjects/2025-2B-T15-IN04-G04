@@ -5,17 +5,14 @@
 
 // Variáveis de controle do watchdog
 unsigned long ultimaVerificacaoWiFi = 0;
-unsigned long ultimaVerificacaoMQTT = 0;
 unsigned long ultimaTentativaWiFi = 0;
 
 // Contadores de tentativas
 int tentativasWiFiFalhadas = 0;
-int tentativasMQTTFalhadas = 0;
 
 void iniciarWatchdogConectividade() {
   Serial.println("Watchdog de conectividade inicializado");
   ultimaVerificacaoWiFi = millis();
-  ultimaVerificacaoMQTT = millis();
   ultimaTentativaWiFi = millis();
 }
 
@@ -23,6 +20,26 @@ void iniciarWatchdogConectividade() {
 static int estadoWiFi = 0;
 static unsigned long ultimoMillisWiFi = 0;
 static int tentativasConexaoWiFi = 0;
+
+void iniciarWiFi() {
+  Serial.println("Conectando ao WiFi...");
+  WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
+
+  int tentativas = 0;
+  while (WiFi.status() != WL_CONNECTED && tentativas < WIFI_MAX_TENTATIVAS) {
+    delay(WIFI_DELAY_TENTATIVA_MS);
+    Serial.print(".");
+    tentativas++;
+  }
+
+  if (WiFi.status() == WL_CONNECTED) {
+    Serial.println("\nWiFi conectado!");
+    Serial.print("IP: ");
+    Serial.println(WiFi.localIP());
+  } else {
+    Serial.println("\nFalha ao conectar no WiFi!");
+  }
+}
 
 void tentarReconectarWiFi() {
     unsigned long agora = millis();
@@ -107,24 +124,8 @@ void verificarConectividade() {
   }
   
   // ===== WATCHDOG MQTT =====
-  // Só tenta MQTT se WiFi estiver conectado
+  // MQTT agora é gerenciado apenas pelo mqtt.cpp
   if (WiFi.status() == WL_CONNECTED) {
-    if (agora - ultimaVerificacaoMQTT >= MQTT_CHECK_INTERVAL_MS) {
-      ultimaVerificacaoMQTT = agora;
-      
-      if (!mqttClient.connected()) {
-        Serial.println("⚠️ MQTT desconectado detectado!");
-        reconectarMQTT();
-        
-        if (!mqttClient.connected()) {
-          tentativasMQTTFalhadas++;
-        } else {
-          tentativasMQTTFalhadas = 0;
-        }
-      }
-    }
-    
-    // Mantém o loop do MQTT ativo
     mqttClient.loop();
   }
 }

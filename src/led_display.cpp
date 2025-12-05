@@ -58,7 +58,7 @@ String GerenciadorLEDs::obterStatus(float aceleracao) {
 
 void LCD(const String &nome, const String &mensagem, unsigned long duracaoMs) {
   Serial.printf("LCD: Escrevendo '%s' / '%s'\n", nome.c_str(), mensagem.c_str());
-  
+
   String l1 = nome.substring(0, 16);
   String l2 = mensagem.substring(0, 16);
 
@@ -69,6 +69,4 @@ void LCD(const String &nome, const String &mensagem, unsigned long duracaoMs) {
   lcd.print(l2);
 
   Serial.println("LCD: Escrita concluída");
-  
-  if (duracaoMs > 0) delay(duracaoMs);
 }

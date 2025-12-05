@@ -1377,6 +1377,110 @@ loop {
 _Registre as situações de uso do sistema revisadas utilizando a modelagem UML para descrever os fluxos de teste. <br>
 Também inclua figuras da versão final do protótipo físico e dashboards, além de descrições dos testes realizados para ilustrar o funcionamento do protótipo._
 
+### 3.4.6 Testes de Usabilidade
+
+&emsp; Os testes de usabilidade são uma etapa fundamental no desenvolvimento de soluções tecnológicas, pois permitem avaliar a qualidade do produto a partir da perspectiva de seus usuários reais. Como destaca Rock Content (2020), esse tipo de teste possibilita identificar se a interface é intuitiva, se a navegação ocorre de forma fluida e se o conteúdo está claro para o público-alvo. Além de verificar o funcionamento do sistema, essa prática ajuda a compreender a experiência completa do usuário durante sua interação com o produto.
+
+&emsp; Para que os resultados sejam representativos, é recomendado que os testes sejam realizados com participantes que possuam características semelhantes às da persona definida. Segundo Rock Content (2020), essa abordagem garante que os insights obtidos reflitam o comportamento, as necessidades e as expectativas do público que realmente utilizará a solução. Assim, a equipe pode realizar ajustes mais precisos, aprimorando a usabilidade e aumentando a efetividade do produto final.
+
+#### **Contexto dos Testes**
+
+Os testes de usabilidade foram realizados em **01/12/2025**, no campus do **INTELI**, seguindo o formato de *testes de guerrilha*. Os participantes eram alunos do próprio INTELI, com familiaridade em tecnologias de IoT, mas **sem conhecimento prévio sobre o projeto desenvolvido com a Renault** ou sobre seus fluxos operacionais.
+
+Cada sessão durou aproximadamente **8 minutos por participante**, conduzida de forma individual. Os testes foram divididos em quatro etapas, refletindo ações reais realizadas com o protótipo:
+
+1. **Conexão ao protótipo via Bluetooth e identificação da pista exibida ao ligar o ESP32.**
+2. **Reset da corrida utilizando o painel do Ubidots.**
+3. **Análise dos dados em tempo real no display do protótipo.**
+4. **Análise dos dados armazenados no Ubidots.**
+
+O ambiente de teste incluiu o protótipo físico (ESP32 + display I2C), módulo BLE, publicação MQTT e o dashboard no Ubidots.
+
+**Planilha com os resultados completos dos Testes de Guerrilha:**   **[Teste de Guerrilha](https://docs.google.com/spreadsheets/d/1DKTs8YhGd6ZSjySTjI7c-XBcIdCDytdYwxPfqAGeUd4/edit?usp=sharing)**
+
+**Link com videos e fotos do Testes de Guerrilha:** **[Videos e Fotos](https://drive.google.com/drive/folders/1qeZW02sSxpUncB_VPWqRKRhpAScYReY5?usp=sharing)**
+
+---
+
+#### **Problemas Detectados e Resultados Obtidos**
+
+##### **1. Tarefa 1 — Conexão BLE e Identificação da Pista**
+
+Os participantes, apesar da familiaridade com IoT, apresentaram dificuldades no fluxo inicial:
+
+- Incerteza sobre **quando** conectar ao dispositivo BLE.
+- Falta de clareza se a conexão havia sido **bem-sucedida**.
+- Dificuldade na interpretação inicial das informações do display.
+- Descrição do processo como **“pouco intuitivo”** por alguns usuários.
+
+Esses pontos indicam a necessidade de melhorar o feedback de conexão e tornar o fluxo de uso mais guiado.
+
+---
+
+##### **2. Tarefa 2 — Reset da Corrida no Ubidots**
+
+O desempenho nesta tarefa foi **consistentemente positivo**:
+
+- Todos os usuários acessaram o dashboard sem dificuldade.
+- A variável responsável pelo reset foi rapidamente localizada.
+- O botão foi acionado corretamente por todos os participantes.
+
+O fluxo do Ubidots está adequado para esta ação, mantendo boa clareza e usabilidade.
+
+---
+
+##### **3. Tarefa 3 — Análise dos Dados em Tempo Real (Display LCD)**
+
+De modo geral, os usuários conseguiram observar corretamente a mudança dos valores ao movimentar o protótipo.
+
+Principais observações:
+
+- Todos identificaram a variação de aceleração e vibração.
+- Alguns tiveram dificuldade em diferenciar **valores altos e baixos**.
+- O display cumpriu o propósito, mas sua limitação textual sugere a necessidade de mensagens mais didáticas.
+
+---
+
+##### **4. Tarefa 4 — Análise dos Dados no Ubidots**
+
+Os participantes demonstraram boa compreensão dos dados apresentados:
+
+- Identificaram corretamente vibração e aceleração.
+- Compreenderam a relação entre movimento e valores exibidos.
+- Conseguiram navegar pelos gráficos e variáveis com facilidade.
+
+Há espaço para melhorias pontuais, como legendas mais claras e categorização visual reforçada.
+
+---
+
+#### **Próximos Passos**
+
+Com base nas ocorrências registradas, recomenda-se:
+
+##### **1. Aprimorar Mensagens do Display**
+- Utilizar mensagens mais claras, como:  
+  - “BLE CONECTADO”  
+  - “AGUARDANDO CONEXÃO…”  
+  - “PISTA ATIVA: X”
+
+##### **2. Tornar o Fluxo de Conexão Bluetooth Mais Claro**
+- Indicar explicitamente sucesso ou falha da conexão.  
+
+##### **3. Otimizar o Dashboard no Ubidots**
+- Padronizar nomes e descrições das variáveis.  
+- Adicionar legendas explicativas e separar categorias.  
+- Destacar mais claramente o **estado atual da pista**.
+
+##### **4. Nova Rodada de Testes**
+Após implementar as melhorias, recomenda-se testar novamente com:
+- Usuários **sem conhecimento técnico em IoT**.  
+- Cenários mais próximos do uso real previsto pela Renault.
+
+Essas ações ajudarão a validar o fluxo completo e garantir uma experiência intuitiva para qualquer perfil de usuário.
+
+---
+
+
 ## <a name="c4"></a>4. Conclusões e Recomendações
 
 _Escreva, de forma resumida, sobre os principais resultados do seu projeto e faça recomendações formais ao seu parceiro de projeto em relação ao uso dessa solução. Você pode aproveitar este espaço para comentar sobre possíveis materiais extras._
@@ -1401,7 +1505,9 @@ TECNICON. **O que é Bill of Materials (BOM), para que serve e como usar na manu
 
 TRIBUNAL REGIONAL DO TRABALHO (9. Região). PDS – Processo de Desenvolvimento de Software do TRT 9ª Região. Curitiba: Secretaria de Tecnologia da Informação (STI), [s.d.]. Disponível em: https://www.trt9.jus.br/pds/index.htm. Acesso em: 22 out. 2025.
 
-GeeksforGeeks. “Unified Modeling Language (UML) | Sequence Diagrams.” GeeksforGeeks, 27 Oct. 2017, www.geeksforgeeks.org/unified-modeling-language-uml-sequence-diagrams/.
+ROCK CONTENT. Teste de usabilidade: entenda o que é e como realizar. 10 abr. 2020. Disponível em: https://rockcontent.com/br/blog/teste-de-usabilidade/. Acesso em: 01 dez. 2025.
+  
+GeeksforGeeks. “Unified Modeling Language (UML) | Sequence Diagrams.” GeeksforGeeks, 27 Oct. 2017, www.geeksforgeeks.org/unified-modeling-language-uml-sequence-diagrams/. Acesso em: 01 dez. 2025.
 
 ## <a name="c6"></a>6. Anexos
 

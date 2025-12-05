@@ -9,6 +9,8 @@ void iniciarWatchdogConectividade();
 // Verifica e reconecta WiFi/MQTT de forma não bloqueante
 void verificarConectividade();
 
+void iniciarWiFi();
+
 // Verifica status das conexões
 bool isWiFiConectado();
 bool isMQTTConectado();
