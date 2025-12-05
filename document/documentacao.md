@@ -1213,7 +1213,9 @@ O protótipo foi desenvolvido utilizando o microcontrolador **ESP32**, integrado
 * **Buzzer:** Acionado quando o botão de gravação do cartão micro sd é ativado/desativado.
 
 <div align='center'>
-<sup>Figura X: Indicador sonoro (buzzer)</sup>
+<sup>Figura X: Indicador sonoro (buzzer)
+</sup>
+
 <img src="../assets/buzzer.png" />
 
 <sup>Fonte: Material produzido pelos autores (2025).</sup>
@@ -1225,6 +1227,7 @@ O protótipo foi desenvolvido utilizando o microcontrolador **ESP32**, integrado
 
 <div align='center'>
 <sup>Figura X: Protótipo físico</sup>
+
 <img src="../assets/prototipo_sprint3_circuito.png" />
 <sup>Fonte: Material produzido pelos autores (2025).</sup>
 </div>
