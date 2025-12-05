@@ -1169,42 +1169,53 @@ Os fluxos são representados utilizando diagramas de sequência UML, conforme so
 
 ## Caso de Teste 1 — Sucesso
 
-<img src="../assets/sucesso.png"/>
-
-### Fluxo da Execução
-
-#### Motorista → Protótipo
-- O motorista solicita a leitura dos sinais do sistema.
-- O protótipo inicia a captura dos dados.
-
-#### Protótipo → Piezo Elétrico
-- O protótipo requisita a vibração captada pelo piezo.
-- O piezo envia um sinal aceitável (700 Hz).
-
-#### Protótipo
-- Processa e empacota os dados obtidos.
-- Aciona o LED verde, indicando funcionamento normal.
-
-#### Protótipo → Acelerômetro
-- Solicita a leitura de aceleração.
-- Recebe os valores:]
- X: **3 m/s²**
- Y: **0.4 m/s²**
- Z: **9.7 m/s²**
+#### Diagrama de Classe
 
 
-#### Protótipo → Broker MQTT
-Envia um publish no tópico `/v1.6/devices/esp32-reniot` com o conteúdo:
+<img src="../assets/caso_sucesso.png"/>
 
-- Vibração: **700 Hz**
-- Aceleração X: **3 m/s²**
-- Aceleração Y: **0.4 m/s²**
-- Aceleração Z: **9.7 m/s²**
+#### Diagrama de sequência
+```
+Motorista -> ESP32: Pressiona botão / liga dispositivo
 
-### Resultado Final
-- Dados publicados com sucesso.
-- LED verde permanece aceso.
-- O sistema segue operando em estado estável.
+ESP32 -> LCD/LED: Exibe "Inicializando..."
+ESP32 -> MQTT/Ubidots: iniciarWiFi()
+ESP32 -> MQTT/Ubidots: iniciarMQTT()
+
+ESP32 -> BLEService: setupBLE()
+ESP32 -> LCD/LED: "Selecione a pista"
+
+loopSelecao {
+    ESP32 -> BLEService: isTrackSelected()
+    ESP32 <- BLEService: false
+}
+ESP32 <- BLEService: true
+ESP32 -> LCD/LED: Exibe pista selecionada
+
+ESP32 -> Sensores: inicializar MPU6050
+ESP32 <- Sensores: OK
+
+ESP32 -> LCD/LED: "Sistema iniciado"
+
+loop {
+
+    ESP32 -> MQTT/Ubidots: verificarConectividade()
+
+    ESP32 -> Sensores: lerAcelerometro()
+    ESP32 <- Sensores: ax, ay, az
+
+    ESP32 -> Sensores: lerPiezoeletrico()
+    ESP32 <- Sensores: vib
+
+    ESP32 -> LCD/LED:
+        "Acel: ax"
+        "Vibr: vib"
+
+    ESP32 -> MQTT/Ubidots: enviarDadosMQTT(ax, ay, az, vib)
+
+}
+
+```
 
 ---
 
