@@ -1156,28 +1156,29 @@ _Nesta seção, detalhe os resultados obtidos com a implementação, de acordo c
 
 ### 3.4.4. Protótipo Físico do Projeto (online) (sprint 4)
 
-&emsp;Esta seção descreve cenários de uso representativos do protótipo físico, evidenciando exemplos de interação entre o usuário e o sistema. São contemplados tanto casos de sucesso quanto situações de falha, sempre em conformidade com os objetivos definidos para a solução. Para facilitar a compreensão, os fluxos de teste são apresentados por meio de diagramas de sequência UML, complementados por ilustrações do dashboard e descrições detalhadas dos testes realizados.  
+&emsp;Esta seção descreve cenários de uso representativos do protótipo físico, evidenciando exemplos de interação entre o usuário e o sistema. São contemplados tanto casos de sucesso quanto situações de falha, sempre em conformidade com os objetivos definidos para a solução. Para facilitar a compreensão, os fluxos de teste são apresentados por meio de diagramas de sequência UML, complementados por ilustrações do dashboard e descrições detalhadas dos testes realizados.
 
-&emsp;Um protótipo físico foi desenvolvido com o propósito de oferecer uma visão concreta da solução e possibilitar a validação preliminar das funcionalidades planejadas. Esse protótipo também viabiliza a execução de testes funcionais, assegurando que a interface e a experiência do usuário estejam alinhadas às expectativas.  
+&emsp;Um protótipo físico foi desenvolvido com o propósito de oferecer uma visão concreta da solução e possibilitar a validação preliminar das funcionalidades planejadas. Esse protótipo também viabiliza a execução de testes funcionais, assegurando que a interface e a experiência do usuário estejam alinhadas às expectativas.
 
-&emsp;O diagrama de sequência UML (GeeksforGeeks, 2017) representa as interações dinâmicas e a ordem das mensagens trocadas entre os diferentes componentes do sistema. Ele fornece uma visão estruturada dos processos, favorecendo a compreensão do fluxo de informações e servindo como documentação essencial para futuras manutenções, expansões ou melhorias.  
+&emsp;O diagrama de sequência UML (GeeksforGeeks, 2017) representa as interações dinâmicas e a ordem das mensagens trocadas entre os diferentes componentes do sistema. Ele fornece uma visão estruturada dos processos, favorecendo a compreensão do fluxo de informações e servindo como documentação essencial para futuras manutenções, expansões ou melhorias .
+
+-----
 
 ### Configuração e Evidências do Protótipo Físico
 
-O protótipo foi desenvolvido utilizando o microcontrolador **ESP32**, integrado a sensores, dispositivos de saída, atuadores e elementos de comunicação serial. Os componentes listados a seguir comprovam o atendimento aos requisitos mínimos de hardware e lógica de negócio.
+&emsp;O protótipo foi desenvolvido utilizando o microcontrolador **ESP32**, integrado a sensores, dispositivos de saída, atuadores e elementos de comunicação serial. Os componentes listados a seguir comprovam o atendimento aos requisitos mínimos de hardware e lógica de negócio.
 
 #### Requisitos de Hardware Atendidos
+* **Sensores (Entrada):**
+        **Acelerômetro MPU6050:** Responsável pela medição de aceleração em $m/s^2$. Atende simultaneamente ao requisito de sensor **digital** e ao uso de **comunicação serial (I2C)**.
 
-#### Sensores (Entrada)
-
-* **Acelerômetro MPU6050:** Responsável pela medição de aceleração em m/s². Atende simultaneamente ao requisito de sensor digital e ao uso de comunicação serial (I2C).
 <div align='center'>
 <sup>Figura X: Sensor MPU-6050</sup>
 <img src="../assets/ACEL.png" />
 <sup>Fonte: Material produzido pelos autores (2025).</sup>
 </div>
 
-* **Sensor Piezoelétrico (Analógico):** Utilizado para detectar níveis de vibração por meio de leitura ADC, atendendo ao requisito de sensor analógico.
+**Sensor Piezoelétrico (Analógico):** Utilizado para detectar níveis de vibração por meio de leitura ADC, atendendo ao requisito de **sensor analógico**.
 
 <div align='center'>
 <sup>Figura X: Sensor Piezoelétrico</sup>
@@ -1185,11 +1186,10 @@ O protótipo foi desenvolvido utilizando o microcontrolador **ESP32**, integrado
 <sup>Fonte: Material produzido pelos autores (2025).</sup>
 </div>
 
-### Saídas Informacionais (LEDs)
-
-* **LED Verde (Status de aceleração):** Indica que a aceleração está dentro dos padrões e está conectado ao Broker MQTT.
-* **LED Amarelo (Status de aceleração):** Indica que a taxa de aceleração está ficando alta.
-* **LED Vermelho (Status de alerta de aceleração):** Indica condição de aceleração crítica ou falha de envio.
+**Saídas Informacionais (LEDs):**
+      *  **LED Verde (Status de aceleração/Conexão):** Indica que a aceleração está dentro dos padrões e está conectado ao Broker MQTT.
+      *  **LED Amarelo (Status de aceleração/Atenção):** Indica que a taxa de aceleração está ficando alta.
+      *  **LED Vermelho (Status de alerta de aceleração/Falha):** Indica condição de aceleração **crítica** ou falha de envio.
 
 <div align='center'>
 <sup>Figura X: LEDs</sup>
@@ -1197,10 +1197,11 @@ O protótipo foi desenvolvido utilizando o microcontrolador **ESP32**, integrado
 <sup>Fonte: Material produzido pelos autores (2025).</sup>
 </div>
 
-#### Entradas Booleanas (Botões)
 
-* **Botão RESET:** Permite reinicializar o protótipo ou recarregar a conexão.
-* **Botão TESTE:** Força a leitura de uma condição crítica para verificação das regras de negócio.
+**Entradas Booleanas (Botões):**
+      *  **Botão RESET:** Permite reinicializar o protótipo ou recarregar a conexão.
+      *  **Botão TESTE (Gravação):** Força a leitura de uma condição crítica para verificação das regras de negócio.
+
 
 <div align='center'>
 <sup>Figura X: Botões de navegação</sup>
@@ -1208,56 +1209,69 @@ O protótipo foi desenvolvido utilizando o microcontrolador **ESP32**, integrado
 <sup>Fonte: Material produzido pelos autores (2025).</sup>
 </div>
 
-#### Atuador / Alerta
 
-* **Buzzer:** Acionado quando o botão de gravação do cartão micro sd é ativado/desativado.
+  * **Atuador / Alerta:**
+      *  **Buzzer (Atuador Sonoro):** É acionado quando o botão de gravação do cartão micro sd é ativado/desativado, fornecendo *feedback tátil/auditivo* para o controle da persistência de dados.
 
 <div align='center'>
 <sup>Figura X: Indicador sonoro (buzzer)
-</sup>
 
+</sup>
 <img src="../assets/buzzer.png" />
 
-<sup>Fonte: Material produzido pelos autores (2025).</sup>
+<sup>Fonte: Material produzido pelos autores (2025).
+
+</sup>
 </div>
 
-#### Comunicação Serial
 
-* **LCD I2C (16x2):** Utilizado para exibir valores de vibração/aceleração e estados gerais do sistema, validando o uso de protocolo serial I2C.
+* **Comunicação Serial:**
+-**LCD I2C (16x2):** Utilizado para exibir valores de vibração/aceleração e estados gerais do sistema, validando o uso de **protocolo serial I2C**.
 
 <div align='center'>
-<sup>Figura X: Protótipo físico</sup>
+<sup>Figura X: Display LCD</sup>
 
 <img src="../assets/prototipo_sprint3_circuito.png" />
+
 <sup>Fonte: Material produzido pelos autores (2025).</sup>
 </div>
 
--------
+-----
 
-#### Evidências do Dashboard e Comunicação MQTT
+### Evidências do Dashboard e Comunicação MQTT
 
-A comunicação dos dados coletados é realizada via protocolo **MQTT**, com o **Broker MQTT** intermediando as mensagens enviadas pelo ESP32. O Ubidots recebe, registra e exibe os dados em tempo real.
+ A comunicação dos dados coletados é realizada via protocolo **MQTT**, com o **Broker MQTT** intermediando as mensagens enviadas pelo ESP32.  O Ubidots recebe, registra e exibe os dados em tempo real.
 
 #### Comprovação dos Requisitos de Comunicação
 
-* **Comunicação MQTT:** Evidenciada pelos registros do Serial Monitor mostrando conexão bem-sucedida e publicação de dados.
-* **Dashboard:** Evidenciado por gráficos recebendo valores de aceleração (x,y,z) e vibração (analógico).
-
+  *  **Comunicação MQTT:** Evidenciada pelos registros do Serial Monitor mostrando conexão bem-sucedida e publicação de dados.
+  *  **Dashboard (Ubidots):** Evidenciado por gráficos recebendo valores de aceleração (x,y,z) e vibração (analógico).
 
 <div align='center'>
-<sup>Figura X: Interface do Ubidots.</sup>
+<sup>Figura X: Ubidots</sup>
+
 <img src="../assets/prototipo_sprint3_ubidots.png" />
 <sup>Fonte: Material produzido pelos autores (2025).</sup>
 </div>
 
--------
-## Diagrama UML Completo
+-----
 
-#### Caso de Teste - Sucesso
+### Diagramas de Sequência UML (Casos de Teste)
 
-<img src="../assets/caso_sucesso.png"/>
+Os diagramas de sequência a seguir descrevem os fluxos de interação entre os objetos do sistema, demonstrando o comportamento esperado em situações de sucesso e falha.
+
+#### 3.1. Caso de Teste 1 - Sucesso (Inicialização e Envio Normal)
+
+**Objetivo:** Verificar o fluxo completo de inicialização do sistema, configuração do BLE, leitura dos sensores e envio contínuo dos dados via MQTT sob condições operacionais normais.
+
+<div align='center'\>
+<sup\>Figura X: Diagrama completo UML</sup\>
+<img src="../assets/caso_sucesso.png" />
+<sup\>Fonte: Material produzido pelos autores (2025).\</sup\>
+</div>
 
 #### Diagrama de sequência
+
 ```
 Motorista -> ESP32: Pressiona botão / liga dispositivo
 
@@ -1269,8 +1283,8 @@ ESP32 -> BLEService: setupBLE()
 ESP32 -> LCD/LED: "Selecione a pista"
 
 loopSelecao {
-    ESP32 -> BLEService: isTrackSelected()
-    ESP32 <- BLEService: false
+    ESP32 -> BLEService: isTrackSelected()
+    ESP32 <- BLEService: false
 }
 ESP32 <- BLEService: true
 ESP32 -> LCD/LED: Exibe pista selecionada
@@ -1282,27 +1296,32 @@ ESP32 -> LCD/LED: "Sistema iniciado"
 
 loop {
 
-    ESP32 -> MQTT/Ubidots: verificarConectividade()
+    ESP32 -> MQTT/Ubidots: verificarConectividade()
 
-    ESP32 -> Sensores: lerAcelerometro()
-    ESP32 <- Sensores: ax, ay, az
+    ESP32 -> Sensores: lerAcelerometro()
+    ESP32 <- Sensores: ax, ay, az
 
-    ESP32 -> Sensores: lerPiezoeletrico()
-    ESP32 <- Sensores: vib
+    ESP32 -> Sensores: lerPiezoeletrico()
+    ESP32 <- Sensores: vib
 
-    ESP32 -> LCD/LED:
-        "Acel: ax"
-        "Vibr: vib"
+    ESP32 -> LCD/LED:
+        "Acel: ax"
+        "Vibr: vib"
 
-    ESP32 -> MQTT/Ubidots: enviarDadosMQTT(ax, ay, az, vib)
+    ESP32 -> MQTT/Ubidots: enviarDadosMQTT(ax, ay, az, vib)
 
 }
-
 ```
-### Caso de Teste - Fracasso
 
-#### Diagrama UML Completo (Falha no envio para Ubidots)
-<img src="../assets/caso_erro.png"/>
+#### 3.2. Caso de Teste 2 - Fracasso (Falha no envio para Ubidots)
+
+**Objetivo:** Verificar a reação do sistema quando ocorre uma falha na publicação dos dados no Broker MQTT, garantindo que o sistema sinalize o erro (LED Amarelo/Vermelho) e mantenha o monitoramento.
+
+<div align='center'\>
+<sup\>Figura X: Diagrama completo UML</sup\>
+<img src="../assets/caso_erro.png" />
+<sup\>Fonte: Material produzido pelos autores (2025).\</sup\>
+</div>
 
 #### Diagrama de sequência
 
@@ -1318,35 +1337,39 @@ ESP32 -> LCD/LED: "Sistema iniciado"
 
 loop {
 
-    ESP32 -> MQTT/Ubidots: verificarConectividade()
-    MQTT/Ubidots -> ESP32: OK
+    ESP32 -> MQTT/Ubidots: verificarConectividade()
+    MQTT/Ubidots -> ESP32: OK
 
-    ESP32 -> Sensores: lerAcelerometro()
-    ESP32 <- Sensores: ax, ay, az
+    ESP32 -> Sensores: lerAcelerometro()
+    ESP32 <- Sensores: ax, ay, az
 
-    ESP32 -> Sensores: lerPiezoeletrico()
-    ESP32 <- Sensores: vib
+    ESP32 -> Sensores: lerPiezoeletrico()
+    ESP32 <- Sensores: vib
 
-    ESP32 -> LCD/LED:
-        "Acel: ax"
-        "Vibr: vib"
+    ESP32 -> LCD/LED:
+        "Acel: ax"
+        "Vibr: vib"
 
-    -----------------------------------------------------
-    --- ERRO NO ENVIO DE DADOS PARA O UBIDOTS ----------
-    -----------------------------------------------------
+    -----------------------------------------------------
+    --- ERRO NO ENVIO DE DADOS PARA O UBIDOTS ----------
+    -----------------------------------------------------
 
-    ESP32 -> MQTT/Ubidots: enviarDadosMQTT(ax, ay, az, vib)
-    MQTT/Ubidots -> ESP32: ERRO (falha no publish)
+    ESP32 -> MQTT/Ubidots: enviarDadosMQTT(ax, ay, az, vib)
+    MQTT/Ubidots -> ESP32: ERRO (falha no publish)
 
-    ESP32 -> LCD/LED: "Erro no envio"
-    ESP32 -> LCD/LED: LED Amarelo (alerta)
+    ESP32 -> LCD/LED: "Erro no envio"
+    ESP32 -> LCD/LED: LED Amarelo (alerta)
 
 }
 ```
 
-##### Conclusão
-&emsp;O dispositivo IoT opera segundo uma sequência estruturada, capaz de ser adaptada a diferentes contextos de uso. Foram definidos cenários representativos que demonstram o funcionamento do sistema, acompanhados de casos de teste voltados à sua validação. A utilização de diagramas de sequência UML, em conjunto com a análise detalhada do comportamento do sistema, garante uma operação eficiente e confiável. 
+-----
 
+### Conclusões
+
+  O dispositivo IoT opera segundo uma sequência estruturada, capaz de ser adaptada a diferentes contextos de uso.  Foram definidos cenários representativos que demonstram o funcionamento do sistema, acompanhados de casos de teste voltados à sua validação.  A utilização de diagramas de sequência UML, em conjunto com a análise detalhada do comportamento do sistema, garante uma operação eficiente e confiável.
+
+ O protótipo provou-se **funcional** e **completo**, atendendo a todos os requisitos de hardware e comunicação: os **2 sensores distintos** (digital/analógico), **comunicação serial I2C/MQTT** e os **múltiplos alertas** (LEDs e Buzzer). Os LEDs (Amarelo/Vermelho) sinalizam a regra de negócio central (aceleração), enquanto o Buzzer fornece o feedback sonoro para a gravação de dados, validando o conjunto de atuadores do projeto.
 
 ### 3.4.5. Protótipo Final do Projeto (sprint 5)
 
