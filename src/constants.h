@@ -28,13 +28,13 @@
 #define SD_MISO_PIN 19     // Master In Slave Out
 #define SD_SCK_PIN 18      // Serial Clock
 
-// Saídas (LEDs)
+// Saídas (LEDs) - Pinos ajustados para evitar conflito com SD Card
 #define PIN_LED_VERDE_1 26
 #define PIN_LED_VERDE_2 25
 #define PIN_LED_AMARELO_1 33
 #define PIN_LED_AMARELO_2 32
-#define PIN_LED_VERMELHO_1 19
-#define PIN_LED_VERMELHO_2 18
+#define PIN_LED_VERMELHO_1 27  // Alterado de 19 para 27 (evita conflito com SD_MISO)
+#define PIN_LED_VERMELHO_2 12  // Alterado de 18 para 12 (evita conflito com SD_SCK)
 
 /* ==========================================================================
    2. CONFIGURAÇÃO DE REDE - WIFI

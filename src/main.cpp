@@ -114,7 +114,9 @@ void setup() {
   iniciarWatchdogConectividade();
 
   /* ----------- Seleção de Pista via BLE ----------- */
+  Serial.println("Preparando LCD para seleção de pista...");
   LCD(MSG_LCD_AGUARDANDO, MSG_LCD_ESCOLHA);
+  Serial.println("LCD atualizado. Aguardando seleção de pista via BLE...");
 
   while (!isTrackSelected()) {
     delay(TRACK_SELECT_DELAY_MS);
