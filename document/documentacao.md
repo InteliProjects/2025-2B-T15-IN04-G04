@@ -1156,17 +1156,100 @@ _Nesta seção, detalhe os resultados obtidos com a implementação, de acordo c
 
 ### 3.4.4. Protótipo Físico do Projeto (online) (sprint 4)
 
-&emsp;Esta seção descreve cenários de uso representativos do dispositivo IoT, evidenciando exemplos de interação entre o usuário e o sistema. São contemplados tanto casos de sucesso quanto situações de falha, sempre em conformidade com os objetivos definidos para a solução. Para facilitar a compreensão, os fluxos de teste são apresentados por meio de diagramas de sequência UML, complementados por ilustrações do dashboard e descrições detalhadas dos testes realizados.  
+&emsp;Esta seção descreve cenários de uso representativos do protótipo físico, evidenciando exemplos de interação entre o usuário e o sistema. São contemplados tanto casos de sucesso quanto situações de falha, sempre em conformidade com os objetivos definidos para a solução. Para facilitar a compreensão, os fluxos de teste são apresentados por meio de diagramas de sequência UML, complementados por ilustrações do dashboard e descrições detalhadas dos testes realizados.  
 
 &emsp;Um protótipo físico foi desenvolvido com o propósito de oferecer uma visão concreta da solução e possibilitar a validação preliminar das funcionalidades planejadas. Esse protótipo também viabiliza a execução de testes funcionais, assegurando que a interface e a experiência do usuário estejam alinhadas às expectativas.  
 
 &emsp;O diagrama de sequência UML (GeeksforGeeks, 2017) representa as interações dinâmicas e a ordem das mensagens trocadas entre os diferentes componentes do sistema. Ele fornece uma visão estruturada dos processos, favorecendo a compreensão do fluxo de informações e servindo como documentação essencial para futuras manutenções, expansões ou melhorias.  
 
+### Configuração e Evidências do Protótipo Físico
 
-### Caso de Teste - Sucesso
+O protótipo foi desenvolvido utilizando o microcontrolador **ESP32**, integrado a sensores, dispositivos de saída, atuadores e elementos de comunicação serial. Os componentes listados a seguir comprovam o atendimento aos requisitos mínimos de hardware e lógica de negócio.
 
-#### Diagrama de Classe
+#### Requisitos de Hardware Atendidos
 
+#### Sensores (Entrada)
+
+* **Acelerômetro MPU6050:** Responsável pela medição de aceleração em m/s². Atende simultaneamente ao requisito de sensor digital e ao uso de comunicação serial (I2C).
+<div align='center'>
+<sup>Figura X: Sensor MPU-6050</sup>
+<img src="../assets/ACEL.png" />
+<sup>Fonte: Material produzido pelos autores (2025).</sup>
+</div>
+
+* **Sensor Piezoelétrico (Analógico):** Utilizado para detectar níveis de vibração por meio de leitura ADC, atendendo ao requisito de sensor analógico.
+
+<div align='center'>
+<sup>Figura X: Sensor Piezoelétrico</sup>
+<img src="../assets/piezo.png" />
+<sup>Fonte: Material produzido pelos autores (2025).</sup>
+</div>
+### Saídas Informacionais (LEDs)
+
+* **LED Verde (Status de aceleração):** Indica que a aceleração está dentro dos padrões e está conectado ao Broker MQTT.
+* **LED Amarelo (Status de aceleração):** Indica que a taxa de aceleração está ficando alta.
+* **LED Vermelho (Status de alerta de aceleração):** Indica condição de aceleração crítica ou falha de envio.
+
+<div align='center'>
+<sup>Figura X: LEDs</sup>
+<img src="../assets/leds.png" />
+<sup>Fonte: Material produzido pelos autores (2025).</sup>
+</div>
+
+#### Entradas Booleanas (Botões)
+
+* **Botão RESET:** Permite reinicializar o protótipo ou recarregar a conexão.
+* **Botão TESTE:** Força a leitura de uma condição crítica para verificação das regras de negócio.
+
+<div align='center'>
+<sup>Figura X: Botões de navegação</sup>
+<img src="../assets/BOT.png" />
+<sup>Fonte: Material produzido pelos autores (2025).</sup>
+</div>
+
+#### Atuador / Alerta
+
+* **Buzzer:** Acionado quando o botão de gravação do cartão micro sd é ativado/desativado.
+
+<div align='center'>
+<sup>Figura X: Indicador sonoro (buzzer)</sup>
+<img src="../assets/buzzer.png" />
+
+<sup>Fonte: Material produzido pelos autores (2025).</sup>
+</div>
+
+#### Comunicação Serial
+
+* **LCD I2C (16x2):** Utilizado para exibir valores de vibração/aceleração e estados gerais do sistema, validando o uso de protocolo serial I2C.
+
+<div align='center'>
+<sup>Figura X: Protótipo físico</sup>
+<img src="../assets/prototipo_sprint3_circuito.png" />
+<sup>Fonte: Material produzido pelos autores (2025).</sup>
+</div>
+
+-------
+
+#### Evidências do Dashboard e Comunicação MQTT
+
+A comunicação dos dados coletados é realizada via protocolo **MQTT**, com o **Broker MQTT** intermediando as mensagens enviadas pelo ESP32. O Ubidots recebe, registra e exibe os dados em tempo real.
+
+#### Comprovação dos Requisitos de Comunicação
+
+* **Comunicação MQTT:** Evidenciada pelos registros do Serial Monitor mostrando conexão bem-sucedida e publicação de dados.
+* **Dashboard:** Evidenciado por gráficos recebendo valores de aceleração (x,y,z) e vibração (analógico).
+
+
+<div align='center'>
+<sup>Figura X: Interface do Ubidots.</sup>
+<img src="../assets/prototipo_sprint3_ubidots.png" />
+<sup>Fonte: Material produzido pelos autores (2025).</sup>
+</div>
+
+-------
+## Diagrama UML Completo
+
+#### Caso de Teste - Sucesso
 
 <img src="../assets/caso_sucesso.png"/>
 
@@ -1214,8 +1297,10 @@ loop {
 ```
 ### Caso de Teste - Fracasso
 
-#### Diagrama de classe (Falha no envio para Ubidots)
+#### Diagrama UML Completo (Falha no envio para Ubidots)
 <img src="../assets/caso_erro.png"/>
+
+#### Diagrama de sequência
 
 ```
 Motorista -> ESP32: Liga o dispositivo
@@ -1287,6 +1372,8 @@ ROTHER, Mike; SHOOK, John. Aprendendo a Enxergar: mapeando o fluxo de valor para
 TECNICON. **O que é Bill of Materials (BOM), para que serve e como usar na manufatura**. Tecnicon Blog, 14 out. 2022. Disponível em: https://www.tecnicon.com.br/blog/534-O_que_e_Bill_of_Materials_BOM_para_que_serve_e_como_usar_na_manufatura. Acesso em: 23 out. 2025.
 
 TRIBUNAL REGIONAL DO TRABALHO (9. Região). PDS – Processo de Desenvolvimento de Software do TRT 9ª Região. Curitiba: Secretaria de Tecnologia da Informação (STI), [s.d.]. Disponível em: https://www.trt9.jus.br/pds/index.htm. Acesso em: 22 out. 2025.
+
+GeeksforGeeks. “Unified Modeling Language (UML) | Sequence Diagrams.” GeeksforGeeks, 27 Oct. 2017, www.geeksforgeeks.org/unified-modeling-language-uml-sequence-diagrams/.
 
 ## <a name="c6"></a>6. Anexos
 
