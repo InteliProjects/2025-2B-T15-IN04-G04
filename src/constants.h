@@ -19,8 +19,9 @@
 #define I2C_ADDR_LCD 0x27
 
 // Entradas
-#define PIN_PIEZO 36       // VP (Sensor de Vibração)
-#define PIN_BOTAO_RESET 14 // Botão Físico (toggle de gravação SD)
+#define PIN_PIEZO 36         // VP (Sensor de Vibração)
+#define PIN_BOTAO_RESET 4    // Botão de Reset do Sistema
+#define PIN_BOTAO_GRAVACAO 14 // Botão de Toggle Gravação SD
 
 // SD Card (SPI)
 #define SD_CS_PIN 5        // Chip Select
@@ -35,6 +36,9 @@
 #define PIN_LED_AMARELO_2 32
 #define PIN_LED_VERMELHO_1 27  // Alterado de 19 para 27 (evita conflito com SD_MISO)
 #define PIN_LED_VERMELHO_2 12  // Alterado de 18 para 12 (evita conflito com SD_SCK)
+
+// Buzzer
+#define PIN_BUZZER 13          // Buzzer piezoelétrico para alertas sonoros
 
 /* ==========================================================================
    2. CONFIGURAÇÃO DE REDE - WIFI
@@ -87,14 +91,22 @@ const int THRESHOLD_PIEZO_CRITICO = 900;
 const int PIEZO_NUM_LEITURAS = 10;
 
 /* ==========================================================================
-   6. CONFIGURAÇÃO BLE (BLUETOOTH LOW ENERGY)
+   6. CONFIGURAÇÃO DO BUZZER
+   ========================================================================== */
+const int BUZZER_FREQ_ALERTA = 2000;      // Frequência em Hz para alerta
+const int BUZZER_FREQ_CRITICO = 3000;     // Frequência em Hz para crítico
+const int BUZZER_DURACAO_BEEP_MS = 200;   // Duração do beep em ms
+const int BUZZER_INTERVALO_BEEP_MS = 100; // Intervalo entre beeps
+
+/* ==========================================================================
+   7. CONFIGURAÇÃO BLE (BLUETOOTH LOW ENERGY)
    ========================================================================== */
 #define BLE_DEVICE_NAME "ESP32-CarSensor"
 #define BLE_SERVICE_UUID "181A"        // Serviço genérico
 #define BLE_CHARACTERISTIC_UUID "2A57" // Característica de tipo de pista
 
 /* ==========================================================================
-   7. WATCHDOG DE CONECTIVIDADE
+   8. WATCHDOG DE CONECTIVIDADE
    ========================================================================== */
 const unsigned long WIFI_CHECK_INTERVAL_MS = 10000; // Verifica WiFi a cada 10s
 const unsigned long MQTT_CHECK_INTERVAL_MS = 5000;  // Verifica MQTT a cada 5s

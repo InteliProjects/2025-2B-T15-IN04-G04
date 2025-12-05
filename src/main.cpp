@@ -67,6 +67,9 @@ void setup() {
   gerenciadorLEDs.inicializar();
 
   pinMode(PIN_BOTAO_RESET, INPUT_PULLUP);
+  pinMode(PIN_BOTAO_GRAVACAO, INPUT_PULLUP);
+  pinMode(PIN_BUZZER, OUTPUT);
+  digitalWrite(PIN_BUZZER, LOW);
 
   for(int i=0;i<PIEZO_NUM_LEITURAS;i++) leiturasPiezo[i] = 0;
 
@@ -136,18 +139,39 @@ void loop() {
   /* ----------- MQTT KeepAlive ----------- */
   verificarConectividade();
 
+  /* ----------- Botão de Reset do Sistema ----------- */
+  static unsigned long lastDebounceReset = 0;
+  static int estadoReset = HIGH;
+  static int ultimoEstadoReset = HIGH;
+
+  int leituraReset = digitalRead(PIN_BOTAO_RESET);
+  if (leituraReset != ultimoEstadoReset) lastDebounceReset = millis();
+
+  if (millis() - lastDebounceReset > BUTTON_DEBOUNCE_MS) {
+    if (leituraReset != estadoReset) {
+      estadoReset = leituraReset;
+      if (estadoReset == LOW) {
+        LCD("RESET SISTEMA", "Reiniciando...", 1500);
+        Serial.println(">>> RESETANDO SISTEMA <<<");
+        delay(1500);
+        ESP.restart();
+      }
+    }
+  }
+  ultimoEstadoReset = leituraReset;
+
   /* ----------- Botão de Toggle Gravação SD ----------- */
-  static unsigned long lastDebounce = 0;
-  static int estado = HIGH;
-  static int ultimoEstado = HIGH;
+  static unsigned long lastDebounceGravacao = 0;
+  static int estadoGravacao = HIGH;
+  static int ultimoEstadoGravacao = HIGH;
 
-  int leitura = digitalRead(PIN_BOTAO_RESET);
-  if (leitura != ultimoEstado) lastDebounce = millis();
+  int leituraGravacao = digitalRead(PIN_BOTAO_GRAVACAO);
+  if (leituraGravacao != ultimoEstadoGravacao) lastDebounceGravacao = millis();
 
-  if (millis() - lastDebounce > BUTTON_DEBOUNCE_MS) {
-    if (leitura != estado) {
-      estado = leitura;
-      if (estado == LOW) {
+  if (millis() - lastDebounceGravacao > BUTTON_DEBOUNCE_MS) {
+    if (leituraGravacao != estadoGravacao) {
+      estadoGravacao = leituraGravacao;
+      if (estadoGravacao == LOW) {
         // Toggle do estado de gravação
         gravandoDados = !gravandoDados;
         
@@ -155,15 +179,27 @@ void loop() {
           LCD("Gravacao ON", "Salvando dados...", 800);
           Serial.println(">>> INICIANDO GRAVAÇÃO DE DADOS NO SD <<<");
           contadorGravacao = 0;
+          // Beep de confirmação - 2 beeps curtos
+          tone(PIN_BUZZER, 2500);
+          delay(100);
+          noTone(PIN_BUZZER);
+          delay(50);
+          tone(PIN_BUZZER, 2500);
+          delay(100);
+          noTone(PIN_BUZZER);
         } else {
           LCD("Gravacao OFF", "Dados pausados", 800);
           Serial.println(">>> GRAVAÇÃO DE DADOS PAUSADA <<<");
           Serial.printf("Total de registros gravados: %lu\n", contadorGravacao);
+          // Beep de confirmação - 1 beep longo
+          tone(PIN_BUZZER, 1500);
+          delay(300);
+          noTone(PIN_BUZZER);
         }
       }
     }
   }
-  ultimoEstado = leitura;
+  ultimoEstadoGravacao = leituraGravacao;
 
   /* ----------- MPU6050 ----------- */
   float ax, ay, az;
@@ -195,6 +231,37 @@ void loop() {
   else if (vib < THRESHOLD_PIEZO_ALTO) nivel = "MEDIA";
   else if (vib < THRESHOLD_PIEZO_CRITICO) nivel = "ALTA";
   else nivel = "CRITICA";
+
+  /* ----------- Buzzer - Alerta Sonoro ----------- */
+  static unsigned long ultimoBuzzer = 0;
+  static bool buzzerAtivo = false;
+  
+  if (nivel == "CRITICA") {
+    unsigned long agora = millis();
+    if (agora - ultimoBuzzer >= (buzzerAtivo ? BUZZER_DURACAO_BEEP_MS : BUZZER_INTERVALO_BEEP_MS)) {
+      ultimoBuzzer = agora;
+      buzzerAtivo = !buzzerAtivo;
+      if (buzzerAtivo) {
+        tone(PIN_BUZZER, BUZZER_FREQ_CRITICO);
+      } else {
+        noTone(PIN_BUZZER);
+      }
+    }
+  } else if (nivel == "ALTA") {
+    unsigned long agora = millis();
+    if (agora - ultimoBuzzer >= (buzzerAtivo ? BUZZER_DURACAO_BEEP_MS : BUZZER_INTERVALO_BEEP_MS * 3)) {
+      ultimoBuzzer = agora;
+      buzzerAtivo = !buzzerAtivo;
+      if (buzzerAtivo) {
+        tone(PIN_BUZZER, BUZZER_FREQ_ALERTA);
+      } else {
+        noTone(PIN_BUZZER);
+      }
+    }
+  } else {
+    noTone(PIN_BUZZER);
+    buzzerAtivo = false;
+  }
 
   /* ----------- LCD ----------- */
   lcd.clear();
