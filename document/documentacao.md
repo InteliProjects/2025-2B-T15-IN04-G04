@@ -1216,41 +1216,48 @@ loop {
 }
 
 ```
-
----
-
 ## Caso de Teste 2 — Fracasso
 
-<img src="../assets/fracasso.png"/>
+#### Diagrama de classe (Erro – Falha no envio para Ubidots)
+<img src="../assets/caso_erro.png"/>
 
-### Fluxo da Execução
+```
+Motorista -> ESP32: Liga o dispositivo
 
-#### Motorista → Protótipo
-- O motorista solicita uma nova leitura.
-- O protótipo inicia o processamento dos dados.
+ESP32 -> LCD/LED: "Inicializando..."
+ESP32 -> MQTT/Ubidots: iniciarWiFi()
+ESP32 -> MQTT/Ubidots: iniciarMQTT()
+ESP32 -> BLEService: setupBLE()
+ESP32 -> Sensores: inicializar MPU6050
+ESP32 -> LCD/LED: "Sistema iniciado"
 
-#### Protótipo → Piezo Elétrico
-- O protótipo solicita a leitura.
-- O piezo envia uma vibração aceitável (900 Hz).
+loop {
 
-#### Protótipo
-- Processa e empacota os dados.
-- Aciona o LED amarelo, indicando estado de atenção ou possível anomalia.
+    ESP32 -> MQTT/Ubidots: verificarConectividade()
+    MQTT/Ubidots -> ESP32: OK
 
-#### Protótipo → Acelerômetro
-- Obtém a aceleração medida: **4 m/s²**.
+    ESP32 -> Sensores: lerAcelerometro()
+    ESP32 <- Sensores: ax, ay, az
 
-#### Protótipo → Broker MQTT
-Ao tentar realizar o publish no Ubidots, ocorre falha devido a um dos fatores:
+    ESP32 -> Sensores: lerPiezoeletrico()
+    ESP32 <- Sensores: vib
 
-- Broker MQTT indisponível
-- Timeout
-- Conexão recusada
+    ESP32 -> LCD/LED:
+        "Acel: ax"
+        "Vibr: vib"
 
-### Resultado Final
-- Não foi possível enviar os dados ao broker.
-- LED amarelo permanece aceso, indicando falha de comunicação.
-- Nenhum registro é inserido na plataforma.
+    -----------------------------------------------------
+    --- ERRO NO ENVIO DE DADOS PARA O UBIDOTS ----------
+    -----------------------------------------------------
+
+    ESP32 -> MQTT/Ubidots: enviarDadosMQTT(ax, ay, az, vib)
+    MQTT/Ubidots -> ESP32: ERRO (falha no publish)
+
+    ESP32 -> LCD/LED: "Erro no envio"
+    ESP32 -> LCD/LED: LED Amarelo (alerta)
+
+}
+```
 
 ### 3.4.5. Protótipo Final do Projeto (sprint 5)
 
