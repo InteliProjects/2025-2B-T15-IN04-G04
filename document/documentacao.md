@@ -836,7 +836,9 @@ _Vídeo de explicação sobre a arquitetura da solução: https://youtu.be/Bwv5R
 
 ### 3.3.4. Arquitetura do Protótipo (sprint 4)
 
-(Insira aqui o link do vídeo explicando a arquitetura do protótipo físico.)
+Clique no link abaixo para assistir ao vídeo explicando a arquitetura física:
+
+[Assista ao vídeo da Arquitetura Física](https://youtu.be/l9q2-vRft_g)
 
 &emsp;O protótipo físico desenvolvido para a Sprint 4 integra sensores, conectividade sem fio e dashboard no browser, formando um sistema completo capaz de coletar sinais de aceleração e vibração durante testes automotivos. Ele é montado sobre um microcontrolador ESP32, responsável pelo processamento local, controle de hardware e transmissão de dados à nuvem via MQTT.
 &emsp;A arquitetura também inclui uma etapa inicial de configuração via Bluetooth Low Energy (BLE), utilizada para registrar o tipo de pista antes do início do teste.
