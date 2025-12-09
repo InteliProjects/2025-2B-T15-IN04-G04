@@ -44,13 +44,52 @@ Inclua um link para o vídeo de demonstração do funcionamento de seu projeto (
 
 Dentre os arquivos e pastas presentes na raiz do projeto, definem-se:
 
-- <b>assets</b>: aqui estão os arquivos relacionados a parte gráfica do projeto, ou seja, as imagens e vídeos que os representam (O logo do grupo pode ser adicionado nesta pasta).
+## Estrutura de Diretórios do Projeto
 
-- <b>document</b>: aqui estão todos os documentos do projeto, incluindo o manual de instruções (se aplicável). Há também uma pasta denominada <b>outros</b> onde estão presentes outros documentos complementares.
+A organização dos arquivos deste projeto foi definida de forma modular, visando facilitar a manutenção, a escalabilidade e a compreensão do sistema.
 
-- <b>src</b>: Todo o código fonte criado para o desenvolvimento do projeto, incluindo firmware, notebooks, backend e frontend, se aplicáveis.
+- **assets/**  
+  Contém os arquivos gráficos do projeto, como imagens, fotos da montagem, diagramas, capturas de tela dos testes e vídeos de demonstração utilizados na documentação.
 
-- <b>README.md</b>: arquivo que serve como guia e explicação geral sobre o projeto (o mesmo que você está lendo agora).
+- **document/**  
+  Reúne toda a documentação do projeto, incluindo o manual de instruções, relatórios técnicos e a subpasta **outros/** com documentos complementares.
+
+- **src/**  
+  Contém todo o código-fonte do projeto, organizado por domínio de aplicação:
+
+  - **iot/**  
+    Código principal do dispositivo embarcado (ESP32), incluindo:
+    - **main.cpp** → Firmware principal do sistema;
+    - **constants.h** → Definições de pinos, constantes e parâmetros globais;
+    - **connectivity/** → Módulos de conectividade (Wi-Fi, watchdog de rede);
+    - **sensors/** → Módulos de leitura e processamento de sensores;
+    - **ble/** → Comunicação via Bluetooth Low Energy (BLE);
+    - **mqtt/** → Comunicação via protocolo MQTT;
+    - **leddisplay/** → Controle de LEDs e display LCD;
+    - **sd_logger/** → Gravação de dados no cartão SD.
+
+  - **www/**  
+    Interface web do sistema, contendo arquivos como:
+    - `index.html` → Estrutura da página web;
+    - `app.js` → Lógica de comunicação e controle via navegador;
+    - arquivos de estilo (CSS), quando aplicável.
+    
+- **README.md**  
+  Arquivo principal de apresentação do projeto, contendo a descrição geral, estrutura, funcionamento, instruções de uso e informações de segurança.
+
+- **.vscode/**  
+  Configurações do ambiente de desenvolvimento (Visual Studio Code), incluindo extensões e ajustes do editor utilizados no projeto.
+
+- **.pio/**  
+  Pasta gerada automaticamente pelo PlatformIO, contendo arquivos de build, dependências e configurações do ambiente embarcado.
+
+- **.gitattributes**  
+  Arquivo de configuração do Git utilizado para padronização de tratamento de arquivos no repositório.
+
+- **.gitignore**  
+  Define quais arquivos e pastas não devem ser versionados no Git, como arquivos temporários, builds e dados locais.
+
+
 
 ## 🔧 Instalação
 

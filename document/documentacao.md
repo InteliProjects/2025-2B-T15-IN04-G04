@@ -1,6 +1,5 @@
 # Documentação IoTDoc - Módulo 4 - Inteli
 
-**_Os trechos em itálico servem apenas como guia para o preenchimento da seção. Por esse motivo, não devem fazer parte da documentação final_**
 
 ## Skwid
 
@@ -12,7 +11,7 @@
 - <a href="https://www.linkedin.com/in/reimar-filho/">Reimar Filho </a>
 - <a href="https://www.linkedin.com/in/yuriboczar/">Yuri Boczar </a>
 
-<img src="../assets/inteli.png">
+<img src="../assets/inteli.png"/>
 
 ## Sumário
 
@@ -117,7 +116,7 @@ O modelo da Renault do Brasil é centrado na produção local e exportação (Co
 
 <sub>Figura 1 - 5 forças de Porter </sub>
 
-  <img src="../assets/fPorter.png">
+  <img src="../assets/fPorter.png" width = "1000"/>
 
 <sup>Fonte: Material produzido pelos autores (2025).</sup>
 
@@ -131,7 +130,7 @@ O modelo da Renault do Brasil é centrado na produção local e exportação (Co
 
 <sub>Figura 2 - Análise SWOT </sub>
 
-  <img src="../assets/swot.png">
+  <img src="../assets/swot.png" width = "1000"/>
 
 <sup>Fonte: Material produzido pelos autores (2025).</sup>
 
@@ -213,7 +212,7 @@ Esses indicadores serão monitorados por logs automáticos e validações em cam
 
 <sub>Figura 3 - Canvas Proposta de valor </sub>
 
-  <img src="../assets/canvas.png">
+  <img src="../assets/canvas.png" width = "1000"/>
 
 <sup>Fonte: Material produzido pelos autores (2025).</sup>
 
@@ -267,14 +266,14 @@ Esses indicadores serão monitorados por logs automáticos e validações em cam
 
 &nbsp;&nbsp;&nbsp;A elaboração de uma matriz de riscos e oportunidades é uma etapa fundamental para o gerenciamento estratégico de projetos, pois permite antecipar possíveis ameaças e identificar oportunidades de crescimento ou ganho de eficiência. Segundo o _Project Management Institute_ (PMBOK® Guide, 2021), a gestão de riscos compreende processos sistemáticos de identificação, análise, planejamento de resposta e monitoramento contínuo, contribuindo para reduzir incertezas e potencializar o valor entregue.
 
-&nbsp;&nbsp;&nbsp;No contexto do projeto **“Sistema IoT para Aquisição e Análise de Dados de Squeak and Rattle”**, desenvolvido em parceria com a **Renault do Brasil**, a matriz de riscos foi estruturada considerando fatores técnicos, operacionais e estratégicos que podem impactar a execução do MVP. A análise foi realizada com base na relação entre a probabilidade de ocorrência e o impacto no projeto, conforme ilustrado nas Figuras X (riscos) e Y (oportunidades).
+&nbsp;&nbsp;&nbsp;No contexto do projeto **“Sistema IoT para Aquisição e Análise de Dados de Squeak and Rattle”**, desenvolvido em parceria com a **Renault do Brasil**, a matriz de riscos foi estruturada considerando fatores técnicos, operacionais e estratégicos que podem impactar a execução do MVP. A análise foi realizada com base na relação entre a probabilidade de ocorrência e o impacto no projeto, conforme ilustrado nas Figuras 4 (riscos) e 5 (oportunidades).
 
 <div align="center">
- <sub>Figura 4 - Matriz de Riscos</sub>
+<p><sub>Figura 4 - Matriz de Riscos</sub></p>
 
-![Matriz de Riscos](../assets/riscos.jpg)
+<img src="../assets/riscos.jpg" width = "1000"/>
 
-<sup>Fonte: Material produzido pelos autores (2025).</sup>
+<p><sup>Fonte: Material produzido pelos autores (2025).</sup></p>
 
 </div>
 
@@ -315,13 +314,13 @@ Esses indicadores serão monitorados por logs automáticos e validações em cam
    - Plano de ação: Verificar condições climáticas e infraestrutura antes de cada teste, prever datas alternativas.
 
 <div align="center">
- <sub>Figura 5 - Matriz de Oportunidades</sub>
+<p><sub>Figura 5 - Matriz de Oportunidades</sub></p>
 
-![Matriz de Oportunidades](../assets/oportunidades.jpg)
+<img src="../assets/oportunidades.jpg" width = "1000"/>
 
-<sup>Fonte: Material produzido pelos autores (2025).</sup>
+<p><sup>Fonte: Material produzido pelos autores (2025).</sup></p>
 
-</div>
+</div>>
 
 ### Oportunidades Identificadas
 
@@ -439,7 +438,7 @@ Esses indicadores serão monitorados por logs automáticos e validações em cam
 <div align="center">
 <sup align = "center"> Figura 6 - Bill of Materials do Projeto</sup>
 
-<img src= "../assets/BOM.jpg"></img>
+<img src= "../assets/BOM.jpg" width = "1000" ></img>
 
 <sup align= "center"> Fonte: Material produzido pelos autores (2025).</sup>
 
@@ -454,11 +453,11 @@ Segundo Page Laubheimer, especialista sênior em Experiência do Usuário no Nie
 #### Persona 1 — Piloto de teste: Carlos Montan
 
 <div align="center">
-<sup align = "center"> Figura 7 - Persona do Piloto de Teste </sup>
+<p><sup align = "center"> Figura 7 - Persona do Piloto de Teste </sup></p>
 
-<img src="../assets/piloto_persona.png" alt="piloto"/>
+<img src="../assets/piloto_persona.png" alt="piloto" width = "1000" />
 
-<sup align= "center"> Fonte: Material produzido pelos autores (2025).</sup>
+<p><sup align= "center"> Fonte: Material produzido pelos autores (2025).</sup></p>
 
 </div>
 
@@ -506,11 +505,11 @@ Cenários de uso
 ### Persona 2 — Analista de Dados: Lemuel Bacco
 
 <div align="center">
-<sup align = "center"> Figura 8 - Persona do Analista de Dados </sup>
+<p><sup align = "center"> Figura 8 - Persona do Analista de Dados </sup></p>
 
-<img src="../assets/analista_persona.png" alt="analista"/>
+<img src="../assets/analista_persona.png" alt="analista" width = "1000"/>
 
-<sup align= "center"> Fonte: material produzido pelos autores (2025).</sup>
+<p><sup align= "center"> Fonte: material produzido pelos autores (2025).</sup></p>
 
 </div>
 
@@ -575,9 +574,9 @@ Conclusão
 &emsp; A jornada do piloto de teste antes da solução (Figura 9) é dividida em cinco etapas. Inicia com o Planejamento da Corrida, onde Carlos identifica a necessidade de testar os veículos. Segue para a Escolha dos Dados, fase em que a persona analisa quais métricas são prioritárias para os testes, como os de Squeak and Rattle. A terceira etapa é a Realização da Corrida de Teste, na qual ele executa o plano para obter as métricas definidas. O principal ponto de dor ocorre na Verificação dos Dados: após a corrida, o piloto percebe a desorganização nas anotações manuais e sente-se frustrado. Por fim, na Entrega dos Dados, mesmo insatisfeito com a qualidade do material, ele envia o que foi coletado apenas para não perder o prazo de entrega.
 
 <div align="center">
-<sup>Figura 9: Jornada de usuário antes da solução IoT - Carlos Montan</sup>
-<img src="../assets/jornada_carlos_antes.png">
-<sub>Fonte: Material produzido pelos autores (2025)</sub>
+<p><sup>Figura 9: Jornada de usuário antes da solução IoT - Carlos Montan</sup></p>
+<img src="../assets/jornada_carlos_antes.png" width = "1000"/>
+<p><sub>Fonte: Material produzido pelos autores (2025)</sub></p>
 </div>
 
 &emsp; Portanto, a jornada de Carlos antes da solução termina em seu ponto emocional mais baixo, evidenciando um processo falho. O insight central é que o fluxo de trabalho é insustentável: o "vale de frustração" na Verificação não é um imprevisto, mas a consequência da coleta manual e subjetiva definida nas etapas anteriores. A dor do usuário reside na dependência da percepção humana e das ferramentas analógicas, que invalidam seu esforço e tornam a organização dos dados impossível. Isso força o piloto a uma entrega de baixa qualidade: ele entrega dados imprecisos apenas para "cumprir os prazos", confirmando a necessidade urgente de uma intervenção que garanta a integridade da coleta.
@@ -587,9 +586,9 @@ Conclusão
 &emsp; A jornada do piloto de teste após a solução (Figura 10) também é dividida em cinco etapas, demonstrando a transformação do fluxo de trabalho. A jornada inicia com o mesmo Planejamento da Corrida. A mudança começa na Configuração do Dispositivo IoT, onde Carlos deixa de usar a prancheta e passa a usar a plataforma web em seu computador para examinar e validar as métricas. A terceira etapa, Realização da Corrida de Teste, é otimizada: o dispositivo IoT coleta automaticamente os dados em um banco de dados. O principal ponto de satisfação ocorre na Verificação dos Dados: após a corrida, o piloto acessa a plataforma web e fica muito feliz ao constatar a grande quantidade e qualidade dos dados obtidos. Por fim, na Entrega dos Dados, ele envia os resultados por e-mail aos engenheiros, satisfeito por ter obtido um material organizado e com muito menos esforço.
 
 <div align="center">
-<sup>Figura 10: Jornada de usuário depois da solução IoT - Carlos Montan</sup>
-<img src="../assets/jornada_carlos_depois.png">
-<sub>Fonte: Material produzido pelos autores (2025)</sub>
+<p><sup>Figura 10: Jornada de usuário depois da solução IoT - Carlos Montan</sup></p>
+<img src="../assets/jornada_carlos_depois.png" width = "1000"/>
+<p><sub>Fonte: Material produzido pelos autores (2025)</sub></p>
 </div>
 
 &emsp; Portanto, a jornada após a solução conclui uma transformação na experiência do piloto. O fluxo elimina os vales emocionais do processo anterior e converte o que era o ponto de maior frustração (a Verificação) no principal pico de felicidade. O insight central é que Carlos deixa de ser um coletor de dados manual, sobrecarregado e impreciso, para se tornar um piloto focado e um analista eficiente. A solução validou seu sucesso ao resolver as dores centrais: a coleta agora é automatizada, os dados chegam organizados e o volume obtido é muito superior, transformando a etapa de maior dificuldade e frustração em um momento de total satisfação para o usuário.
@@ -603,10 +602,9 @@ Conclusão
 &emsp; A jornada de Lemuel antes da solução (Figura 11) é dividida em cinco etapas. Inicia com o Planejamento do Teste, onde ele define os objetivos e escolhe os sensores e veículos manualmente. Na fase de Escolha dos Dados, Lemuel seleciona os trechos mais críticos com base em observações e registros físicos. A terceira etapa, Execução dos Testes, envolve a coleta manual dos dados de vibração, com registros feitos em planilhas e documentos estáticos. O ponto de maior dor ocorre na Verificação dos Dados, quando Lemuel percebe que os registros são imprecisos e que a definição dos eventos depende de interpretação subjetiva. Por fim, na Interpretação e Comunicação dos Resultados, ele organiza os dados como pode e os apresenta em relatórios simples, sentindo que poderia ter gerado mais valor se tivesse ferramentas adequadas.
 
 <div align="center">
-<sup align="center"> Figura 11 - Jornada de usuário do analista de dados antes da solução </sup>
-<img src="../assets/analistaANT.jpg" alt="jornada do analista"/>
-<sup align="center">Fonte: Material produzido pelos autores (2025)
-</sup>
+<p><sup align="center"> Figura 11 - Jornada de usuário do analista de dados antes da solução </sup></p>
+<img src="../assets/analistaANT.jpg" alt="jornada do analista" width = "1000"/>
+<p><sup align="center">Fonte: Material produzido pelos autores (2025)</sup></p>
 </div>
 
 &emsp; Portanto, a jornada de Lemuel antes da solução evidencia um fluxo de trabalho limitado, não por falha do analista, mas por ferramentas inadequadas. O processo, que se mantém emocionalmente estável, atinge seu principal ponto de atrito na Fase 4 de verificação. É nesse momento que Lemuel constata que a coleta manual gera registros imprecisos e que a análise depende de interpretação subjetiva, e não de dados brutos confiáveis. O principal aprendizado é que a dor do usuário é a do potencial perdido: ele é forçado a gastar seu tempo em coleta e organização manual, em vez de se dedicar à análise estratégica. A entrega final de "relatórios simples" é a consequência direta dessa limitação, confirmando a necessidade de uma solução que automatize a coleta e permita ao analista gerar insights mais profundos.
@@ -616,10 +614,9 @@ Conclusão
 &emsp; A jornada com a solução (Figura 12) mantém as cinco etapas principais, mas cada uma delas é aprimorada com o uso de ferramentas digitais e automação. No Planejamento do Teste, Lemuel utiliza sistemas integrados para definir objetivos e configurar sensores com mais precisão. Na Escolha dos Dados, ele conta com algoritmos que sugerem automaticamente os trechos mais relevantes com base em padrões históricos. Durante a Execução dos Testes, os dados são coletados em tempo real e armazenados automaticamente, eliminando falhas humanas. Na Verificação dos Dados, a solução identifica e delimita eventos com base em critérios técnicos, permitindo validação rápida e confiável. Por fim, na Interpretação e Comunicação dos Resultados, Lemuel utiliza dashboards interativos para apresentar os dados de forma clara e visual, facilitando a tomada de decisão pelas áreas técnicas.
 
 <div align="center">
-<sup align="center"> Figura 12 - Jornada de usuário do analista de dados antes da solução </sup>
-<img src="../assets/analistaDEP.jpg" alt="jornada do analista"/>
-<sup align="center">Fonte: Material produzido pelos autores (2025)
-</sup>
+<p><sup align="center"> Figura 12 - Jornada de usuário do analista de dados antes da solução </sup></p>
+<img src="../assets/analistaDEP.jpg" alt="jornada do analista" width = "1000"/>
+<p><sup align="center">Fonte: Material produzido pelos autores (2025)</sup></p>
 </div>
 
 &emsp; Dessa forma, a jornada de Lemuel após a solução é uma narrativa de transformação. O fluxo, antes manual e de baixa confiança, torna-se automatizado e preciso, permitindo que o analista atue em seu pleno potencial. O insight central é a libertação da subjetividade: a plataforma assume as tarefas de coleta e verificação (Fases 3 e 4), eliminando o principal ponto de atrito. Isso muda o papel de Lemuel, que deixa de ser um organizador de dados para se tornar um analista estratégico. O pico emocional de "orgulho" (Fase 5) é a validação final: a solução não apenas otimizou o trabalho, mas permitiu que ele gerasse insights interativos e de alto valor.
@@ -633,9 +630,10 @@ Conclusão
 &emsp; O storyboard a seguir (Figura 13) ilustra a aplicação prática da solução IoT, detalhando a nova experiência de Carlos Montan. A narrativa visual começa com a preparação do piloto, que se posiciona no veículo com foco total na pista. Imediatamente, o sistema reage, a plataforma web confirma o funcionamento do sistema IoT. A cena seguinte estabelece o contexto dos sensores externos, que iniciam a sincronização dos dados. Com o sistema pronto, o teste começa, e o storyboard foca na ação principal: Carlos pilota o veículo focado no percurso, enquanto o dispositivo IoT coleta todos os dados de forma passiva e automática. A sequência conclui com o resultado imediato, onde os dados coletados durante a corrida são enviados ao banco de dados e já aparecem organizados na plataforma web para análise.
 
 <div align="center">
-<sup>Figura 13: Storyboard - piloto de teste</sup>
-<img src="../assets/storyboard_piloto.png">
-<sup>Fonte: Material produzido pelos autores (2025)</sup> </div>
+<p><sup>Figura 13: Storyboard - piloto de teste</sup></p>
+<img src="../assets/storyboard_piloto.png" width = "1000"/>
+<p><sup>Fonte: Material produzido pelos autores (2025)</sup></p> 
+</div>
 
 &emsp; Portanto, a narrativa visual valida o fluxo do usuário com o dispositvo IoT. O storyboard guia o observador pela nova experiência, começando com a preparação do piloto e terminando com os dados prontos para análise. A história flui entre as ações de Carlos (preparar, pilotar) e as respostas do sistema (ativar, coletar, exibir). A principal informação representada é ver Carlos focado 100% na pilotagem, uma clara diferença com sua jornada anterior. Fica evidente que a principal dor do usuário, a coleta manual, foi eliminada e substituída por um processo automatizado e eficiente.
 
@@ -711,22 +709,22 @@ _Vídeo de explicação sobre a arquitetura da solução: https://youtu.be/Bwv5R
 
 &emsp; Estruturalmente, o projeto adota uma topologia de **três camadas lógicas**, desenhadas para assegurar a organização entre hardware e software. A primeira camada, **Dispositivo Físico**, concentra o processamento local no microcontrolador ESP-32, responsável pela leitura dos sensores, exibição local e transmissão de dados. A segunda camada, **Nuvem Ubidots**, atua como o núcleo da infraestrutura, consolidando o serviço de mensagens (Broker), o banco de dados e a API. Por fim, a terceira camada, **Interface Web**, consome os dados processados para apresentar análises gráficas aos engenheiros e pilotos.
 
-&emsp; A visão geral dessa organização e o fluxo de dados entre as camadas estão ilustrados na Figura X:
+&emsp; A visão geral dessa organização e o fluxo de dados entre as camadas estão ilustrados na Figura 14:
 
 <div align='center'>
-<sup>Figura X: Desenho da arquitetura da solução.</sup>
-<img src="../assets/arquitetura_solucao.png" />
-<sup>Fonte: Material produzido pelos autores (2025).</sup>
+<p><sup>Figura 14: Desenho da arquitetura da solução.</sup></p>
+<img src="../assets/arquitetura_solucao.png" width = "1000"/>
+<p><sup>Fonte: Material produzido pelos autores (2025).</sup></p>
 </div>
 
 #### 3.3.3.1. Camada de Dispositivo Físico
 
-&emsp; Esta camada é instalada diretamente no veículo de teste. Sua função primária é realizar a **aferição** precisa das grandezas físicas (aceleração e vibração), processá-las localmente e fornecer feedback imediato ao piloto, além de transmitir a telemetria para a nuvem. O detalhamento dos componentes e suas conexões internas é apresentado na Figura X:
+&emsp; Esta camada é instalada diretamente no veículo de teste. Sua função primária é realizar a **aferição** precisa das grandezas físicas (aceleração e vibração), processá-las localmente e fornecer feedback imediato ao piloto, além de transmitir a telemetria para a nuvem. O detalhamento dos componentes e suas conexões internas é apresentado na Figura 15:
 
 <div align='center'>
-<sup>Figura X: Camada de dispositivo físico e suas conexões.</sup>
-<img src="../assets/dispositivo_fisico.png" />
-<sup>Fonte: Material produzido pelos autores (2025).</sup>
+<p><sup>Figura 15: Camada de dispositivo físico e suas conexões.</sup></p>
+<img src="../assets/dispositivo_fisico.png" width = "1000"/>
+<p><sup>Fonte: Material produzido pelos autores (2025).</sup></p>
 </div>
 
 &emsp; Abaixo, detalha-se a função e a especificação técnica de cada componente, incluindo seus protocolos de interconexão:
@@ -766,12 +764,12 @@ _Vídeo de explicação sobre a arquitetura da solução: https://youtu.be/Bwv5R
 
 &emsp; A integridade dos dados transmitidos é garantida por mecanismos internos de validação aplicados no firmware, que verificam inconsistências antes do envio. Essa abordagem reduz a chance de pacotes corrompidos chegarem ao broker MQTT e permite maior precisão nos dashboards analíticos utilizados pela equipe técnica.
 
-&emsp; A camada de Nuvem (Ubidots) centraliza o recebimento, organização e visualização dos dados obtidos pelo dispositivo físico, conforme ilustrado na Figura X:
+&emsp; A camada de Nuvem (Ubidots) centraliza o recebimento, organização e visualização dos dados obtidos pelo dispositivo físico, conforme ilustrado na Figura 16:
 
 <div align='center'>
-<sup>Figura X: Camada da Nuvem Ubidots.</sup>
-<img src="../assets/nuvem_ubidots.png" />
-<sup>Fonte: Material produzido pelos autores (2025).</sup>
+<p><sup>Figura 16: Camada da Nuvem Ubidots.</sup></p>
+<img src="../assets/nuvem_ubidots.png" width = "1000"/>
+<p><sup>Fonte: Material produzido pelos autores (2025).</sup></p>
 </div>
 
 &emsp; Os componentes desta camada atuam da seguinte forma:
@@ -795,9 +793,9 @@ _Vídeo de explicação sobre a arquitetura da solução: https://youtu.be/Bwv5R
 &emsp; A visualização dos dados coletados é realizada por meio do dashboard nativo da plataforma Ubidots, acessível por navegadores em computadores e tablets. A interface transforma dados de aceleração e vibração em gráficos de linha e indicadores visuais que auxiliam a equipe técnica na análise do desempenho do veículo durante os testes.
 
 <div align='center'>
-<sup>Figura X: Interface Web.</sup>
-<img src="../assets/interface_web.png" />
-<sup>Fonte: Material produzido pelos autores (2025).</sup>
+<p><sup>Figura 17: Interface Web.</sup></p>
+<img src="../assets/interface_web.png" width = "1000"/>
+<p><sup>Fonte: Material produzido pelos autores (2025).</sup></p>
 </div>
 
 - **Dashboard de Monitoramento:**
@@ -809,9 +807,9 @@ _Vídeo de explicação sobre a arquitetura da solução: https://youtu.be/Bwv5R
 &emsp; Para assegurar rastreabilidade desde o início de cada corrida, a arquitetura integra uma etapa de configuração inicial via **Bluetooth Low Energy (BLE)**. Ao ser ligado, o dispositivo permanece em estado de espera exibindo no display a solicitação da pista, liberando o fluxo de coleta e telemetria apenas após o operador enviar o nome do circuito por um dispositivo móvel. Isso garante que todas as medições da sessão estejam corretamente associadas ao local do teste, mesmo quando a conexão Wi-Fi estiver indisponível.
 
 <div align='center'>
-<sup>Figura X: Camada de configuração local.</sup>
-<img src="../assets/config_mobile.png" />
-<sup>Fonte: Material produzido pelos autores (2025).</sup>
+<p><sup>Figura 18: Camada de configuração local.</sup></p>
+<img src="../assets/config_mobile.png" width = "1000"/>
+<p><sup>Fonte: Material produzido pelos autores (2025).</sup></p>
 </div>
 
 #### 3.3.3.5. Rastreabilidade e Suporte aos Requisitos
@@ -844,9 +842,9 @@ Clique no link abaixo para assistir ao vídeo explicando a arquitetura física:
 &emsp;A arquitetura também inclui uma etapa inicial de configuração via Bluetooth Low Energy (BLE), utilizada para registrar o tipo de pista antes do início do teste.
 
 <div align="center">
-  <img src="../assets/diagramaArtefato.png" alt="Diagrama do Protótipo" />
+  <img src="../assets/diagramaArtefato.png" alt="Diagrama do Protótipo" widht = "800"/>
   <br>
-  <sub>Figura X - Fonte: Material produzido pelos autores (2024)  (2025).</sub>
+  <sub>Figura 19 - Fonte: Material produzido pelos autores (2024)  (2025).</sub>
 </div>
 
 #### 3.3.4.1. Tecnologias Utilizadas
@@ -974,13 +972,13 @@ _Nesta seção, detalhe os resultados obtidos com a implementação, de acordo c
 
 <div align="center">
 
-<sub>Figura 10 - Protótipo Wokwi sprint 1 </sub>
+<p><sub>Figura 20 - Protótipo Wokwi sprint 1 </sub></p>
 
   <div align="center">
-    <img src="../assets/wokwiSprint1.png" width = "40%">
+    <img src="../assets/wokwiSprint1.png" width = "1000">
   </div>
 
-<sup>Fonte: Imagem produzida pelos autores(2025)</sup>
+<p><sup>Fonte: Imagem produzida pelos autores(2025)</sup></p>
 
 </div>
 
@@ -1037,27 +1035,27 @@ _Nesta seção, detalhe os resultados obtidos com a implementação, de acordo c
 
 ### 3.4.2. Protótipo Físico do Projeto
 
-&emsp; Para validar as funções centrais do protótipo (Figura 11), executamos um conjunto de testes focados nos cenários mais importantes. A tabela abaixo detalha todos os casos de teste planejados, sendo que aqueles efetivamente realizados estão indicados com as figuras (como a Figura 12) e os vídeos que comprovam seu funcionamento.
+&emsp; Para validar as funções centrais do protótipo (Figura 21), executamos um conjunto de testes focados nos cenários mais importantes. A tabela abaixo detalha todos os casos de teste planejados, sendo que aqueles efetivamente realizados estão indicados com as figuras (como a Figura 22) e os vídeos que comprovam seu funcionamento.
 
 <div align="center">
 
-<sub>Figura 11 - Protótipo Físico sprint 2</sub>
+<p><sub>Figura 21 - Protótipo Físico sprint 2</sub></p>
 
   <div align="center">
-    <img src="../assets/fisicoSprint2.jpeg" width = "40%">
+    <img src="../assets/fisicoSprint2.jpeg" width = "1000">
   </div>
 
-<sup>Fonte: Imagem produzida pelos autores(2025)</sup>
+<p><sup>Fonte: Imagem produzida pelos autores(2025)</sup></p>
 
   <div align="center">
 
-<sub>Figura 12 - Demonstração do teste 1</sub>
+<p><sub>Figura 22 - Demonstração do teste 1</sub></p>
 
   <div align="center">
-    <img src="../assets/fisicoSprint2-1.jpeg" width = "40%">
+    <img src="../assets/fisicoSprint2-1.jpeg" width = "1000">
   </div>
 
-<sup>Fonte: Imagem produzida pelos autores(2025)</sup>
+<p><sup>Fonte: Imagem produzida pelos autores(2025)</sup></p>
 
 </div>
 </div>
@@ -1068,7 +1066,7 @@ _Nesta seção, detalhe os resultados obtidos com a implementação, de acordo c
 
 |   # | Descrição                                             | Pré-condição                                          | Procedimento de teste                                       | Pós-condição / Resultado esperado                                                                                                             | Observações                                                                                                                                                                                     |
 | --: | ----------------------------------------------------- | ----------------------------------------------------- | ----------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-|  01 | Boot e autodiagnóstico (I2C + LCD)                    | ESP32 alimentado; fiação I2C nos pinos SDA=16, SCL=15 | Energizar a placa e observar LCD e Serial                   | LCD exibe “Sistema Pronto!” e "Aguardando... Escolha pista" demonstrado na Figura X. Se o MPU6050 falhar no begin(), aparece “MPU6050 ERROR!” | Confere o fluxo de setup e saúde do barramento I2C                                                                                                                                              |
+|  01 | Boot e autodiagnóstico (I2C + LCD)                    | ESP32 alimentado; fiação I2C nos pinos SDA=16, SCL=15 | Energizar a placa e observar LCD e Serial                   | LCD exibe “Sistema Pronto!” e "Aguardando... Escolha pista" demonstrado na Figura 22. Se o MPU6050 falhar no begin(), aparece “MPU6050 ERROR!” | Confere o fluxo de setup e saúde do barramento I2C                                                                                                                                              |
 |  02 | Conexão Wi‑Fi e MQTT                                  | SSID/senha válidos no config_mqtt.h; broker acessível | Ligar o dispositivo; aguardar tentativa de conexão          | Wi‑Fi conecta em até ~20 tentativas; MQTT conecta; primeira publicação JSON enviada                                                           | Verificar no broker tópico configurado                                                                                                                                                          |
 |  03 | Publicação MQTT (payload)                             | Caso 02 concluído                                     | Capturar a primeira mensagem no tópico                      | JSON com chaves: tempo (ms), aceleracao (2 casas decimais), vibracao (ADC 0–4095), nivel (“NENHUMA/BAIXA/MEDIA/ALTA/CRITICA”)                 | O envio ocorre a cada ~500 ms                                                                                                                                                                   |
 |  04 | Aceleração muito baixa → LEDs apagados                | MPU estável                                           | Manter o conjunto parado                                    | aceleracaoX < 0,01 m/s² → LEDs = ⚫⚫⚫⚫⚫⚫                                                                                                 | Limiar ACEL_VERDE = 0.01, esse teste está representado no seguinte vídeo: [link](https://drive.google.com/file/d/1fb6Zay7RFWcnxxCcA-MQskIsWAcXASXF/view?usp=sharing)                            |
@@ -1117,20 +1115,19 @@ _Nesta seção, detalhe os resultados obtidos com a implementação, de acordo c
 
 - Publicação e subscrição em ao menos um tópico MQTT.
 
-&emsp; Em relação ao circuito do dispositivo físico e a plataforma com a visualização dos dados no Ubidots, representadas nas imagens X e X respectivamente.
+&emsp; Em relação ao circuito do dispositivo físico e a plataforma com a visualização dos dados no Ubidots, representadas nas figuras 23 e 24 respectivamente.
 
 <div align="center">
-<sup>Figura X: Dispositivo físico durante a sprint 3</sup>
-<img src="../assets/prototipo_sprint3_circuito.png"/>
-<sup>Fonte: Material produzido pelos autores (2025)</sup>
+  <p><sup>Figura 23: Display LCD</sup></p>
+  <img src="../assets/prototipo_sprint3_circuito.png" width = "1000"/>
+  <p><sup>Fonte: Material produzido pelos autores (2025).</sup></p>
 </div>
 
 <div align="center">
-<sup>Figura X: Plataforma no Ubidots do sistema IoT</sup>
-<img src="../assets//prototipo_sprint3_ubidots.png"/>
-<sup>Fonte: Material produzido pelos autores (2025)</sup>
+  <p><sup>Figura 24: Plataforma no ubidots</sup></p>
+  <img src="../assets/prototipo_sprint3_ubidots.png" width = "1000"/>
+  <p><sup>Fonte: Material produzido pelos autores (2025).</sup></p>
 </div>
-
 &emsp; A seguir, apresentam-se as situações de uso e seus respectivos comportamentos esperados:
 
 
@@ -1138,20 +1135,20 @@ _Nesta seção, detalhe os resultados obtidos com a implementação, de acordo c
 
 | \# | Configuração do ambiente | Ação do usuário | Resposta esperada do sistema | Respostas obtidas do sistema IoT
 | ----- | ----- | ----- | ----- | ----- |
-| **01** | ESP32 ligado; MPU6050 conectado via I2C; piezo conectado; Wi-Fi ativo; dashboard Ubidots aberto. | Usuário liga o protótipo para iniciar o sistema. | ESP32 conecta ao Wi-Fi e ao broker MQTT; display mostra “Sistema Iniciado”; dashboard recebe valores iniciais de aceleração e vibração. | O sistema atende a resposta esperada do sistema, conectando com o WiFi e depois ao MQTT broker no Ubidots, demonstrada na figura x e no seguinte vídeo: [Link](https://drive.google.com/file/d/1YAMnfRgN4nb0Gt8ou2k6OjNZcbnrVjez/view?usp=sharing).<br> <div align="center"><sup>Figura X: Inicialização do dispositivo físico e da plataforma no Ubidots</sup><img src="../assets/prototipo_sprint3_inicio.png" /><sup>Fonte: Material produzido pelos autores (2025)</sup></div>
-| **02** | Protótipo em superfície estática, sensores funcionais. | Usuário verifica no dashboard o estado “veículo parado”. | Publicação de valores baixos e estáveis; gráficos do Ubidots mostram linhas suaves, sem oscilações. | O sistema atende a resposta esperada, demonstrando no gráfico a aceleração em 0 m/s², na figura x e no seguinte vídeo: [Link](https://drive.google.com/file/d/1NvtTR-LaYz1Dy5qUP4CxXp9QO_JLxVI3/view?usp=drive_link). <br> <div align="center"><sup>Figura X: Dispositivo e plataforma obtendo dados de aceleração do veículo parado.</sup><img src="../assets/prototipo_sprint3_parado.png" /><sup>Fonte: Material produzido pelos autores (2025)</sup></div>
-| **03** | Protótipo ligado e imóvel. | Usuário aplica leve batida na superfície. | Piezo detecta vibração; ESP32 publica variações; dashboard exibe picos rápidos no gráfico de vibração. | O sistema atende as respostas esperadas, obtendo os dados de informações e enviando para a plataforma, apresentada na figura x e no seguinte vídeo: [Link](https://drive.google.com/file/d/1bU_DPIeKn3Vk4QRh9yB_D2cOTmav8lca/view?usp=drive_link).  <div align="center"><sup>Figura X: Sistema obtendo dados de vibração</sup><img src="../assets/prototipo_sprint3_vibracao.png" /><sup>Fonte: Material produzido pelos autores (2025)</sup></div>
+| **01** | ESP32 ligado; MPU6050 conectado via I2C; piezo conectado; Wi-Fi ativo; dashboard Ubidots aberto. | Usuário liga o protótipo para iniciar o sistema. | ESP32 conecta ao Wi-Fi e ao broker MQTT; display mostra “Sistema Iniciado”; dashboard recebe valores iniciais de aceleração e vibração. | O sistema atende a resposta esperada do sistema, conectando com o WiFi e depois ao MQTT broker no Ubidots, demonstrada na figura 25 e no seguinte vídeo: [Link](https://drive.google.com/file/d/1YAMnfRgN4nb0Gt8ou2k6OjNZcbnrVjez/view?usp=sharing).<br> <div align="center"><sup>Figura 25: Inicialização do dispositivo físico e da plataforma no Ubidots</sup><img src="../assets/prototipo_sprint3_inicio.png" width = "1000"/><sup>Fonte: Material produzido pelos autores (2025)</sup></div>
+| **02** | Protótipo em superfície estática, sensores funcionais. | Usuário verifica no dashboard o estado “veículo parado”. | Publicação de valores baixos e estáveis; gráficos do Ubidots mostram linhas suaves, sem oscilações. | O sistema atende a resposta esperada, demonstrando no gráfico a aceleração em 0 m/s², na figura 26 e no seguinte vídeo: [Link](https://drive.google.com/file/d/1NvtTR-LaYz1Dy5qUP4CxXp9QO_JLxVI3/view?usp=drive_link). <br> <div align="center"><sup>Figura 26: Dispositivo e plataforma obtendo dados de aceleração do veículo parado.</sup><img src="../assets/prototipo_sprint3_parado.png" width = "1000"/><sup>Fonte: Material produzido pelos autores (2025)</sup></div>
+| **03** | Protótipo ligado e imóvel. | Usuário aplica leve batida na superfície. | Piezo detecta vibração; ESP32 publica variações; dashboard exibe picos rápidos no gráfico de vibração. | O sistema atende as respostas esperadas, obtendo os dados de informações e enviando para a plataforma, apresentada na figura 27 e no seguinte vídeo: [Link](https://drive.google.com/file/d/1bU_DPIeKn3Vk4QRh9yB_D2cOTmav8lca/view?usp=drive_link).  <div align="center"><sup>Figura 27: Sistema obtendo dados de vibração</sup><img src="../assets/prototipo_sprint3_vibracao.png" width = "1000"/><sup>Fonte: Material produzido pelos autores (2025)</sup></div>
 | **04** | MPU6050 calibrado e fixo. | Usuário inclina o protótipo manualmente. | Aceleração nos eixos muda imediatamente; dashboard mostra curvas variando conforme a inclinação. | <div align="center">---<div>
 | **05** | Sensores operacionais; Wi-Fi estável. | Usuário simula vibração contínua segurando o protótipo. | ESP32 envia leituras mais frequentes; dashboard registra tendência de vibração contínua. | <div align="center">---<div>
-| **06** | ESP32 ligado; Wi-Fi ativo; broker MQTT conectado; dashboard Ubidots com variável `reset` do tipo control (switch) configurada; ESP32 inscrito no tópico `/v1.6/devices/esp32-reniot/reset/lv`. | Usuário pressiona o botão virtual Reset no dashboard. | Ubidots publica `"1"` no tópico `reset/lv`; ESP32 recebe essa mensagem via callback MQTT; identifica `"1"` e executa `ESP.restart()`. No Serial aparece *"Comando de reset recebido\! Reiniciando ESP32..."*. | O sistema atende as respostas esperadas, reiniciando o sistema assim que o botão na plataforma Ubidotsé acionado, demonstrado na figura X e no seguinte vídeo: [Link](https://drive.google.com/file/d/1PJfbualowRQAMM40smh7xUlb_U0eZUkX/view?usp=drive_link). <br> <div align="center"><sup>Figura X: Sistema reiniciando a partir do comando da plataforma web</sup><img src="../assets/prototipo_sprint3_reiniciar1.png" /><img src="../assets/prototipo_sprint3_reiniciar.jpeg"/><sup>Fonte: Material produzido pelos autores (2025)</sup></div>
+| **06** | ESP32 ligado; Wi-Fi ativo; broker MQTT conectado; dashboard Ubidots com variável `reset` do tipo control (switch) configurada; ESP32 inscrito no tópico `/v1.6/devices/esp32-reniot/reset/lv`. | Usuário pressiona o botão virtual Reset no dashboard. | Ubidots publica `"1"` no tópico `reset/lv`; ESP32 recebe essa mensagem via callback MQTT; identifica `"1"` e executa `ESP.restart()`. No Serial aparece *"Comando de reset recebido\! Reiniciando ESP32..."*. | O sistema atende as respostas esperadas, reiniciando o sistema assim que o botão na plataforma Ubidotsé acionado, demonstrado na figura 28 e no seguinte vídeo: [Link](https://drive.google.com/file/d/1PJfbualowRQAMM40smh7xUlb_U0eZUkX/view?usp=drive_link). <br> <div align="center"><sup>Figura 28: Sistema reiniciando a partir do comando da plataforma web</sup><img src="../assets/prototipo_sprint3_reiniciar1.png" width = "1000"/><img src="../assets/prototipo_sprint3_reiniciar.jpeg" width = "1000"/><sup>Fonte: Material produzido pelos autores (2025)</sup></div>
 | **07** | Protótipo energizado **sem Wi-Fi disponível**. | Usuário liga o dispositivo. | ESP32 falha ao conectar; display mostra “Erro Wi-Fi”; sistema tenta reconexão automática; dashboard não recebe dados. | <div align="center">---<div>
 | **08** | Wi-Fi ativo, mas **broker MQTT indisponível**. | Usuário inicia o sistema. | Conexão Wi-Fi bem-sucedida; falha no MQTT; display exibe “Erro MQTT”; ESP32 tenta reconectar periodicamente. | <div align="center">---<div>
-| **09** | Piezo desconectado fisicamente (fio solto). | Usuário tenta observar vibração no dashboard. | ESP32 detecta valores inválidos; envia alerta ou valor nulo; dashboard mostra leitura anômala indicando falha. | O sistema realiza a resposta esperada, mostrando valores anômalos, apresentado na figura x e no seguinte vídeo: [Link](https://drive.google.com/file/d/1X8vbCtAQY9GeHRBQoFGjOFXyjIKYDnd5/view?usp=drive_link). <br> <div align="center"><sup>Figura X: Sistema obtendo dados de vibração</sup><img src="../assets/prototipo_sprint3_sensor_desconectado.png" /><sup>Fonte: Material produzido pelos autores (2025)</sup></div>
-| **10** | MPU6050 desconectado (SDA/SCL removidos). | Usuário inclina o protótipo. | Leitura I2C falha; display exibe “Erro MPU”; publicação envia mensagem de erro no tópico MQTT. | O sistema realiza a resposta esperada, mostrando valores incogruentes, demonstrado na figura x e no seguinte vídeo: [Link](https://drive.google.com/file/d/1X8vbCtAQY9GeHRBQoFGjOFXyjIKYDnd5/view?usp=drive_link).<br> <div align="center"><sup>Figura X: Sistema obtendo dados de vibração</sup><img src="../assets/prototipo_sprint3_sensor_desconectado.png" /><sup>Fonte: Material produzido pelos autores (2025)</sup></div>
+| **09** | Piezo desconectado fisicamente (fio solto). | Usuário tenta observar vibração no dashboard. | ESP32 detecta valores inválidos; envia alerta ou valor nulo; dashboard mostra leitura anômala indicando falha. | O sistema realiza a resposta esperada, mostrando valores anômalos, apresentado na figura 29 e no seguinte vídeo: [Link](https://drive.google.com/file/d/1X8vbCtAQY9GeHRBQoFGjOFXyjIKYDnd5/view?usp=drive_link). <br> <div align="center"><sup>Figura 29: Sistema obtendo dados de vibração</sup><img src="../assets/prototipo_sprint3_sensor_desconectado.png" width = "1000"/><sup>Fonte: Material produzido pelos autores (2025)</sup></div>
+| **10** | MPU6050 desconectado (SDA/SCL removidos). | Usuário inclina o protótipo. | Leitura I2C falha; display exibe “Erro MPU”; publicação envia mensagem de erro no tópico MQTT. | O sistema realiza a resposta esperada, mostrando valores incogruentes, demonstrado na figura 30 e no seguinte vídeo: [Link](https://drive.google.com/file/d/1X8vbCtAQY9GeHRBQoFGjOFXyjIKYDnd5/view?usp=drive_link).<br> <div align="center"><sup>Figura 30: Sistema obtendo dados de vibração</sup><img src="../assets/prototipo_sprint3_sensor_desconectado.png" width = "1000"/><sup>Fonte: Material produzido pelos autores (2025)</sup></div>
 | **11** | Todo o sistema montado e operando normalmente. | Usuário mantém o protótipo ligado por 10 min. | Conexão permanece estável; dados contínuos no dashboard; validação de estabilidade operacional. | <div align="center">---<div>
 | **12** | Protótipo montado; sensores ativos. | Usuário pressiona fortemente o piezo (simulação de impacto). | Pico alto de vibração; dashboard registra aumento súbito; comportamento do sensor validado. | <div align="center">---<div>
 | **13** | MPU6050 e piezo conectados. | Usuário chacoalha o protótipo com força moderada. | Sistema publica aceleração irregular \+ vibração intensa; gráficos exibem comportamento combinado dos dois sensores. | <div align="center">---<div>
-| **14** | Dashboard com histórico ativado. | Usuário consulta registros anteriores. | Ubidots exibe histórico de aceleração e vibração; dados apresentados em tabela e gráfico. | A plataforma atende a resposta esperada, pois é possível ver os históricos de registros no gráfico montado, mostrado na figura x: <br> <div align="center"><sup>Figura X: Plataforma guarda os dados obtidos pelo dispositivo físico</sup><img src="../assets/prototipo_sprint3_ubidots.png" /><sup>Fonte: Material produzido pelos autores (2025)</sup></div>
+| **14** | Dashboard com histórico ativado. | Usuário consulta registros anteriores. | Ubidots exibe histórico de aceleração e vibração; dados apresentados em tabela e gráfico. | A plataforma atende a resposta esperada, pois é possível ver os históricos de registros no gráfico montado, mostrado na figura 31: <br> <div align="center"><sup>Figura 31: Plataforma guarda os dados obtidos pelo dispositivo físico</sup><img src="../assets/prototipo_sprint3_ubidots.png" width = "1000"/><sup>Fonte: Material produzido pelos autores (2025)</sup></div>
 | **15** | Wi-Fi com sinal fraco. | Usuário movimenta o protótipo. | ESP32 coleta leituras normalmente; publicações podem sofrer atraso; dashboard mostra pequenos intervalos entre dados. | <div align="center">---<div>
 
 
@@ -1175,17 +1172,17 @@ _Nesta seção, detalhe os resultados obtidos com a implementação, de acordo c
         **Acelerômetro MPU6050:** Responsável pela medição de aceleração em $m/s^2$. Atende simultaneamente ao requisito de sensor **digital** e ao uso de **comunicação serial (I2C)**.
 
 <div align='center'>
-<sup>Figura X: Sensor MPU-6050</sup>
-<img src="../assets/ACEL.png" />
-<sup>Fonte: Material produzido pelos autores (2025).</sup>
+<p><sup>Figura 32: Sensor MPU-6050</sup></p>
+<img src="../assets/ACEL.png" width = "1000"/>
+<p><sup>Fonte: Material produzido pelos autores (2025).</sup></p>
 </div>
 
 **Sensor Piezoelétrico (Analógico):** Utilizado para detectar níveis de vibração por meio de leitura ADC, atendendo ao requisito de **sensor analógico**.
 
 <div align='center'>
-<sup>Figura X: Sensor Piezoelétrico</sup>
-<img src="../assets/piezo.png" />
-<sup>Fonte: Material produzido pelos autores (2025).</sup>
+<p><sup>Figura 33: Sensor Piezoelétrico</sup></p>
+<img src="../assets/piezo.png" width = "1000"/>
+<p><sup>Fonte: Material produzido pelos autores (2025).</sup></p>
 </div>
 
 **Saídas Informacionais (LEDs):**
@@ -1194,9 +1191,9 @@ _Nesta seção, detalhe os resultados obtidos com a implementação, de acordo c
       *  **LED Vermelho (Status de alerta de aceleração/Falha):** Indica condição de aceleração **crítica** ou falha de envio.
 
 <div align='center'>
-<sup>Figura X: LEDs</sup>
-<img src="../assets/leds.png" />
-<sup>Fonte: Material produzido pelos autores (2025).</sup>
+<p><sup>Figura 34: LEDs</sup></p>
+<img src="../assets/leds.png" width = "1000"/>
+<p><sup>Fonte: Material produzido pelos autores (2025).</sup></p>
 </div>
 
 
@@ -1206,40 +1203,31 @@ _Nesta seção, detalhe os resultados obtidos com a implementação, de acordo c
 
 
 <div align='center'>
-<sup>Figura X: Botões de navegação</sup>
-<img src="../assets/bot.png" />
-<sup>Fonte: Material produzido pelos autores (2025).</sup>
+<p><sup>Figura 35: Botões de navegação</sup></p>
+<img src="../assets/bot.png" width = "1000"/>
+<p><sup>Fonte: Material produzido pelos autores (2025).</sup></p>
 </div>
 
 
   * **Atuador / Alerta:**
       *  **Buzzer (Atuador Sonoro):** É acionado quando o botão de gravação do cartão micro sd é ativado/desativado, fornecendo *feedback tátil/auditivo* para o controle da persistência de dados.
 
-<div align='center'>
-<sup>Figura X: Indicador sonoro (buzzer)
 
-</sup>
-
-<img src="../assets/buzzer.png" />
-
-<sup>Fonte: Material produzido pelos autores (2025).
-
-</sup>
+<div align="center">
+  <p><sup>Figura 36: Indicador sonoro (buzzer)</sup></p>
+  <img src="../assets/buzzer.png" width = "1000"/>
+  <p><sup>Fonte: Material produzido pelos autores (2025).</sup></p>
 </div>
-
 
 * **Comunicação Serial:**
 -**LCD I2C (16x2):** Utilizado para exibir valores de vibração/aceleração e estados gerais do sistema, validando o uso de **protocolo serial I2C**.
 
-<div align='center'>
-<sup>Figura X: Display LCD</sup>
 
-<img src="../assets/prototipo_sprint3_circuito.png" />
-
-<sup>Fonte: Material produzido pelos autores (2025).</sup>
+<div align="center">
+  <p><sup>Figura 37: Display LCD</sup></p>
+  <img src="../assets/prototipo_sprint3_circuito.png" width = "1000"/>
+  <p><sup>Fonte: Material produzido pelos autores (2025).</sup></p>
 </div>
-
------
 
 ### Evidências do Dashboard e Comunicação MQTT
 
@@ -1251,10 +1239,10 @@ _Nesta seção, detalhe os resultados obtidos com a implementação, de acordo c
   *  **Dashboard (Ubidots):** Evidenciado por gráficos recebendo valores de aceleração (x,y,z) e vibração (analógico).
 
 <div align='center'>
-<sup>Figura X: Ubidots</sup>
+<p><sup>Figura 38: Ubidots</sup></p>
 
-<img src="../assets/prototipo_sprint3_ubidots.png" />
-<sup>Fonte: Material produzido pelos autores (2025).</sup>
+<img src="../assets/prototipo_sprint3_ubidots.png" width = "1000"/>
+<p><sup>Fonte: Material produzido pelos autores (2025).</sup></p>
 </div>
 
 -----
@@ -1268,9 +1256,9 @@ Os diagramas de sequência a seguir descrevem os fluxos de interação entre os 
 **Objetivo:** Verificar o fluxo completo de inicialização do sistema, configuração do BLE, leitura dos sensores e envio contínuo dos dados via MQTT sob condições operacionais normais.
 
 <div align='center'\>
-<sup\>Figura X: Diagrama completo UML</sup\>
-<img src="../assets/caso_sucesso.png" />
-<sup\>Fonte: Material produzido pelos autores (2025).\</sup\>
+<p><sup\>Figura 39: Diagrama completo UML</sup\></p>
+<img src="../assets/caso_sucesso.png" width = "1000"/>
+<p><sup\>Fonte: Material produzido pelos autores (2025).\</sup\></p>
 </div>
 
 #### Diagrama de sequência
@@ -1321,8 +1309,8 @@ loop {
 **Objetivo:** Verificar a reação do sistema quando ocorre uma falha na publicação dos dados no Broker MQTT, garantindo que o sistema sinalize o erro (LED Amarelo/Vermelho) e mantenha o monitoramento.
 
 <div align='center'\>
-<sup\>Figura X: Diagrama completo UML</sup\>
-<img src="../assets/caso_erro.png" />
+<sup\>Figura 40: Diagrama completo UML</sup\>
+<img src="../assets/caso_erro.png" width = "1000"/>
 <sup\>Fonte: Material produzido pelos autores (2025).\</sup\>
 </div>
 
