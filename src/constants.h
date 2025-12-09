@@ -36,6 +36,7 @@
 #define PIN_LED_AMARELO_2 32
 #define PIN_LED_VERMELHO_1 27  
 #define PIN_LED_VERMELHO_2 12 
+#define PIN_LED_GRAVACAO 2   // Indica gravação no SD Card
 
 // Buzzer
 #define PIN_BUZZER 13          // Buzzer piezoelétrico para alertas sonoros
