@@ -958,11 +958,45 @@ graph TD
 
 ### 3.3.5. Arquitetura Refinada da Solução (sprint 5)
 
-\_Descreva a revisão da arquitetura técnica da solução de forma detalhada (visão de arquitetura). <br>
+&emsp; A arquitetura da solução atingiu seu estágio de maturidade na Sprint 4, demonstrando robustez e estabilidade durante os testes integrados de hardware e software. Na Sprint 5, a revisão arquitetural concentrou-se no **Refinamento Físico** e na proteção dos componentes, sem necessidade de alterações na topologia lógica ou nos protocolos de comunicação previamente definidos (MQTT e BLE).
 
-Justifique como a arquitetura suporta os requisitos funcionais e não funcionais. <br>
+&emsp; O principal avanço nesta etapa foi o desenvolvimento e integração de uma **Case em MDF**, projetada para acomodar o microcontrolador ESP32, e o acelerômetro. Este refinamento arquitetural eleva o nível de maturidade do protótipo (RNF10), garantindo a fixação adequada dos sensores (essencial para a precisão da leitura do acelerômetro e piezoelétrico) e protegendo as conexões contra as vibrações inerentes ao ambiente de teste automotivo.
 
-A revisão deverá incluir comentários sobre cada ponto levantado, mostrando como os ajustes foram realizados, além da descrição da arquitetura revisada.\_
+&emsp; Abaixo, apresenta-se o diagrama físico atualizado, ilustrando a disposição final dos componentes dentro do encapsulamento:
+
+<div align="center">
+
+<sup>Figura X: Arquitetura Física Refinada com Case em MDF</sup>
+
+<img src="">
+
+<sup>Fonte: Material produzido pelos autores (2025).</sup>
+
+</div>
+
+&emsp; Do ponto de vista lógico e de fluxo de dados, a estrutura validada na Sprint 4 permanece inalterada. O sistema mantém o fluxo de inicialização via **BLE** (para seleção de pista) seguido pela rotina de telemetria via **Wi-Fi/MQTT**, com redundância local no **Cartão SD** em casos de falha de conectividade. Esta manutenção da lógica confirma a assertividade das decisões de projeto tomadas anteriormente.
+
+<div align="center">
+
+<sup>Figura Y: Diagrama de Fluxo de Dados Definitivo</sup>
+
+<img src="">
+
+<sup>Fonte: Material produzido pelos autores (2025).</sup>
+
+</div>
+
+#### Justificativa e Suporte aos Requisitos
+
+A arquitetura refinada continua suportando integralmente os requisitos do projeto:
+
+1.  **Integridade Física (Suporte ao RF01):** A adição da case em MDF minimiza ruídos mecânicos externos e garante que o eixo Z do acelerômetro esteja perfeitamente alinhado com a gravidade, melhorando a qualidade da aquisição de dados.
+2.  **Manutenibilidade (Suporte ao RNF08):** A organização dos cabos dentro da case facilita o acesso aos pinos de debug e ao botão de *Reset*, permitindo intervenções rápidas sem risco de desconexão acidental.
+3.  **Tolerância a Falhas (Suporte ao RNF03):** A arquitetura mantém o módulo Micro SD como buffer offline, funcionalidade validada nos testes de estresse de conexão.
+
+#### Considerações sobre Feedbacks Anteriores
+
+&emsp; Conforme os critérios de avaliação e revisão do projeto, declara-se que **não houveram solicitações de alteração arquitetural (lógica ou de hardware) por parte dos instrutores ou orientador nas sprints anteriores**. As modificações realizadas nesta sprint (adição da case) foram iniciativas proativas da equipe para assegurar maior durabilidade e acabamento ao produto final, mantendo-se a estrutura lógica validada na seção 3.3.4.
 
 ## 3.4. Resultados
 
