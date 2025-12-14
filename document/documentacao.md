@@ -1487,39 +1487,45 @@ Essas ações ajudarão a validar o fluxo completo e garantir uma experiência i
 
 ## Conclusões e Recomendações: Rigor Técnico e Projeção Estratégica
 
-### Conclusões Técnicas e Validação da Solução
 
 &emsp;O projeto RenIoT demonstrou, em sua fase de **Minimum Viable Product (MVP)**, ser uma solução viável, eficiente e tecnologicamente robusta para o **monitoramento de dados em testes de Squeak and Rattle**.  O design é direcionado para a aquisição precisa de dados de Squeak and Rattle, integrando sensores e plataforma web que permitem identificar, registrar e analisar ruídos e vibrações estruturais. Essa abordagem garante maior confiabilidade na avaliação de desempenho dos veículos Renault, contribuindo para a melhoria contínua da qualidade e conforto.
 
 
-&emsp;Os testes de guerrilha validaram a precisão do dispositivo iot na coleta de dados em tempo real, utilizando sensores e conectividade baseada no protocolo **MQTT**.  Isso é essencial para o monitoramento contínuo de métricas críticas como **aceleração no eixo x,y,z, vibração**.
+&emsp;Os testes de guerrilha validaram a precisão do dispositivo iot na coleta de dados em tempo real, utilizando sensores e conectividade baseada no protocolo **MQTT**.  Isso é essencial para o monitoramento contínuo de métricas críticas como **aceleração no eixo x,y,z e vibração**.
 
 ### Projeção de Resultados Esperados e Impacto Estratégico
 
-Com a implantação em escala, os resultados esperados projetam um impacto estratégico significativo. Espera-se que a solução proporcione uma **redução média de [X]% nos custos operacionais** associados ao monitoramento manual e um aumento na **fidelidade dos dados coletados** para taxas **superiores a [Y]%**. Esses indicadores são cruciais para a **validação e prestação de contas** em projetos de sustentabilidade e carbono.
+Com a implantação em escala, os resultados esperados projetam um impacto estratégico significativo. Espera-se que a solução proporcione uma **redução média de 70% de tempo de pista** associados ao monitoramento manual e um aumento na **fidelidade dos dados coletados** para taxas **superiores a 80%**. Esses indicadores são cruciais para a **validação e prestação de contas** em projetos de sustentabilidade e carbono.
 
-### Recomendações Formais de Adoção e Aprimoramento
+### Recomendações Formais para Adoção e Escalonamento Industrial
 
-Para transição bem-sucedida do protótipo para a solução industrial e para maximizar o Retorno sobre o Investimento (ROI), são formalmente emitidas as seguintes recomendações:
+Para garantir a transição eficiente do protótipo para uma solução industrial robusta e maximizar o retorno sobre o investimento, recomenda-se a adoção das seguintes diretrizes:
 
-1.  **Segurança Cibernética e Integridade de Dados (Hardening):**
-    *   Implementar **criptografia TLS (Transport Layer Security)** de ponta a ponta no protocolo MQTT para mitigar interceptações durante a transmissão de dados.
-    *    Adotar uma política rigorosa de segurança de *firmware*, utilizando **assinaturas digitais** para evitar a instalação de código malicioso ou acesso não autorizado ao microcontrolador.
-    *    Exigir **autenticação robusta baseada em *tokens* (e.g., OAuth 2.0)** para validar a identidade de cada dispositivo conectado à plataforma de nuvem.
-2.  **Industrialização, Durabilidade e Certificação:**
-    *    Priorizar a **escolha de componentes eletrônicos** e materiais com **maior índice de proteção (IP65 ou superior)** para garantir resistência superior à umidade e variações térmicas.
-    *    Buscar **certificações internacionais** mandatórias (e.g., **CE, FCC**) para validar a segurança elétrica e a conformidade ambiental, facilitando a comercialização global.
-    *    Estabelecer **parcerias estratégicas com fabricantes** para otimizar a linha de produção, padronizando componentes e reduzindo custos na **produção em larga escala**.
-3.  **Validação de Resiliência e Expansão:**
-    *    Conduzir **testes de campo prolongados** (*stress tests*) em ambientes com condições climáticas extremas para validar a durabilidade do *hardware*.
-    *    Simular ativamente **cenários de falha de conectividade** para garantir a eficácia do mecanismo de **armazenamento local de dados** (*data buffering*) e a posterior sincronização, assegurando a integridade do histórico 25 .
-    *    Explorar a viabilidade de adaptação da plataforma para monitorar variáveis ambientais adicionais, como **poluição do ar** ou **nível de ruído**, expandindo o leque de aplicação do **dispositivo Arboris** 31 .
+---
 
-### Materiais de Suporte e Capacitação
+### **Segurança Cibernética e Integridade dos Dados**
 
-Todo o acervo documental necessário para a adoção e manutenção da solução foi disponibilizado.    Isso inclui o **Manual de Instalação e Operação**, que aborda os procedimentos de *troubleshooting*  27    , e a sugestão de **Kits de Reparo** com peças sobressalentes 29 .    É indispensável o desenvolvimento de um **programa de treinamento básico e avançado** para as equipes técnicas, garantindo o domínio na instalação, integração e manutenção preventiva do dispositivo 28 .
+- Adotar políticas rígidas de segurança de firmware, utilizando **assinaturas digitais** para impedir modificações não autorizadas no microcontrolador esp32.  
+- Utilizar **autenticação baseada em tokens (ex.: OAuth 2.0)** para garantir que apenas dispositivos validados enviem dados para a plataforma.
 
-   A implementação rigorosa destas recomendações consolidará a solução **[Nome da Solução/Projeto]** como um padrão de mercado, maximizando seu impacto na **preservação ambiental** e na viabilização de projetos de descarbonização em escala global.
+---
+
+### **Validação de Resiliência e Expansão Funcional**
+
+- Realizar **testes prolongados em pista e laboratório**, simulando condições extremas de vibração, temperatura e ruído para validar a robustez do hardware.  
+- Simular **perdas de conectividade** para garantir que o sistema de armazenamento local funcione corretamente.
+- Avaliar a expansão do dispositivo para monitorar outras variáveis relevantes, como nível de vibração estrutural, ruído interno ou condições ambientais, ampliando o potencial de diagnóstico preditivo.
+
+---
+
+### **Impacto Esperado**
+
+A implementação rigorosa dessas recomendações permitirá consolidar o **RenIoT** como uma solução de referência no setor automotivo, elevando a qualidade do diagnóstico nos testes de Squeak and Rattle e contribuindo diretamente para:
+
+- Redução de retrabalho  
+- Aumento da confiabilidade do produto  
+- Melhoria da experiência do cliente  
+- Avanço da Renault em direção a processos mais inteligentes e conectados  
 
 
 
