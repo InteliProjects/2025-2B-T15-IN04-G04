@@ -1480,54 +1480,38 @@ Após implementar as melhorias, recomenda-se testar novamente com:
 
 Essas ações ajudarão a validar o fluxo completo e garantir uma experiência intuitiva para qualquer perfil de usuário.
 
----
-
-
 ## <a name="c4"></a>4. Conclusões e Recomendações
 
-## Conclusões e Recomendações: Rigor Técnico e Projeção Estratégica
+&emsp; Esta seção encerra o ciclo de desenvolvimento do projeto RenIoT, consolidando a entrega do *Minimum Viable Product* (MVP) e avaliando o cumprimento dos objetivos estabelecidos no início da parceria com a Renault. O propósito aqui é apresentar um balanço final sobre a eficácia da solução técnica desenvolvida e projetar os próximos passos necessários para sua evolução.
 
+&emsp; O desenvolvimento do projeto atingiu seu objetivo central ao entregar um sistema funcional para a automação da coleta de dados em testes de *Squeak and Rattle*. A solução validou com sucesso a integração entre a camada de sensoriamento (acelerômetros e piezoelétricos), a unidade de processamento (ESP32) e a plataforma de nuvem (Ubidots). Em relação aos objetivos específicos, destacam-se:
+* **Automatização da Coleta:** A transmissão contínua via MQTT eliminou a necessidade de anotações manuais e permitiu a consolidação dos dados em uma base centralizada.
+* **Rastreabilidade:** A implementação da interface de seleção de pista via BLE garantiu que cada sessão de teste fosse devidamente identificada e catalogada.
 
-&emsp;O projeto RenIoT demonstrou, em sua fase de **Minimum Viable Product (MVP)**, ser uma solução viável, eficiente e tecnologicamente robusta para o **monitoramento de dados em testes de Squeak and Rattle**.  O design é direcionado para a aquisição precisa de dados de Squeak and Rattle, integrando sensores e plataforma web que permitem identificar, registrar e analisar ruídos e vibrações estruturais. Essa abordagem garante maior confiabilidade na avaliação de desempenho dos veículos Renault, contribuindo para a melhoria contínua da qualidade e conforto.
+&emsp; Conclui-se, portanto, que o RenIoT cumpriu seu papel como prova de conceito tecnológica. A validação destes objetivos confirma que a arquitetura escolhida é viável e que o problema de negócio, a falta de padronização e automatização na coleta de dados, foi efetivamente endereçado pelo protótipo entregue.
 
+### 4.1. Análise dos Resultados e Melhorias Futuras (Baseado em Testes)
 
-&emsp;Os testes de guerrilha validaram a precisão do dispositivo iot na coleta de dados em tempo real, utilizando sensores e conectividade baseada no protocolo **MQTT**.  Isso é essencial para o monitoramento contínuo de métricas críticas como **aceleração no eixo x,y,z e vibração**.
+&emsp; Para assegurar a qualidade da entrega, o protótipo foi submetido a uma bateria de validações que abrangeu desde testes funcionais de hardware até testes de usabilidade com usuários reais. Esta subseção detalha os insights gerados por essas avaliações e demonstra como pequenas alterações no fluxo de operação e na interface foram aplicadas para mitigar os problemas observados, melhorando a experiência do usuário.
 
-### Projeção de Resultados Esperados e Impacto Estratégico
+&emsp; Os testes funcionais confirmaram a robustez técnica do hardware, com estabilidade na leitura dos sensores e na comunicação MQTT. Contudo, os **testes de usabilidade (Seção 3.4.6)** evidenciaram desafios iniciais de interação que foram consertados através de ajustes pontuais na arquitetura final:
 
-Com a implantação em escala, os resultados esperados projetam um impacto estratégico significativo. Espera-se que a solução proporcione uma **redução média de 70% de tempo de pista** associados ao monitoramento manual e um aumento na **fidelidade dos dados coletados** para taxas **superiores a 80%**. Esses indicadores são cruciais para a **validação e prestação de contas** em projetos de sustentabilidade e carbono.
+1.  **Otimização do Feedback de Conexão (BLE):** Durante os testes, notou-se que o uso de notebooks dificultava a percepção do estado de conexão. Com a transição definitiva para a interface via **App Mobile**, o feedback de pareamento tornou-se visualmente claro na tela do LCD, eliminando a ambiguidade que existia no uso de computadores em testes de bancada.
+2.  **Assertividade das Mensagens no Display:** A dificuldade relatada na leitura do LCD estava associada à divisão de atenção com o notebook e à latência de conexão. A adoção do celular como controle central mitigou esse problema, permitindo que o operador foque sua atenção no display do dispositivo. Além disso, a latência reduzida no fluxo mobile tornou as mensagens de status mais sincronizadas com a ação do usuário.
+3.  **Padronização Visual do Dashboard:** Em resposta às dúvidas de interpretação dos analistas, a interface no **Ubidots foi reestruturada**. Foram implementadas legendas mais descritivas e uma redistribuição dos widgets na versão desktop, corrigindo a desorganização inicial e facilitando a leitura das variáveis por usuários que não participaram do desenvolvimento técnico.
 
-### Recomendações Formais para Adoção e Escalonamento Industrial
+&emsp; A análise crítica desses resultados revela que a excelência técnica do código deve ser acompanhada de uma interface intuitiva. O principal ponto observado desta etapa foi que a correção de "pequenos" detalhes de interface, como a troca do dispositivo de controle e a limpeza visual do dashboard, tem um impacto positivo na confiança do operador, sendo importante para a adoção da ferramenta.
 
-Para garantir a transição eficiente do protótipo para uma solução industrial robusta e maximizar o retorno sobre o investimento, recomenda-se a adoção das seguintes diretrizes:
+### 4.2. Recomendações ao Parceiro para Escalonamento
 
----
+&emsp; Considerando que o protótipo atual representa uma validação tecnológica, esta subseção estabelece diretrizes formais para a Renault visando a transição do RenIoT para uma aplicação industrial escalável. Os pontos a seguir cobrem aspectos de engenharia, segurança e processamento de dados necessários para uso em escala.
 
-### **Segurança Cibernética e Integridade dos Dados**
+&emsp; Para evoluir o sistema para um cenário de uso contínuo e industrial, recomenda-se:
+* **Robustez Mecânica:** Migração da case de MDF para materiais injetados (como ABS ou Policarbonato) com certificação IP (proteção contra poeira e umidade), essenciais para suportar a severidade dos testes de vibração automotiva.
+* **Segurança da Informação:** Implementação de criptografia na camada de firmware e autenticação baseada em certificados digitais, garantindo a integridade e a confidencialidade dos dados trafegados.
+* **Otimização via Edge Computing:** Integração de algoritmos de pré-processamento no próprio microcontrolador para filtrar dados irrelevantes e enviar à nuvem apenas eventos anômalos, otimizando o consumo de banda e armazenamento.
 
-- Adotar políticas rígidas de segurança de firmware, utilizando **assinaturas digitais** para impedir modificações não autorizadas no microcontrolador esp32.  
-- Utilizar **autenticação baseada em tokens (ex.: OAuth 2.0)** para garantir que apenas dispositivos validados enviem dados para a plataforma.
-
----
-
-### **Validação de Resiliência e Expansão Funcional**
-
-- Realizar **testes prolongados em pista e laboratório**, simulando condições extremas de vibração, temperatura e ruído para validar a robustez do hardware.  
-- Simular **perdas de conectividade** para garantir que o sistema de armazenamento local funcione corretamente.
-- Avaliar a expansão do dispositivo para monitorar outras variáveis relevantes, como nível de vibração estrutural, ruído interno ou condições ambientais, ampliando o potencial de diagnóstico preditivo.
-
----
-
-### **Impacto Esperado**
-
-A implementação rigorosa dessas recomendações permitirá consolidar o **RenIoT** como uma solução de referência no setor automotivo, elevando a qualidade do diagnóstico nos testes de Squeak and Rattle e contribuindo diretamente para:
-
-- Redução de retrabalho  
-- Aumento da confiabilidade do produto  
-- Melhoria da experiência do cliente  
-- Avanço da Renault em direção a processos mais inteligentes e conectados  
-
-
+&emsp; Em suma, a implementação dessas recomendações transformará o protótipo validado em um produto industrial robusto e seguro. Ao seguir estas diretrizes, a Renault não apenas garantirá a longevidade do equipamento em campo, mas também aumentará o valor estratégico dos dados coletados, consolidando a transformação digital de seus processos de teste.
 
 ## <a name="c5"></a>5. Referências
 
