@@ -143,6 +143,9 @@ void loop() {
       buzzerTimer = millis() + 150;
       buzzerAtivo = true;
 
+      // led gravacao on
+      digitalWrite(PIN_LED_GRAVACAO, HIGH);
+
     } else {
       LCD("Gravacao OFF", "Pausado");
 
@@ -150,6 +153,9 @@ void loop() {
       tone(PIN_BUZZER, 1500);
       buzzerTimer = millis() + 400;
       buzzerAtivo = true;
+      
+      // led gravacao off
+      digitalWrite(PIN_LED_GRAVACAO, LOW);
     }
   }
   lastGrav = leituraGrav;
