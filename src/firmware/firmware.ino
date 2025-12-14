@@ -5,11 +5,11 @@
 #include <LiquidCrystal_I2C.h>
 
 #include "constants.h"
-#include "led_display.h"
-#include "mqtt.h"
-#include "ble_service.h"
+#include "led_display/led_display.h"
+#include "mqtt/mqtt.h"
+#include "ble/ble_service.h"
 #include "connectivity/connectivity.h"
-#include "sd_logger.h"
+#include "sd_logger/sd_logger.h"
 
 /* ============================================================
    OBJETOS GLOBAIS
