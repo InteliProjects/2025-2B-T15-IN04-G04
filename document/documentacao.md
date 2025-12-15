@@ -953,14 +953,164 @@ graph TD
 | **Dashboards Ubidots** | Visualização e análise dos dados | Nuvem |
 | **Alimentação USB 5V** | Fonte estável de alimentação do protótipo | Alimentação |
 
+### 3.3.5. Arquitetura Refinada da Solução
 
-### 3.3.5. Arquitetura Refinada da Solução (sprint 5)
+&emsp; A arquitetura lógica da solução foi estruturada para garantir o isolamento entre os processos de aquisição de dados, persistência local e monitoramento remoto, assegurando que o sistema opere com alta disponibilidade mesmo em cenários de instabilidade de rede característicos de pistas de teste. A modelagem técnica adota uma topologia em estrela centrada no microcontrolador, onde cada periférico se comunica através de barramentos dedicados (I2C, SPI, ADC e UART), eliminando gargalos de processamento e garantindo a integridade do sinal desde a captura física até a nuvem.
 
-\_Descreva a revisão da arquitetura técnica da solução de forma detalhada (visão de arquitetura). <br>
+#### 3.3.5.1. Modelagem Técnica e Fluxos de Comunicação
 
-Justifique como a arquitetura suporta os requisitos funcionais e não funcionais. <br>
+&emsp; O núcleo da solução baseia-se no ESP32 Dual-Core, selecionado estrategicamente para permitir a execução paralela de tarefas: um núcleo dedica-se à leitura dos sensores e gravação no cartão SD (processos de tempo real), enquanto o segundo gerencia a pilha de protocolos de comunicação (Wi-Fi/MQTT e BLE). A camada sensorial utiliza o barramento I2C para o acelerômetro MPU6050 e o Display LCD, otimizando a pinagem e permitindo comunicação digital rápida e livre de ruídos analógicos. Paralelamente, o sensor piezoelétrico utiliza o conversor ADC (Analógico-Digital) para capturar a vibração bruta estrutural. Para a persistência de dados, optou-se pelo protocolo SPI para a comunicação com o módulo MicroSD, garantindo altas taxas de transferência para o buffer local. A interface externa é segregada em dois canais: MQTT sobre TCP/IP para envio de telemetria de alta frequência à nuvem Ubidots e BLE (Bluetooth Low Energy) para a configuração inicial via aplicativo móvel, escolhido pelo baixo consumo energético e compatibilidade universal com smartphones.
 
-A revisão deverá incluir comentários sobre cada ponto levantado, mostrando como os ajustes foram realizados, além da descrição da arquitetura revisada.\_
+<div align="center">
+
+<sup>Diagrama X: Diagrama de Blocos Técnico (Fluxos e Protocolos)</sup>
+
+```mermaid
+graph LR
+    %% Definição dos nós (Blocos)
+    subgraph Sensores [Camada de Sensoriamento]
+        direction TB
+        MPU[Acelerômetro MPU6050]
+        Piezo[Sensor Piezoelétrico]
+    end
+
+    subgraph Processamento [Unidade Central]
+        ESP32[ESP32 Dual-Core]
+    end
+
+    subgraph InterfaceLocal [Interface Local]
+        direction TB
+        LCD[Display LCD 16x2]
+        LEDs[LEDs Indicadores]
+        Btn[Botão Reset]
+    end
+
+    subgraph Armazenamento [Persistência]
+        SD[Módulo MicroSD]
+    end
+
+    subgraph Externo [Interface Externa]
+        direction TB
+        Mobile[App Mobile]
+        Cloud[Nuvem Ubidots]
+    end
+
+    %% Conexões com Protocolos explícitos
+    MPU -- I2C --> ESP32
+    Piezo -- ADC --> ESP32
+    Btn -- GPIO --> ESP32
+    
+    ESP32 -- I2C --> LCD
+    ESP32 -- GPIO --> LEDs
+    ESP32 -- SPI --> SD
+    
+    Mobile -- BLE --> ESP32
+    ESP32 -- MQTT / TCP-IP --> Cloud
+
+    %% Estilização simples para ficar técnico (Preto e Branco)
+    classDef default fill:#fff,stroke:#333,stroke-width:2px;
+    class ESP32 fill:#eee,stroke:#000,stroke-width:4px;
+```
+
+<sup>Fonte: Material produzido pelos autores (2025).</sup>
+
+</div>
+
+&emsp; Em conclusão, essa arquitetura distribuída e baseada em protocolos padrão de indústria atende diretamente aos requisitos críticos do projeto. A utilização do barramento SPI para o cartão SD assegura o cumprimento do RF02 e RNF03 (Tolerância a Falhas e Armazenamento Local), enquanto a segregação de núcleos do ESP32 garante a latência mínima exigida pelo RNF02. A definição do BLE como interface de configuração satisfaz o RF06, alinhando a solução à dinâmica móvel dos testes de rodagem. Esta modelagem representa, portanto, o equilíbrio ideal entre custo, desempenho e confiabilidade para a validação de *Squeak and Rattle*.
+
+#### 3.3.5.2. Refinamento de Hardware e Encapsulamento
+
+&emsp; O encapsulamento adequado do sistema IoT é um fator crítico para a eficácia dos testes de rodagem, especialmente em um contexto de análise de Squeak and Rattle. A definição de um local fixo e protegido para o microcontrolador não apenas organiza os componentes eletrônicos, mas também posiciona estrategicamente o display LCD e os LEDs indicadores no campo de visão do motorista, permitindo o acompanhamento do status do sistema sem comprometer a atenção à pista.
+
+&emsp; Para atender a essa necessidade, foi desenvolvida uma case retangular em MDF, projetada sob medida para comportar o circuito principal (ESP32, MPU6050 e módulos auxiliares) com rigidez estrutural. O design prioriza a acessibilidade e a versatilidade: uma tampa superior removível facilita a manutenção e o acesso aos pinos de debug, enquanto aberturas laterais precisas permitem a conexão de periféricos essenciais, como o cabo USB (alimentação/dados), enquanto a inserção/remoção do cartão MicroSD e o posicionamento da antena Wi-Fi fica na parte de cima. Adicionalmente, o projeto prevê saídas dedicadas para o sensor piezoelétrico, possibilitando que este seja instalado remotamente em pontos críticos de vibração, como o trilho do assento do motorista, enquanto a unidade de processamento permanece fixa e segura no painel ou console central.
+
+<div align="center">
+
+<sup>Figura x: Case em MDF com detalhe para conexões externas</sup>
+
+<img src="LINK_DA_FOTO_DA_CASE">
+
+<sup>Fonte: Material produzido pelos autores (2025).</sup>
+
+</div>
+
+&emsp; Em conclusão, o desenvolvimento deste encapsulamento evidencia a maturidade operacional do equipamento (RNF10), transformando um protótipo de bancada em uma ferramenta de campo robusta. A facilidade de instalação e a proteção dos componentes internos garantem a integridade física do hardware durante testes de vibração intensa, assegurando o cumprimento do RF01 (aquisição em tempo real sem interferência mecânica) e facilitando a persistência local de dados (RF02) através do acesso facilitado ao slot SD. Este refinamento físico é, portanto, a materialização dos requisitos de usabilidade (RNF07) e manutenibilidade (RNF08), entregando uma solução ergonômica e resiliente para a engenharia da Renault.
+
+#### 3.3.5.3. Definição da Interface de Operação (Mobile)
+
+&emsp; A dinâmica dos testes de rodagem em pista exige que a interação com o sistema de telemetria seja ágil, ergonômica e compatível com a segurança da condução. O uso de notebooks ou computadores no interior do veículo foi descartado nesta arquitetura por representar um risco operacional e uma barreira física no cockpit, exigindo uma solução que se integre naturalmente aos equipamentos que o piloto já porta.
+
+&emsp; Para solucionar este desafio, o desenvolvimento da arquitetura estabeleceu uma abordagem "Mobile-First", onde o Smartphone atua como a única interface de comando. O funcionamento é desenhado como uma "chave de ignição digital": ao ligar o protótipo, o sistema embarcado entra em modo de espera (standby), sem iniciar a gravação ou transmissão de dados. O piloto, então, utiliza o aplicativo móvel via Bluetooth (BLE) apenas para selecionar a pista e enviar o comando de "Desbloqueio". Essa lógica isola a camada de configuração da camada de processamento, garantindo que o piloto configure o teste confortavelmente antes da partida e que o sistema só consuma recursos de rede e armazenamento quando o cenário de teste estiver devidamente identificado.
+
+<div align="center">
+
+<sup>Figura x: Fluxo de Inicialização via Interface Mobile</sup>
+
+<img src="LINK_DA_FOTO_MOBILE">
+
+<sup>Fonte: Material produzido pelos autores (2025).</sup>
+
+</div>
+
+&emsp; Em conclusão, essa definição de interface valida a aderência do projeto aos requisitos de usabilidade e rastreabilidade. Ao condicionar o início da coleta ao comando do App, o sistema atende integralmente ao RF06 (Seleção de parâmetros pré-aquisição) e ao RNF07 (Usabilidade), eliminando a complexidade de cabos e periféricos extras. Além disso, essa trava lógica reforça o RF13 (Identificação rastreável), pois impede a geração de dados "órfãos" (sem identificação de pista), assegurando a consistência da base de dados na nuvem.
+
+#### 3.3.5.4. Matriz de Rastreabilidade de Requisitos
+
+&emsp; A validação de uma arquitetura de solução não se dá apenas pela sua estabilidade operacional, mas principalmente pela sua capacidade de responder integralmente às demandas de negócio e técnicas estabelecidas no início do projeto. A arquitetura definitiva do protótipo foi estruturada sob uma abordagem orientada a requisitos, garantindo que cada decisão de engenharia tivesse um vínculo direto com uma funcionalidade esperada. A matriz de rastreabilidade a seguir demonstra como a implementação técnica satisfaz cada Requisito Funcional (RF), evidenciando a conformidade total do MVP entregue.
+
+<div align="center">
+
+<sup>Tabela x: Matriz de rastreabilidade (Requisitos X Implementação)</sup>
+
+| RF | Descrição do Requisito | Implementação na Arquitetura Refinada |
+| :--- | :--- | :--- |
+| **RF01** | Aquisição de dados (aceleração/força) em tempo real. | Uso do ESP32 (Dual-Core) lendo simultaneamente o MPU6050 via I2C e o Piezoelétrico via ADC, sem bloqueio de thread. |
+| **RF02** | Armazenamento local temporário (Buffer). | Integração do módulo MicroSD via barramento SPI, gravando logs e dados brutos em arquivos `.csv` locais. |
+| **RF03** | Transmissão de dados via MQTT. | Biblioteca PubSubClient configurada no firmware para envio de payloads JSON via Wi-Fi para o broker. |
+| **RF04** | Monitoramento em tempo real. | Dashboards dinâmicos configurados na plataforma Ubidots, recebendo atualizações a cada ~500ms. |
+| **RF05** | Geração automática de base de dados. | O backend do Ubidots estrutura automaticamente os dados recebidos em séries temporais (Time Series) indexadas por timestamp. |
+| **RF06** | Seleção de tipo de teste/pista pré-aquisição. | Interface Mobile via BLE que exige o envio do ID da pista antes de liberar o início da coleta de dados. |
+| **RF07** | Validação e integridade dos dados. | O firmware aplica checksum básico nos pacotes e a comunicação MQTT utiliza QoS e validação de conexão TCP. |
+| **RF08** | Exportação de dados. | Funcionalidade nativa do Ubidots e acesso físico aos arquivos brutos no Cartão SD. |
+| **RF09** | Relatórios e gráficos padronizados. | Widgets configurados no Dashboard exibindo aceleração em m/s² e vibração em níveis ADC/Volts. |
+| **RF10** | Logs de operação e erros. | Sistema de log gravado no Cartão SD registrando eventos de boot, falha de Wi-Fi e reconexão MQTT. |
+| **RF11** | Configuração remota de parâmetros. | Implementada via BLE (para seleção de pista) e Callback MQTT (para comandos de reset remoto). |
+| **RF12** | Compatibilidade com sensores comerciais. | O uso de interfaces padrão de indústria (I2C e ADC) permite a troca dos sensores por outros modelos equivalentes sem alterar a arquitetura. |
+| **RF13** | Identificação única do dispositivo. | Utilização do Token de Autenticação único do Ubidots e MAC Address do ESP32 para validar a origem dos dados. |
+| **RF14** | Gerenciamento de devices. | Painel administrativo do Ubidots permite adicionar, remover e gerenciar os dispositivos conectados. |
+
+<sup>Fonte: Material produzido pelos autores (2025).</sup>
+
+</div>
+
+&emsp; Complementarmente, a arquitetura foi submetida à verificação dos Requisitos Não Funcionais (RNFs), que ditam os atributos de qualidade do sistema. A Tabela 6 detalha como as escolhas de hardware (como o encapsulamento em MDF) e software (paralelismo no ESP32) garantem a performance e a robustez exigidas.
+
+<div align="center">
+
+<sup>Tabela x: Matriz de rastreabilidade (Qualidade x Perfomance)</sup>
+
+|RNF | Descrição do Requisito | Solução Arquitetural Adotada |
+| :--- | :--- | :--- |
+| **RNF01** | Disponibilidade (99%). | A arquitetura opera de forma autônoma (Edge Computing); a coleta não para mesmo se a nuvem cair, garantida pela alimentação via USB estável e buffer local. |
+| **RNF02** | Baixa Latência (≤ 200 ms). | O uso do Core 0 do ESP32 dedicado à pilha WiFi/MQTT impede que o envio de dados bloqueie a leitura dos sensores no Core 1. |
+| **RNF03** | Tolerância a Falhas (Backup). | O módulo MicroSD atua como *failover* automático. Se o MQTT desconectar, os dados são desviados para o cartão sem perda de amostragem. |
+| **RNF04** | Controle de Acesso. | Autenticação via Token no broker MQTT e pareamento seguro via protocolo BLE. |
+| **RNF05** | Interoperabilidade. | Dados transmitidos em formato JSON padrão via protocolo aberto (MQTT), facilitando integração com qualquer backend. |
+| **RNF06** | Escalabilidade. | A arquitetura *stateless* do envio MQTT permite adicionar múltiplos dispositivos Reniot no mesmo broker Ubidots sem gargalos. |
+| **RNF07** | Usabilidade (Interface Clara). | Adoção da interface Mobile (familiar ao usuário) e feedback visual imediato via LEDs e LCD instalados no painel. |
+| **RNF08** | Manutenibilidade. | A Case em MDF com tampa removível permite acesso rápido ao hardware para manutenção sem necessidade de ferramentas complexas. |
+| **RNF09** | Integridade da Informação. | O protocolo TCP/IP garante a entrega ordenada dos pacotes e o sistema de arquivos FAT32 no SD garante a persistência física. |
+| **RNF10** | Maturidade Operacional (Rodagem). | O encapsulamento rígido em MDF protege os circuitos contra superaquecimento e vibrações mecânicas da pista. |
+
+<sup>Fonte: Material produido pelos autores (2025)</sup>
+
+</div>
+
+&emsp; Em conclusão, o desenvolvimento do projeto guiado por esta matriz assegurou que a arquitetura não sofresse desvios de escopo, focando estritamente na entrega de valor. A rastreabilidade confirma que a arquitetura do protótipo é robusta não por acaso, a redundância de armazenamento (SD + Nuvem) atende à segurança de dados, a interface Mobile atende à usabilidade e a escolha dos protocolos atende à performance. Essa coesão entre requisito e solução enriquece a documentação e garante que o sistema final seja a solução para as necessidades da Renault.
+
+#### 3.3.5.5. Considerações da Revisão Arquitetural
+
+&emsp; A arquitetura refinada apresentada nesta seção consolida a evolução do projeto, transformando a validação inicial em um protótipo funcional mais robusto e organizado. As melhorias implementadas na última etapa, como o encapsulamento em MDF e a definição da interface Mobile, surgiram naturalmente da necessidade de proteger os componentes e facilitar a execução dos testes práticos, sem alterar a lógica central de processamento que já se mostrava estável. É importante ressaltar que, conforme os critérios de avaliação, não houveram solicitações de mudança estrutural ou lógica por parte dos orientadores nas entregas anteriores, o que permitiu à equipe manter a topologia original (Sensores > ESP32 > MQTT) e focar no acabamento e na usabilidade, garantindo que o protótipo cumpra seu papel.
 
 ## 3.4. Resultados
 
