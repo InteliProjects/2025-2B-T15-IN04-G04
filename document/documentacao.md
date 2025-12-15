@@ -959,7 +959,7 @@ graph TD
 
 #### 3.3.5.1. Modelagem Técnica e Fluxos de Comunicação
 
-&emsp; O núcleo da solução baseia-se no **ESP32 Dual-Core**, selecionado estrategicamente para permitir a execução paralela de tarefas: um núcleo dedica-se à leitura dos sensores e gravação no cartão SD (processos de tempo real), enquanto o segundo gerencia a pilha de protocolos de comunicação (Wi-Fi/MQTT e BLE). A camada sensorial utiliza o barramento **I2C** para o acelerômetro MPU6050 e o Display LCD, otimizando a pinagem e permitindo comunicação digital rápida e livre de ruídos analógicos. Paralelamente, o sensor piezoelétrico utiliza o conversor **ADC** (Analógico-Digital) para capturar a vibração bruta estrutural. Para a persistência de dados, optou-se pelo protocolo **SPI** para a comunicação com o módulo MicroSD, garantindo altas taxas de transferência para o buffer local. A interface externa é segregada em dois canais: **MQTT sobre TCP/IP** para envio de telemetria de alta frequência à nuvem Ubidots e **BLE (Bluetooth Low Energy)** para a configuração inicial via aplicativo móvel, escolhido pelo baixo consumo energético e compatibilidade universal com smartphones.
+&emsp; O núcleo da solução baseia-se no ESP32 Dual-Core, selecionado estrategicamente para permitir a execução paralela de tarefas: um núcleo dedica-se à leitura dos sensores e gravação no cartão SD (processos de tempo real), enquanto o segundo gerencia a pilha de protocolos de comunicação (Wi-Fi/MQTT e BLE). A camada sensorial utiliza o barramento I2C para o acelerômetro MPU6050 e o Display LCD, otimizando a pinagem e permitindo comunicação digital rápida e livre de ruídos analógicos. Paralelamente, o sensor piezoelétrico utiliza o conversor ADC (Analógico-Digital) para capturar a vibração bruta estrutural. Para a persistência de dados, optou-se pelo protocolo SPI para a comunicação com o módulo MicroSD, garantindo altas taxas de transferência para o buffer local. A interface externa é segregada em dois canais: MQTT sobre TCP/IP para envio de telemetria de alta frequência à nuvem Ubidots e BLE (Bluetooth Low Energy) para a configuração inicial via aplicativo móvel, escolhido pelo baixo consumo energético e compatibilidade universal com smartphones.
 
 <div align="center">
 
@@ -1016,7 +1016,7 @@ graph LR
 
 </div>
 
-&emsp; Em conclusão, essa arquitetura distribuída e baseada em protocolos padrão de indústria atende diretamente aos requisitos críticos do projeto. A utilização do barramento SPI para o cartão SD assegura o cumprimento do **RF02** e **RNF03** (Tolerância a Falhas e Armazenamento Local), enquanto a segregação de núcleos do ESP32 garante a latência mínima exigida pelo **RNF02**. A definição do BLE como interface de configuração satisfaz o **RF06**, alinhando a solução à dinâmica móvel dos testes de rodagem. Esta modelagem representa, portanto, o equilíbrio ideal entre custo, desempenho e confiabilidade para a validação de *Squeak and Rattle*.
+&emsp; Em conclusão, essa arquitetura distribuída e baseada em protocolos padrão de indústria atende diretamente aos requisitos críticos do projeto. A utilização do barramento SPI para o cartão SD assegura o cumprimento do RF02 e RNF03 (Tolerância a Falhas e Armazenamento Local), enquanto a segregação de núcleos do ESP32 garante a latência mínima exigida pelo RNF02. A definição do BLE como interface de configuração satisfaz o RF06, alinhando a solução à dinâmica móvel dos testes de rodagem. Esta modelagem representa, portanto, o equilíbrio ideal entre custo, desempenho e confiabilidade para a validação de *Squeak and Rattle*.
 
 #### 3.3.5.2. Refinamento de Hardware e Encapsulamento
 
@@ -1026,7 +1026,7 @@ graph LR
 
 <div align="center">
 
-<sup>Figura 15: Case em MDF com detalhe para conexões externas</sup>
+<sup>Figura x: Case em MDF com detalhe para conexões externas</sup>
 
 <img src="LINK_DA_FOTO_DA_CASE">
 
@@ -1044,7 +1044,7 @@ graph LR
 
 <div align="center">
 
-<sup>Figura 16: Fluxo de Inicialização via Interface Mobile</sup>
+<sup>Figura x: Fluxo de Inicialização via Interface Mobile</sup>
 
 <img src="LINK_DA_FOTO_MOBILE">
 
@@ -1064,20 +1064,20 @@ graph LR
 
 | RF | Descrição do Requisito | Implementação na Arquitetura Refinada |
 | :--- | :--- | :--- |
-| **RF01** | Aquisição de dados (aceleração/força) em tempo real. | Uso do **ESP32 (Dual-Core)** lendo simultaneamente o **MPU6050 via I2C** e o **Piezoelétrico via ADC**, sem bloqueio de thread. |
-| **RF02** | Armazenamento local temporário (Buffer). | Integração do módulo **MicroSD via barramento SPI**, gravando logs e dados brutos em arquivos `.csv` locais. |
-| **RF03** | Transmissão de dados via MQTT. | Biblioteca **PubSubClient** configurada no firmware para envio de payloads JSON via **Wi-Fi** para o broker. |
-| **RF04** | Monitoramento em tempo real. | Dashboards dinâmicos configurados na plataforma **Ubidots**, recebendo atualizações a cada ~500ms. |
-| **RF05** | Geração automática de base de dados. | O backend do **Ubidots** estrutura automaticamente os dados recebidos em séries temporais (Time Series) indexadas por timestamp. |
-| **RF06** | Seleção de tipo de teste/pista pré-aquisição. | Interface **Mobile via BLE** que exige o envio do ID da pista antes de liberar o início da coleta de dados. |
-| **RF07** | Validação e integridade dos dados. | O firmware aplica checksum básico nos pacotes e a comunicação MQTT utiliza **QoS** e validação de conexão TCP. |
-| **RF08** | Exportação de dados. | Funcionalidade nativa do **Ubidots** e acesso físico aos arquivos brutos no **Cartão SD**. |
-| **RF09** | Relatórios e gráficos padronizados. | Widgets configurados no Dashboard exibindo aceleração em **m/s²** e vibração em níveis **ADC/Volts**. |
-| **RF10** | Logs de operação e erros. | Sistema de log gravado no **Cartão SD** registrando eventos de boot, falha de Wi-Fi e reconexão MQTT. |
-| **RF11** | Configuração remota de parâmetros. | Implementada via **BLE** (para seleção de pista) e **Callback MQTT** (para comandos de reset remoto). |
-| **RF12** | Compatibilidade com sensores comerciais. | O uso de interfaces padrão de indústria (**I2C e ADC**) permite a troca dos sensores por outros modelos equivalentes sem alterar a arquitetura. |
-| **RF13** | Identificação única do dispositivo. | Utilização do **Token de Autenticação** único do Ubidots e MAC Address do ESP32 para validar a origem dos dados. |
-| **RF14** | Gerenciamento de devices. | Painel administrativo do **Ubidots** permite adicionar, remover e gerenciar os dispositivos conectados. |
+| **RF01** | Aquisição de dados (aceleração/força) em tempo real. | Uso do ESP32 (Dual-Core) lendo simultaneamente o MPU6050 via I2C e o Piezoelétrico via ADC, sem bloqueio de thread. |
+| **RF02** | Armazenamento local temporário (Buffer). | Integração do módulo MicroSD via barramento SPI, gravando logs e dados brutos em arquivos `.csv` locais. |
+| **RF03** | Transmissão de dados via MQTT. | Biblioteca PubSubClient configurada no firmware para envio de payloads JSON via Wi-Fi para o broker. |
+| **RF04** | Monitoramento em tempo real. | Dashboards dinâmicos configurados na plataforma Ubidots, recebendo atualizações a cada ~500ms. |
+| **RF05** | Geração automática de base de dados. | O backend do Ubidots estrutura automaticamente os dados recebidos em séries temporais (Time Series) indexadas por timestamp. |
+| **RF06** | Seleção de tipo de teste/pista pré-aquisição. | Interface Mobile via BLE que exige o envio do ID da pista antes de liberar o início da coleta de dados. |
+| **RF07** | Validação e integridade dos dados. | O firmware aplica checksum básico nos pacotes e a comunicação MQTT utiliza QoS e validação de conexão TCP. |
+| **RF08** | Exportação de dados. | Funcionalidade nativa do Ubidots e acesso físico aos arquivos brutos no Cartão SD. |
+| **RF09** | Relatórios e gráficos padronizados. | Widgets configurados no Dashboard exibindo aceleração em m/s² e vibração em níveis ADC/Volts. |
+| **RF10** | Logs de operação e erros. | Sistema de log gravado no Cartão SD registrando eventos de boot, falha de Wi-Fi e reconexão MQTT. |
+| **RF11** | Configuração remota de parâmetros. | Implementada via BLE (para seleção de pista) e Callback MQTT (para comandos de reset remoto). |
+| **RF12** | Compatibilidade com sensores comerciais. | O uso de interfaces padrão de indústria (I2C e ADC) permite a troca dos sensores por outros modelos equivalentes sem alterar a arquitetura. |
+| **RF13** | Identificação única do dispositivo. | Utilização do Token de Autenticação único do Ubidots e MAC Address do ESP32 para validar a origem dos dados. |
+| **RF14** | Gerenciamento de devices. | Painel administrativo do Ubidots permite adicionar, remover e gerenciar os dispositivos conectados. |
 
 <sup>Fonte: Material produzido pelos autores (2025).</sup>
 
@@ -1092,15 +1092,15 @@ graph LR
 |RNF | Descrição do Requisito | Solução Arquitetural Adotada |
 | :--- | :--- | :--- |
 | **RNF01** | Disponibilidade (99%). | A arquitetura opera de forma autônoma (Edge Computing); a coleta não para mesmo se a nuvem cair, garantida pela alimentação via USB estável e buffer local. |
-| **RNF02** | Baixa Latência (≤ 200 ms). | O uso do **Core 0** do ESP32 dedicado à pilha WiFi/MQTT impede que o envio de dados bloqueie a leitura dos sensores no **Core 1**. |
-| **RNF03** | Tolerância a Falhas (Backup). | O módulo **MicroSD** atua como *failover* automático. Se o MQTT desconectar, os dados são desviados para o cartão sem perda de amostragem. |
-| **RNF04** | Controle de Acesso. | Autenticação via **Token** no broker MQTT e pareamento seguro via protocolo BLE. |
-| **RNF05** | Interoperabilidade. | Dados transmitidos em formato **JSON** padrão via protocolo aberto (MQTT), facilitando integração com qualquer backend. |
+| **RNF02** | Baixa Latência (≤ 200 ms). | O uso do Core 0 do ESP32 dedicado à pilha WiFi/MQTT impede que o envio de dados bloqueie a leitura dos sensores no Core 1. |
+| **RNF03** | Tolerância a Falhas (Backup). | O módulo MicroSD atua como *failover* automático. Se o MQTT desconectar, os dados são desviados para o cartão sem perda de amostragem. |
+| **RNF04** | Controle de Acesso. | Autenticação via Token no broker MQTT e pareamento seguro via protocolo BLE. |
+| **RNF05** | Interoperabilidade. | Dados transmitidos em formato JSON padrão via protocolo aberto (MQTT), facilitando integração com qualquer backend. |
 | **RNF06** | Escalabilidade. | A arquitetura *stateless* do envio MQTT permite adicionar múltiplos dispositivos Reniot no mesmo broker Ubidots sem gargalos. |
-| **RNF07** | Usabilidade (Interface Clara). | Adoção da interface **Mobile** (familiar ao usuário) e feedback visual imediato via **LEDs e LCD** instalados no painel. |
-| **RNF08** | Manutenibilidade. | A **Case em MDF** com tampa removível permite acesso rápido ao hardware para manutenção sem necessidade de ferramentas complexas. |
+| **RNF07** | Usabilidade (Interface Clara). | Adoção da interface Mobile (familiar ao usuário) e feedback visual imediato via LEDs e LCD instalados no painel. |
+| **RNF08** | Manutenibilidade. | A Case em MDF com tampa removível permite acesso rápido ao hardware para manutenção sem necessidade de ferramentas complexas. |
 | **RNF09** | Integridade da Informação. | O protocolo TCP/IP garante a entrega ordenada dos pacotes e o sistema de arquivos FAT32 no SD garante a persistência física. |
-| **RNF10** | Maturidade Operacional (Rodagem). | O encapsulamento rígido em **MDF** protege os circuitos contra superaquecimento e vibrações mecânicas da pista. |
+| **RNF10** | Maturidade Operacional (Rodagem). | O encapsulamento rígido em MDF protege os circuitos contra superaquecimento e vibrações mecânicas da pista. |
 
 <sup>Fonte: Material produido pelos autores (2025)</sup>
 
