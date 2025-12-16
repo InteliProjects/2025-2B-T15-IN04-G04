@@ -102,8 +102,17 @@ Observação: operação totalmente offline durante os testes.
 - **Versão 0.1.0** — 24/10/2025  
   Entendimento do negócio
 
-# Licença
+## Licença / License
 
-Skwid – 2025  
-Licenciado sob CC BY 4.0 International  
+**Skwid – 2025**  
+Licenciado sob **CC BY 4.0** — https://creativecommons.org/licenses/by/4.0/
+
+Projeto disponível em:  
 https://github.com/Inteli-College/2025-2B-T15-IN04-G04
+
+<span>
+  <img src="https://mirrors.creativecommons.org/presskit/icons/cc.svg" height="22" style="vertical-align:middle;margin-right:4px;">
+  <img src="https://mirrors.creativecommons.org/presskit/icons/by.svg" height="22" style="vertical-align:middle;">
+</span>
+
+Atribuição: Inteli, Yuri Boczar, Messias Olivindo, Henrique Diniz, Antonio André, Diego Figueiredo, Breno Silva e Reimar Filho.
