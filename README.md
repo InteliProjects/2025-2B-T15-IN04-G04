@@ -43,15 +43,52 @@ https://drive.google.com/file/d/1YmKzoxaPlwbD5TUxCxY1Zi98elRDYlsQ/view
 
 # Estrutura de Pastas
 
-RenaIOT  
-├── assets/  
-├── document/  
-│   ├── outros/  
-├── src/  
-│   ├── firmware/  
-│   ├── analysis/  
-│   └── dashboard/  
-└── README.md  
+```text
+2025-2B-T15-IN04-G04/
+├── assets/
+│   ├── ACEL.png
+│   ├── BOM.jpg
+│   ├── acele.png
+│   ├── analistaANT.jpg
+│   ├── analistaDEP.jpg
+│   ├── analista_persona.png
+│   ├── analiste.jpg
+│   ├── antesANA.jpg
+│   ├── arquitetura_solucao.png
+│   ├── bot.png
+│   ├── botões.png
+│   └── buzzer.png
+│
+├── document/
+│   ├── outros/
+│   ├── documentacao.md
+│   └── Manual de instrução - G04.docx (1).pdf
+│
+├── src/
+│   ├── connectivity/
+│   ├── sensors/
+│   ├── ble_service.cpp
+│   ├── ble_service.h
+│   ├── constants.h
+│   ├── led_display.cpp
+│   ├── led_display.h
+│   ├── main.cpp
+│   ├── mqtt.cpp
+│   ├── mqtt.h
+│   ├── sd_logger.cpp
+│   └── sd_logger.h
+│
+├── www/
+│   ├── app.js
+│   └── index.html
+│
+├── .gitattributes
+├── .gitignore
+├── diagram.json
+├── platformio.ini
+├── wokwi.toml
+└── README.md
+```
 
 # Instalação e Configuração
 
