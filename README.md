@@ -32,9 +32,9 @@
 
 # Descrição do Projeto
 
-O RenaIOT é um sistema IoT embarcado desenvolvido em parceria com a Renault do Brasil para coleta e análise de dados de Squeak and Rattle (vibrações estruturais) durante testes automotivos.
+O RenaIOT é um sistema IoT embarcado desenvolvido em parceria com a Renault do Brasil, voltado à coleta e análise de dados de *Squeak and Rattle* (vibrações estruturais) durante testes automotivos.
 
-O dispositivo integra ESP32, sensor piezoelétrico, acelerômetro MPU6050, display LCD, botões e módulo microSD. Os dados são registrados em arquivos de texto e utilizados para análises técnicas e futuras aplicações com inteligência artificial.
+O dispositivo integra um ESP32, sensor piezoelétrico, acelerômetro MPU6050, display LCD, botões físicos e um módulo microSD. Os dados coletados são armazenados em arquivos de texto para posterior análise técnica, apoiando a identificação de vibrações indesejadas e contribuindo para o aprimoramento da qualidade veicular.
 
 # Demonstração
 
