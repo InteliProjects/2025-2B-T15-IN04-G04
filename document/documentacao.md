@@ -846,52 +846,87 @@ Clique no link abaixo para assistir ao vídeo explicando a arquitetura física:
 ```mermaid
 sequenceDiagram
     autonumber
+
     participant M as Motorista
     participant ESP as ESP32 (Controlador)
-    participant S as Sensores (MPU/Piezo)
-    participant UI as Interface (LCD/LED)
+    participant S as Sensores (MPU6050 / Piezo)
+    participant UI as Interface (LCD / LEDs)
     participant BLE as App Mobile (BLE)
     participant SD as Módulo SD (SPI)
     participant Cloud as Ubidots (MQTT)
 
+    %% ================= BOOT =================
     Note over ESP: Boot do Sistema
     M->>ESP: Liga o dispositivo
-    ESP->>UI: LCD: "Inicializando..."
-    ESP->>S: sensorsSetup() - Configura MPU6050
-    ESP->>SD: sdLoggerSetup() - Monta cartão SD
+    ESP->>UI: LCD "Inicializando..."
+    ESP->>S: sensorsSetup()
+    ESP->>SD: sdLoggerSetup()
     ESP->>Cloud: iniciarWiFi() / iniciarMQTT()
     ESP->>BLE: setupBLE("ESP32-CarSensor")
 
-    Note over ESP, BLE: Fase de Configuração (Trava)
-    ESP->>UI: LCD: "Aguardando..." / "Escolha pista"
-    loop Aguarda Seleção de Pista
-        BLE->>ESP: Envia tipo de pista (string)
-        ESP->>ESP: isTrackSelected() retorna true
+    %% ================= MPU INIT =================
+    ESP->>S: mpu.begin()
+
+    alt MPU detectado
+        ESP->>UI: LCD "MPU OK"
+        ESP->>S: Configura range e filtro
+    else MPU ausente
+        ESP->>UI: LCD "ERRO MPU"
     end
-    ESP->>UI: LCD: "Pista: [nome]" + LEDs Verde
 
-    Note over ESP, S: Loop de Monitoramento Contínuo
-    loop Ciclo de Leitura (~500ms)
-        ESP->>S: sensorsRead() → SensorData
-        S-->>ESP: {ax, ay, az, piezo, erros}
-        
-        ESP->>ESP: Calcula magnitude aceleração
-        ESP->>UI: Atualiza LCD (valores) + LEDs (verde/amarelo/vermelho)
+    %% ================= BLOQUEIO MPU =================
+    Note over ESP: Sistema bloqueado até MPU válido
 
-        alt WiFi Conectado
-            ESP->>Cloud: enviarDadosMQTT(ax, ay, az, piezo, nivel)
-            Note right of Cloud: QoS 0 - sem ACK
-        else WiFi Desconectado
-            ESP->>ESP: watchdog tenta reconectar
-            Note right of ESP: Continua operando localmente
-        end
-
-        alt Botão Gravação Pressionado
-            M->>ESP: Pressiona PIN_BOTAO_GRAVACAO
-            ESP->>SD: sdLoggerWriteData(data, hora, pista, acel, vib)
-            ESP->>UI: LED_GRAVACAO aceso (GPIO 2)
+    loop Tentativas de reconexão do MPU
+        ESP->>S: mpu.begin()
+        alt MPU reconectado
+            ESP->>UI: LCD "MPU OK"
+            ESP->>S: Configura range e filtro
+        else MPU ainda ausente
+            ESP->>UI: LCD "Reconecte MPU"
         end
     end
+
+    %% ================= CONFIGURAÇÃO =================
+    Note over ESP, BLE: Fase de configuração
+    ESP->>UI: LCD "Aguardando..." / "Escolha pista"
+
+    loop Aguarda seleção de pista
+        BLE->>ESP: Envia nome da pista
+        ESP->>ESP: isTrackSelected()
+    end
+
+    ESP->>UI: LCD "Pista selecionada"
+    ESP->>UI: LEDs verdes
+
+    %% ================= OPERAÇÃO =================
+    Note over ESP, S: Loop principal de monitoramento
+
+    loop Ciclo de leitura (~500 ms)
+        ESP->>S: sensorsRead()
+        S-->>ESP: ax, ay, az, piezo
+
+        alt Falha do MPU em execução
+            ESP->>UI: LCD "ERRO MPU"
+        else MPU operacional
+            ESP->>ESP: Calcula nível de aceleração
+            ESP->>UI: Atualiza LCD
+            ESP->>UI: Atualiza LEDs
+        end
+
+        alt Wi-Fi conectado
+            ESP->>Cloud: enviarDadosMQTT()
+        else Wi-Fi desconectado
+            ESP->>ESP: Tenta reconexão
+        end
+
+        alt Botão pressionado
+            M->>ESP: Pressiona botão
+            ESP->>SD: sdLoggerWriteData()
+            ESP->>UI: LED gravação ligado
+        end
+    end
+
 ```
 
 #### 3.3.4.1. Tecnologias Utilizadas
