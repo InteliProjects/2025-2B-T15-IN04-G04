@@ -1,5 +1,9 @@
 #pragma once
 #include <Arduino.h>
+#include <Adafruit_MPU6050.h>
+
+extern Adafruit_MPU6050 mpu;
+extern bool mpuDisponivel;
 
 enum SensorError {
     SENSOR_OK = 0,
