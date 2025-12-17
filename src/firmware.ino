@@ -184,9 +184,9 @@ void loop() {
   /* ----------- LCD ----------- */
   lcd.clear();
   lcd.setCursor(0, 0);
-  lcd.printf("A: %.1f m/s2", ax);
+  lcd.printf("Acel: %.1f m/s2", ax);
   lcd.setCursor(0, 1);
-  lcd.printf("V: %d", vib);
+  lcd.printf("Vibr: %d ADC", vib);
 
   /* ----------- MQTT ----------- */
   enviarDadosMQTT(ax, ay, az, vib, "");
