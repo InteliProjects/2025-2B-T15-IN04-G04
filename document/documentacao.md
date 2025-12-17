@@ -859,31 +859,54 @@ sequenceDiagram
     Note over ESP: Boot do Sistema
     M->>ESP: Liga o dispositivo
     ESP->>UI: LCD "Inicializando..."
-    ESP->>S: sensorsSetup()
-    ESP->>SD: sdLoggerSetup()
+    
+    %% ================= INIT SENSORES =================
+    ESP->>S: sensorsSetup() - Wire.begin() + primeira tentativa mpu.begin()
+    
+    alt MPU detectado no sensorsSetup()
+        ESP->>S: Configura MPU (range 4G, filtro 21Hz)
+        Note over S: mpuDisponivel = true
+    else MPU ausente
+        Note over S: mpuDisponivel = false
+    end
+
+    %% ================= INIT OUTROS MÓDULOS =================
     ESP->>Cloud: iniciarWiFi() / iniciarMQTT()
     ESP->>BLE: setupBLE("ESP32-CarSensor")
-
-    %% ================= MPU INIT =================
-    ESP->>S: mpu.begin()
-
+    
+    %% ================= SEGUNDA TENTATIVA MPU (redundante) =================
+    ESP->>S: mpu.begin() - Segunda tentativa
+    ESP->>UI: LCD "Inicializando MPU6050..."
+    
     alt MPU detectado
         ESP->>UI: LCD "MPU OK"
         ESP->>S: Configura range e filtro
+        Note over S: mpuDisponivel = true
     else MPU ausente
-        ESP->>UI: LCD "ERRO MPU"
+        ESP->>UI: LCD "ERRO SENSOR" / "MPU AUSENTE"
+        Note over S: mpuDisponivel = false (não trava!)
     end
 
-    %% ================= BLOQUEIO MPU =================
-    Note over ESP: Sistema bloqueado até MPU válido
+    ESP->>SD: sdLoggerSetup()
+    ESP->>ESP: iniciarWatchdogConectividade()
 
-    loop Tentativas de reconexão do MPU
-        ESP->>S: mpu.begin()
-        alt MPU reconectado
-            ESP->>UI: LCD "MPU OK"
-            ESP->>S: Configura range e filtro
-        else MPU ainda ausente
-            ESP->>UI: LCD "Reconecte MPU"
+    %% ================= BLOQUEIO ATÉ MPU VÁLIDO =================
+    Note over ESP: Loop bloqueante até MPU válido
+
+    loop Aguarda MPU válido
+        alt MPU indisponível
+            ESP->>UI: LCD "ERRO MPU" / "Reconecte MPU"
+            ESP->>S: Tenta mpu.begin() a cada 500ms
+            
+            alt Reconexão bem-sucedida
+                ESP->>S: Configura MPU
+                ESP->>UI: LCD "MPU OK" / "Continuando..."
+                Note over ESP: Libera para próxima fase
+            else Ainda desconectado
+                Note over ESP: Repete loop
+            end
+        else MPU disponível
+            Note over ESP: Sai do loop
         end
     end
 
@@ -903,27 +926,53 @@ sequenceDiagram
     Note over ESP, S: Loop principal de monitoramento
 
     loop Ciclo de leitura (~500 ms)
+        ESP->>ESP: verificarConectividade() - watchdog WiFi/MQTT
+        
+        %% ================= LEITURA SENSORES =================
         ESP->>S: sensorsRead()
-        S-->>ESP: ax, ay, az, piezo
-
-        alt Falha do MPU em execução
-            ESP->>UI: LCD "ERRO MPU"
-        else MPU operacional
-            ESP->>ESP: Calcula nível de aceleração
-            ESP->>UI: Atualiza LCD
-            ESP->>UI: Atualiza LEDs
+        
+        alt MPU indisponível
+            S->>S: Tenta mpu.begin() automaticamente
+            alt Reconexão bem-sucedida
+                S->>S: Configura MPU
+                Note over S: mpuDisponivel = true
+            else Falha persistente
+                S-->>ESP: {ax=0, ay=0, az=0, mpu_err=MPU_NOT_FOUND}
+            end
+        else MPU disponível
+            S->>S: mpu.getEvent()
+            alt Leitura bem-sucedida
+                S-->>ESP: {ax, ay, az, piezo, mpu_err=OK}
+            else Valores NaN ou falha I2C
+                S->>S: mpuDisponivel = false (força nova tentativa)
+                S-->>ESP: {ax=0, ay=0, az=0, mpu_err=MPU_NAN/MPU_READ_FAILED}
+            end
         end
 
+        %% ================= PROCESSAMENTO =================
+        ESP->>ESP: Calcula magnitude aceleração
+        ESP->>UI: Atualiza LCD (valores + status)
+        ESP->>UI: Atualiza LEDs (verde/amarelo/vermelho)
+
+        %% ================= TELEMETRIA =================
         alt Wi-Fi conectado
-            ESP->>Cloud: enviarDadosMQTT()
+            ESP->>Cloud: enviarDadosMQTT(ax, ay, az, piezo, nivel)
+            Note right of Cloud: QoS 0 - sem ACK
         else Wi-Fi desconectado
-            ESP->>ESP: Tenta reconexão
+            Note over ESP: Watchdog continua tentando reconectar
         end
 
-        alt Botão pressionado
-            M->>ESP: Pressiona botão
-            ESP->>SD: sdLoggerWriteData()
-            ESP->>UI: LED gravação ligado
+        %% ================= BOTÕES =================
+        alt Botão GRAVACAO pressionado
+            M->>ESP: Pressiona PIN_BOTAO_GRAVACAO (GPIO 14)
+            ESP->>SD: sdLoggerWriteData(data, hora, pista, acel, vib)
+            ESP->>UI: PIN_LED_GRAVACAO aceso (GPIO 2)
+        end
+        
+        alt Botão RESET pressionado
+            M->>ESP: Pressiona PIN_BOTAO_RESET (GPIO 4)
+            ESP->>ESP: ESP.restart()
+            Note over ESP: Reinicia completamente
         end
     end
 
