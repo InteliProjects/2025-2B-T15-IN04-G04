@@ -45,7 +45,7 @@
    2. CONFIGURAÇÃO DE REDE - WIFI
    ========================================================================== */
 #define WIFI_SSID "NOME_DO_SEU_WIFI"
-#define WIFI_PASSWORD ""
+#define WIFI_PASSWORD "SENHA_DO_SEU_WIFI"
 
 const int WIFI_MAX_TENTATIVAS = 20;
 const int WIFI_DELAY_TENTATIVA_MS = 500;
@@ -58,7 +58,7 @@ const int WIFI_DELAY_TENTATIVA_MS = 500;
 
 // Credenciais Ubidots
 #define MQTT_USERNAME "SEU_TOKEN_DO_UBIDOTS"
-#define MQTT_PASSWORD "SUA_SENHA_DO_UBIDOTS"
+#define MQTT_PASSWORD ""
 
 // Identificação do dispositivo
 #define MQTT_CLIENT_ID "esp32-reniot"
