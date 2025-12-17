@@ -44,8 +44,8 @@
 /* ==========================================================================
    2. CONFIGURAÇÃO DE REDE - WIFI
    ========================================================================== */
-#define WIFI_SSID "Inteli.Iot"
-#define WIFI_PASSWORD "%(Yk(sxGMtvFEs.3"
+#define WIFI_SSID "NOME_DO_SEU_WIFI"
+#define WIFI_PASSWORD "SENHA_DO_SEU_WIFI"
 
 const int WIFI_MAX_TENTATIVAS = 20;
 const int WIFI_DELAY_TENTATIVA_MS = 500;
@@ -57,7 +57,7 @@ const int WIFI_DELAY_TENTATIVA_MS = 500;
 #define MQTT_PORT 1883
 
 // Credenciais Ubidots
-#define MQTT_USERNAME "BBUS-q4VTSr1XhrnS6KNzGJV0KXda69xIzd"
+#define MQTT_USERNAME "SEU_TOKEN_DO_UBIDOTS"
 #define MQTT_PASSWORD ""
 
 // Identificação do dispositivo
