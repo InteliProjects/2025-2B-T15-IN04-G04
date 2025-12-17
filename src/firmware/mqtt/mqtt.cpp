@@ -10,7 +10,7 @@
  */
 
 #include "mqtt.h"
-#include "constants.h"
+#include "../constants.h"
 
 WiFiClient espClient;
 PubSubClient mqttClient(espClient);

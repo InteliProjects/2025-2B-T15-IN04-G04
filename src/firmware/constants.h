@@ -57,8 +57,8 @@
 /* ==========================================================================
    2. CONFIGURAÇÃO DE REDE - WIFI
    ========================================================================== */
-#define WIFI_SSID "Inteli.Iot"
-#define WIFI_PASSWORD "%(Yk(sxGMtvFEs.3"
+#define WIFI_SSID "NOME_DO_SEU_WIFI"
+#define WIFI_PASSWORD "SENHA_DO_SEU_WIFI"
 
 const int WIFI_MAX_TENTATIVAS = 20;
 const int WIFI_DELAY_TENTATIVA_MS = 500;
@@ -70,7 +70,7 @@ const int WIFI_DELAY_TENTATIVA_MS = 500;
 #define MQTT_PORT 1883
 
 // Credenciais Ubidots
-#define MQTT_USERNAME "BBUS-q4VTSr1XhrnS6KNzGJV0KXda69xIzd"
+#define MQTT_USERNAME "SEU_TOKEN_DO_UBIDOTS"
 #define MQTT_PASSWORD ""
 
 // Identificação do dispositivo
@@ -132,11 +132,11 @@ const int WIFI_MAX_TENTATIVAS_CONTINUAS = 3;        // Tentativas antes de esper
 /* ==========================================================================
    8. TIMERS E DELAYS
    ========================================================================== */
-const unsigned long BUTTON_DEBOUNCE_MS = 50;           // Tempo mínimo para evitar leituras duplicadas do botão
-const unsigned long BLINK_INTERVAL_MS = 200;           // Velocidade visível de alerta (~5 Hz)
-const unsigned long MAIN_LOOP_DELAY_MS = 10;           // Delay mínimo do loop principal para estabilidade
-const unsigned long SENSOR_ERROR_DELAY_MS = 500;       // Intervalo entre tentativas de leitura em caso de erro
-const unsigned long TRACK_SELECT_DELAY_MS = 100;       // Polling de seleção BLE
+const unsigned long BUTTON_DEBOUNCE_MS = 50;
+const unsigned long BLINK_INTERVAL_MS = 200; // Velocidade do pisca no alerta
+const unsigned long MAIN_LOOP_DELAY_MS = 500; // Delay final do loop
+const unsigned long SENSOR_ERROR_DELAY_MS = 500;
+const unsigned long TRACK_SELECT_DELAY_MS = 100;
 
 /* ==========================================================================
    9. MENSAGENS DE LCD

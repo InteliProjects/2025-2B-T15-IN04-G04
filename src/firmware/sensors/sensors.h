@@ -7,6 +7,10 @@
 
 #pragma once
 #include <Arduino.h>
+#include <Adafruit_MPU6050.h>
+
+extern Adafruit_MPU6050 mpu;
+extern bool mpuDisponivel;
 
 /**
  * @brief Códigos de erro dos sensores

@@ -9,8 +9,8 @@
  */
 
 #include "connectivity.h"
-#include "constants.h"
-#include "mqtt.h"
+#include "../constants.h"
+#include "../mqtt/mqtt.h"
 #include <WiFi.h>
 
 // Variáveis de controle do watchdog
