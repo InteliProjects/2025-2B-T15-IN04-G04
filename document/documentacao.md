@@ -1058,7 +1058,7 @@ graph LR
 
 <div align="center">
 
-<sup>Tabela x: Matriz de rastreabilidade (Requisitos X Implementação)</sup>
+<sup>Tabela 3: Matriz de rastreabilidade (Requisitos X Implementação)</sup>
 
 | RF | Descrição do Requisito | Implementação na Arquitetura Refinada |
 | :--- | :--- | :--- |
@@ -1081,11 +1081,11 @@ graph LR
 
 </div>
 
-&emsp; Complementarmente, a arquitetura foi submetida à verificação dos Requisitos Não Funcionais (RNFs), que ditam os atributos de qualidade do sistema. A Tabela 6 detalha como as escolhas de hardware (como o encapsulamento em MDF) e software (paralelismo no ESP32) garantem a performance e a robustez exigidas.
+&emsp; Complementarmente, a arquitetura foi submetida à verificação dos Requisitos Não Funcionais (RNFs), que ditam os atributos de qualidade do sistema. A Tabela 4 detalha como as escolhas de hardware (como o encapsulamento em MDF) e software (paralelismo no ESP32) garantem a performance e a robustez exigidas.
 
 <div align="center">
 
-<sup>Tabela x: Matriz de rastreabilidade (Qualidade x Perfomance)</sup>
+<sup>Tabela 4: Matriz de rastreabilidade (Qualidade x Perfomance)</sup>
 
 |RNF | Descrição do Requisito | Solução Arquitetural Adotada |
 | :--- | :--- | :--- |
@@ -1131,7 +1131,7 @@ _Nesta seção, detalhe os resultados obtidos com a implementação, de acordo c
 </div>
 
 <div align="center">
-<sup>Tabela 3: Protótipo inicial do projeto</sup>
+<sup>Tabela 5: Protótipo inicial do projeto</sup>
 </div>
 
 | **#** | **Bloco**                      | **Componente de entrada**             | **Leitura da entrada**  | **Componente de saída**       | **Leitura da saída**                        | **Descrição do comportamento observado**                               |
@@ -1209,7 +1209,7 @@ _Nesta seção, detalhe os resultados obtidos com a implementação, de acordo c
 </div>
 
 <div align="center">
-<sup>Tabela 4: Primeiro protótipo offline do projeto</sup>
+<sup>Tabela 6: Primeiro protótipo offline do projeto</sup>
 </div>
 
 |   # | Descrição                                             | Pré-condição                                          | Procedimento de teste                                       | Pós-condição / Resultado esperado                                                                                                             | Observações                                                                                                                                                                                     |
@@ -1522,9 +1522,9 @@ loop {
 
 <div align="center">
 
-<sup>Figura X: Protótipo Final Encapsulado (Case MDF)</sup>
+<sup>Figura 41: Protótipo Final Encapsulado (Case MDF)</sup>
 
-<img src="LINK_DA_FOTO_CASE_FINAL">
+<img src="../assets/caseMDF.jpeg" width = "1000"/>
 
 <sup>Fonte: Material produzido pelos autores (2025).</sup>
 
@@ -1544,9 +1544,9 @@ loop {
 
 <div align="center">
 
-<sup>Figura Y: Dashboard Final no Ubidots</sup>
+<sup>Figura 42: Dashboard Final no Ubidots</sup>
 
-<img src="LINK_DO_PRINT_UBIDOTS">
+<img src="../assets/dashboard.png" width = "1000"/>
 
 <sup>Fonte: Material produzido pelos autores (2025).</sup>
 
@@ -1562,7 +1562,7 @@ loop {
 
 <div align="center">
 
-<sup>Figura Z: Diagrama de Sequência Revisado (Fluxo Mobile-First)</sup>
+<sup>Figura 43: Diagrama de Sequência Revisado (Fluxo Mobile-First)</sup>
 
 ```mermaid
 sequenceDiagram
@@ -1599,11 +1599,11 @@ sequenceDiagram
 
 &emsp; A etapa final do desenvolvimento consistiu na validação integrada de todos os subsistemas. Foi executado um roteiro de testes funcional abrangendo desde a inicialização do hardware até a visualização do dado na nuvem, comprovando a eficácia do MVP como um todo.
 
-&emsp; A Tabela x apresenta o roteiro de validação executado com o protótipo final, confirmando o sucesso em cada etapa crítica da operação:
+&emsp; A Tabela 7 apresenta o roteiro de validação executado com o protótipo final, confirmando o sucesso em cada etapa crítica da operação:
 
 <div align="center">
 
-<sup>Tabela x: Roteiro de Validação do MVP Final</sup>
+<sup>Tabela 7: Roteiro de Validação do MVP Final</sup>
 
 | Etapa do Fluxo | Ação Realizada | Comportamento Observado | Evidência Visual | Status |
 | :--- | :--- | :--- | :--- | :--- |
