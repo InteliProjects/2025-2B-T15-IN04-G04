@@ -45,7 +45,7 @@
    2. CONFIGURAÇÃO DE REDE - WIFI
    ========================================================================== */
 #define WIFI_SSID "NOME_DO_SEU_WIFI"
-#define WIFI_PASSWORD "COLOQUE_SUA_SENHA_AQUI"
+#define WIFI_PASSWORD ""
 
 const int WIFI_MAX_TENTATIVAS = 20;
 const int WIFI_DELAY_TENTATIVA_MS = 500;
