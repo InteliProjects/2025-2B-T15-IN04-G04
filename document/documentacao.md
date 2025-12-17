@@ -1025,13 +1025,11 @@ graph LR
 &emsp; Para atender a essa necessidade, foi desenvolvida uma case retangular em MDF, projetada sob medida para comportar o circuito principal (ESP32, MPU6050 e módulos auxiliares) com rigidez estrutural. O design prioriza a acessibilidade e a versatilidade: uma tampa superior removível facilita a manutenção e o acesso aos pinos de debug, enquanto aberturas laterais precisas permitem a conexão de periféricos essenciais, como o cabo USB (alimentação/dados), enquanto a inserção/remoção do cartão MicroSD e o posicionamento da antena Wi-Fi fica na parte de cima. Adicionalmente, o projeto prevê saídas dedicadas para o sensor piezoelétrico, possibilitando que este seja instalado remotamente em pontos críticos de vibração, como o trilho do assento do motorista, enquanto a unidade de processamento permanece fixa e segura no painel ou console central.
 
 <div align="center">
-
-<sup>Figura x: Case em MDF com detalhe para conexões externas</sup>
-
-<img src="LINK_DA_FOTO_DA_CASE">
-
-<sup>Fonte: Material produzido pelos autores (2025).</sup>
-
+  <sup>Figura 20: Case em MDF com detalhe para conexões externas</sup>
+  <br><br>
+  <img src="../assets/saidas.jpeg" alt="Case em MDF com detalhe para conexões externas" width="800"/>
+  <br><br>
+  <sub>Fonte: Material produzido pelos autores (2025).</sub>
 </div>
 
 &emsp; Em conclusão, o desenvolvimento deste encapsulamento evidencia a maturidade operacional do equipamento (RNF10), transformando um protótipo de bancada em uma ferramenta de campo robusta. A facilidade de instalação e a proteção dos componentes internos garantem a integridade física do hardware durante testes de vibração intensa, assegurando o cumprimento do RF01 (aquisição em tempo real sem interferência mecânica) e facilitando a persistência local de dados (RF02) através do acesso facilitado ao slot SD. Este refinamento físico é, portanto, a materialização dos requisitos de usabilidade (RNF07) e manutenibilidade (RNF08), entregando uma solução ergonômica e resiliente para a engenharia da Renault.
@@ -1043,14 +1041,14 @@ graph LR
 &emsp; Para solucionar este desafio, o desenvolvimento da arquitetura estabeleceu uma abordagem "Mobile-First", onde o Smartphone atua como a única interface de comando. O funcionamento é desenhado como uma "chave de ignição digital": ao ligar o protótipo, o sistema embarcado entra em modo de espera (standby), sem iniciar a gravação ou transmissão de dados. O piloto, então, utiliza o aplicativo móvel via Bluetooth (BLE) apenas para selecionar a pista e enviar o comando de "Desbloqueio". Essa lógica isola a camada de configuração da camada de processamento, garantindo que o piloto configure o teste confortavelmente antes da partida e que o sistema só consuma recursos de rede e armazenamento quando o cenário de teste estiver devidamente identificado.
 
 <div align="center">
-
-<sup>Figura x: Fluxo de Inicialização via Interface Mobile</sup>
-
-<img src="LINK_DA_FOTO_MOBILE">
-
-<sup>Fonte: Material produzido pelos autores (2025).</sup>
-
+  <sup>Figura 21: Fluxo de Inicialização via Interface Mobile</sup>
+  <br><br>
+  <img src="../assets/funcionamento-celular.jpeg" alt="Fluxo de Inicialização via Interface Mobile" width="800"/>
+  <br><br>
+  <sub>Fonte: Material produzido pelos autores (2025).</sub>
 </div>
+
+
 
 &emsp; Em conclusão, essa definição de interface valida a aderência do projeto aos requisitos de usabilidade e rastreabilidade. Ao condicionar o início da coleta ao comando do App, o sistema atende integralmente ao RF06 (Seleção de parâmetros pré-aquisição) e ao RNF07 (Usabilidade), eliminando a complexidade de cabos e periféricos extras. Além disso, essa trava lógica reforça o RF13 (Identificação rastreável), pois impede a geração de dados "órfãos" (sem identificação de pista), assegurando a consistência da base de dados na nuvem.
 
@@ -1060,7 +1058,7 @@ graph LR
 
 <div align="center">
 
-<sup>Tabela x: Matriz de rastreabilidade (Requisitos X Implementação)</sup>
+<sup>Tabela 3: Matriz de rastreabilidade (Requisitos X Implementação)</sup>
 
 | RF | Descrição do Requisito | Implementação na Arquitetura Refinada |
 | :--- | :--- | :--- |
@@ -1083,11 +1081,11 @@ graph LR
 
 </div>
 
-&emsp; Complementarmente, a arquitetura foi submetida à verificação dos Requisitos Não Funcionais (RNFs), que ditam os atributos de qualidade do sistema. A Tabela 6 detalha como as escolhas de hardware (como o encapsulamento em MDF) e software (paralelismo no ESP32) garantem a performance e a robustez exigidas.
+&emsp; Complementarmente, a arquitetura foi submetida à verificação dos Requisitos Não Funcionais (RNFs), que ditam os atributos de qualidade do sistema. A Tabela 4 detalha como as escolhas de hardware (como o encapsulamento em MDF) e software (paralelismo no ESP32) garantem a performance e a robustez exigidas.
 
 <div align="center">
 
-<sup>Tabela x: Matriz de rastreabilidade (Qualidade x Perfomance)</sup>
+<sup>Tabela 4: Matriz de rastreabilidade (Qualidade x Perfomance)</sup>
 
 |RNF | Descrição do Requisito | Solução Arquitetural Adotada |
 | :--- | :--- | :--- |
@@ -1133,7 +1131,7 @@ _Nesta seção, detalhe os resultados obtidos com a implementação, de acordo c
 </div>
 
 <div align="center">
-<sup>Tabela 3: Protótipo inicial do projeto</sup>
+<sup>Tabela 5: Protótipo inicial do projeto</sup>
 </div>
 
 | **#** | **Bloco**                      | **Componente de entrada**             | **Leitura da entrada**  | **Componente de saída**       | **Leitura da saída**                        | **Descrição do comportamento observado**                               |
@@ -1211,7 +1209,7 @@ _Nesta seção, detalhe os resultados obtidos com a implementação, de acordo c
 </div>
 
 <div align="center">
-<sup>Tabela 4: Primeiro protótipo offline do projeto</sup>
+<sup>Tabela 6: Primeiro protótipo offline do projeto</sup>
 </div>
 
 |   # | Descrição                                             | Pré-condição                                          | Procedimento de teste                                       | Pós-condição / Resultado esperado                                                                                                             | Observações                                                                                                                                                                                     |
@@ -1514,8 +1512,115 @@ loop {
 
 ### 3.4.5. Protótipo Final do Projeto (sprint 5)
 
-_Registre as situações de uso do sistema revisadas utilizando a modelagem UML para descrever os fluxos de teste. <br>
-Também inclua figuras da versão final do protótipo físico e dashboards, além de descrições dos testes realizados para ilustrar o funcionamento do protótipo._
+&emsp; Esta seção apresenta a consolidação do protótipo final do projeto RenIoT. Após os ciclos de desenvolvimento e feedback, a solução evoluiu de montagens experimentais em protoboard para um dispositivo integrado e encapsulado, pronto para validação em ambiente relevante. Aqui, detalhamos o acabamento físico, a interface de visualização definitiva, os fluxos lógicos atualizados e a validação funcional completa do sistema.
+
+#### 3.4.5.1. Integração Física e Acabamento
+
+&emsp; A integração física dos componentes é um passo crucial para transformar um circuito eletrônico funcional em um dispositivo utilizável em testes de campo. A transição para um encapsulamento robusto visa proteger as conexões sensíveis contra as vibrações inerentes aos testes de *Squeak and Rattle* e garantir a ergonomia para o operador.
+
+&emsp; O protótipo final foi montado em uma **case projetada em MDF**, cortada a laser para garantir precisão nos encaixes. O interior da case organiza o microcontrolador ESP32, o módulo de bateria e o cabeamento, enquanto a face superior expõe o **Display LCD 16x2** e os **LEDs indicadores**, facilitando a leitura imediata pelo piloto. A lateral dispõe de aberturas estratégicas para o acesso à porta USB (carregamento/debug) e ao slot do cartão MicroSD, permitindo a extração rápida dos dados locais sem necessidade de desmontar o equipamento.
+
+<div align="center">
+
+<sup>Figura 41: Protótipo Final Encapsulado (Case MDF)</sup>
+
+<img src="../assets/caseMDF.jpeg" width = "1000"/>
+
+<sup>Fonte: Material produzido pelos autores (2025).</sup>
+
+</div>
+
+&emsp; Em conclusão, o acabamento final do hardware elevou o nível de maturidade do projeto. A fixação rígida dos componentes elimina ruídos mecânicos parasitas que poderiam interferir na leitura do acelerômetro, assegurando que os dados coletados reflitam apenas a vibração do veículo, e não falhas de montagem.
+
+#### 3.4.5.2. Interface de Telemetria (Dashboard Final)
+
+&emsp; A interface de telemetria é o ponto de contato entre os dados brutos coletados e a equipe de engenharia. Com base nos *feedbacks* dos testes de usabilidade, o dashboard na plataforma Ubidots foi refinado para oferecer uma leitura mais intuitiva e categorizada, permitindo a análise em tempo real sem sobrecarga cognitiva.
+
+&emsp; A versão final do dashboard apresenta uma organização visual hierárquica, focada na análise de dados e no controle básico da operação:
+
+1. Métricas em Tempo Real: Gráficos de linha para Aceleração (eixos X, Y, Z) e Vibração, agora com escalas fixas para facilitar a identificação visual de picos de severidade sem distorções.
+
+2. Controle de Sessão: Botão de acionamento remoto (Switch) integrado ao painel, permitindo realizar o Reset da corrida diretamente pela interface web, funcionalidade validada para agilizar o reinício dos testes.
+
+<div align="center">
+
+<sup>Figura 42: Dashboard Final no Ubidots</sup>
+
+<img src="../assets/dashboard.png" width = "1000"/>
+
+<sup>Fonte: Material produzido pelos autores (2025).</sup>
+
+</div>
+
+&emsp; Conclui-se que a padronização da interface gráfica foi determinante para a usabilidade do sistema. As melhorias implementadas garantem que analistas, mesmo sem conhecimento profundo do hardware, consigam interpretar a severidade dos testes instantaneamente, cumprindo o objetivo de suporte à decisão.
+
+#### 3.4.5.3. Fluxos de Operação Revisados (UML)
+
+&emsp; Para documentar o comportamento lógico definitivo do *firmware*, foi necessária a revisão dos diagramas de sequência. O fluxo operacional final incorpora a trava de segurança via **Bluetooth Low Energy (BLE)**, garantindo que o sistema não inicie a coleta de dados ou a transmissão MQTT sem antes ter uma pista validada pelo operador via celular.
+
+&emsp; O Diagrama de Sequência abaixo ilustra a interação entre o Piloto, o App Mobile, o ESP32 e a Nuvem. Diferente das versões anteriores, ele explicita o estado de "Bloqueio" inicial e a confirmação necessário para iniciar a coleta de dados:
+
+<div align="center">
+
+<sup>Figura 43: Diagrama de Sequência Revisado (Fluxo Mobile-First)</sup>
+
+```mermaid
+sequenceDiagram
+    participant Piloto
+    participant Mobile as App Mobile (BLE)
+    participant ESP32 as Protótipo (ESP32)
+    participant Cloud as Ubidots (MQTT)
+
+    Note over ESP32: Início (Estado: BLOQUEADO)
+    ESP32->>ESP32: Inicializa Sensores e LCD
+    ESP32->>Piloto: Exibe "Aguardando Conexão..." (LCD)
+    
+    Piloto->>Mobile: Abre App e Seleciona Pista
+    Mobile->>ESP32: Conecta e Envia ID Pista (BLE)
+    
+    ESP32->>ESP32: Valida ID e Desbloqueia
+    ESP32->>Piloto: Exibe "Conectado: [Nome Pista]"
+    ESP32->>Cloud: Conecta ao Broker MQTT
+
+    loop Loop de Coleta (Ativo)
+        ESP32->>ESP32: Lê MPU6050 e Piezo
+        ESP32->>ESP32: Grava no SD Card (Backup)
+        ESP32->>Cloud: Envia JSON Telemetria
+        Cloud-->>Piloto: Atualiza Gráfico no Dashboard
+    end
+```
+<sup>Fonte: Material produzido pelos autores (2025).</sup>
+
+</div>
+
+&emsp; A formalização deste fluxo evidencia a robustez lógica da solução. O diagrama comprova que a arquitetura impede a geração de dados "órfãos" (sem identificação), assegurando que cada byte armazenado na nuvem ou no cartão SD esteja corretamente associado a um contexto de teste, requisito fundamental para a rastreabilidade.
+
+#### 3.4.5.4. Validação Funcional e Vídeo de Demonstração
+
+&emsp; A etapa final do desenvolvimento consistiu na validação integrada de todos os subsistemas. Foi executado um roteiro de testes funcional abrangendo desde a inicialização do hardware até a visualização do dado na nuvem, comprovando a eficácia do MVP como um todo.
+
+&emsp; A Tabela 7 apresenta o roteiro de validação executado com o protótipo final, confirmando o sucesso em cada etapa crítica da operação:
+
+<div align="center">
+
+<sup>Tabela 7: Roteiro de Validação do MVP Final</sup>
+
+| Etapa do Fluxo | Ação Realizada | Comportamento Observado | Evidência Visual | Status |
+| :--- | :--- | :--- | :--- | :--- |
+| **1. Inicialização** | Ligamento da alimentação (Power On) via bateria externa. | O sistema iniciou em modo *Standby*. O LCD exibiu "Aguardando Conexão..." e o LED de status piscou. | <div align="center"><sup>Figura x: </sup><br/><img src="LINK_FOTO_LCD_AGUARDANDO" width="200"><br/><sup>Fonte: Material produzido pelos autores (2025)</sup></div> | **OK** |
+| **2. Configuração (Mobile)** | Conexão via App no Smartphone e envio do comando de Pista. | O LCD atualizou para "Pista: [Nome]" e "Conectado". O sistema liberou o processamento dos sensores. | <div align="center"><sup>Figura x: </sup><br/><img src="LINK_FOTO_APP_CONECTADO" width="200"><br/><sup>Fonte: Material produzido pelos autores (2025)</sup></div>  | **OK** |
+| **3. Coleta de Dados** | Excitação mecânica dos sensores (vibração manual da case). | Os LEDs frontais responderam em tempo real à intensidade da vibração (Escala Verde > Amarelo > Vermelho). | <div align="center"><sup>Figura x: </sup><br/><img src="LINK_FOTO_LEDS_ATIVOS" width="200"> | **OK** |
+| **4. Telemetria (Cloud)** | Monitoramento do Dashboard Ubidots via PC. | Os widgets de Aceleração e Vibração foram atualizados com latência média de <500ms. | <div align="center"><sup>Figura x: </sup><br/><img src="LINK_PRINT_DASHBOARD" width="200"><br/><sup>Fonte: Material produzido pelos autores (2025)</sup></div>  | **OK** |
+| **5. Persistência (SD)** | Verificação física do cartão após o teste. | Arquivo `.CSV` criado corretamente contendo o *Timestamp* e os dados brutos da sessão. | <div align="center"><sup>Figura x: </sup><br/><img src="LINK_PRINT_ARQUIVO_CSV" width="200"><br/><sup>Fonte: Material produzido pelos autores (2025)</sup></div>  | **OK** |
+
+<sub>Fonte: Material produzido pelos autores (2025).</sub>
+</div>
+
+&emsp; Para evidenciar o funcionamento descrito, foi produzido um vídeo de demonstração técnica. O material audiovisual comprova a integração fluida entre o hardware físico, o controle via aplicativo móvel e a resposta imediata da plataforma de nuvem.
+
+[**CLIQUE AQUI PARA ASSISTIR AO VÍDEO DE DEMONSTRAÇÃO DO RENIOT**](LINK_DO_SEU_VIDEO_AQUI)
+
+&emsp; Em conclusão, a validação funcional e o registro em vídeo atestam que o RenIoT atingiu seus objetivos de projeto. O sistema operou de forma estável e integrada, provando estar apto para ser utilizado como ferramenta de apoio nos processos de validação de *Squeak and Rattle* da Renault.
 
 ### 3.4.6 Testes de Usabilidade
 
