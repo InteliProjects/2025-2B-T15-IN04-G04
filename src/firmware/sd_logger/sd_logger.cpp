@@ -1,3 +1,14 @@
+/**
+ * @file sd_logger.cpp
+ * @brief Implementação do módulo de gravação em cartão SD
+ * @author Grupo Skwid
+ * @date 2025
+ * 
+ * Gerencia gravação de dados dos sensores em arquivo texto formatado.
+ * Utiliza interface SPI para comunicação com módulo SD Card.
+ * Pinos SPI: CS=5, MOSI=23, MISO=19, SCK=18
+ */
+
 #include "sd_logger.h"
 #include "constants.h"
 #include <SPI.h>

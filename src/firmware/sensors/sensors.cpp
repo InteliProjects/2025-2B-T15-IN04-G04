@@ -1,3 +1,13 @@
+/**
+ * @file sensors.cpp
+ * @brief Implementação do módulo de leitura de sensores
+ * @author Grupo Skwid
+ * @date 2025
+ * 
+ * Gerencia leitura do MPU6050 (acelerômetro I2C) e sensor
+ * piezoelétrico (ADC analógico) com tratamento de erros.
+ */
+
 #include "sensors.h"
 #include "constants.h"
 #include <Adafruit_MPU6050.h>
@@ -6,32 +16,46 @@
 
 extern Adafruit_MPU6050 mpu;
 
+// Buffer circular para média móvel do piezo
 static int leiturasPiezo[PIEZO_NUM_LEITURAS];
 static int indiceLeitura = 0;
 static int totalLeituras = 0;
 
 /* ===== SETUP ===== */
 void sensorsSetup() {
+    // Inicializa buffer com zeros
     for (int i = 0; i < PIEZO_NUM_LEITURAS; i++) {
         leiturasPiezo[i] = 0;
     }
 }
 
 /* ===== PIEZO ===== */
+/**
+ * @brief Lê o sensor piezoelétrico com filtro de média móvel
+ * @return Média das últimas 10 leituras ou código de erro negativo
+ */
 int lerPiezoSuave() {
     int leituraAtual = analogRead(PIN_PIEZO);
 
+    // Remove a leitura mais antiga do buffer circular
     totalLeituras -= leiturasPiezo[indiceLeitura];
+    
+    // Adiciona nova leitura no buffer
     leiturasPiezo[indiceLeitura] = leituraAtual;
     totalLeituras += leiturasPiezo[indiceLeitura];
 
+    // Avança índice circularmente (0 -> 1 -> ... -> 9 -> 0)
     indiceLeitura = (indiceLeitura + 1) % PIEZO_NUM_LEITURAS;
 
+    // Calcula média aritmética
     int media = totalLeituras / PIEZO_NUM_LEITURAS;
 
     // Códigos de erro
-    if (media <= 2) return VALOR_PIEZO_DESCONECTADO;          // desconectado
-    if (media < 0) return VALOR_PIEZO_ERRO_TOTAL;         // impossível → erro grave
+    // Piezo desconectado: leitura ADC próxima de zero indica circuito aberto
+    if (media <= 2) return VALOR_PIEZO_DESCONECTADO;
+    
+    // Erro impossível: valor negativo indica falha no ADC ou overflow
+    if (media < 0) return VALOR_PIEZO_ERRO_TOTAL;
 
     return media;
 }

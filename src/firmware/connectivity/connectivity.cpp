@@ -1,3 +1,13 @@
+/**
+ * @file connectivity.cpp
+ * @brief Implementação do watchdog de conectividade
+ * @author Grupo Skwid
+ * @date 2025
+ * 
+ * Sistema de reconexão automática usando máquina de estados
+ * não bloqueante para WiFi e integração com cliente MQTT.
+ */
+
 #include "connectivity.h"
 #include "constants.h"
 #include "mqtt.h"

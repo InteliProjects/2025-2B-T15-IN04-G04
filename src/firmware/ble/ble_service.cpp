@@ -1,3 +1,14 @@
+/**
+ * @file ble_service.cpp
+ * @brief Implementação do serviço BLE de seleção de pista
+ * @author Grupo Skwid
+ * @date 2025
+ * 
+ * Utiliza NimBLE (stack BLE otimizado) para criar servidor que
+ * aguarda conexão de app mobile e recebe tipo de pista via escrita
+ * em característica BLE.
+ */
+
 #include "ble_service.h"
 #include "constants.h"
 #include <NimBLEDevice.h>

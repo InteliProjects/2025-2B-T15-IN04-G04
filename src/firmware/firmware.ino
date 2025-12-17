@@ -1,3 +1,21 @@
+/**
+ * @file firmware.ino
+ * @brief Programa principal do sistema RenaIOT de monitoramento veicular
+ * @author Grupo Skwid
+ * @date 2025
+ * 
+ * Sistema de aquisição de dados de aceleração e vibração para análise
+ * de qualidade de pavimentos. Integra sensores MPU6050 e piezoelétrico
+ * com conectividade WiFi, MQTT (Ubidots) e BLE para seleção de pista.
+ * 
+ * Fluxo de gravação SD:
+ * setup() -> sdLoggerSetup() -> SD.begin()
+ *                            -> sdLoggerWriteHeader()
+ * 
+ * loop()  -> [botão pressionado] -> gravandoDados = true
+ *         -> [intervalo atingido] -> sdLoggerWriteData()
+ */
+
 #include <Arduino.h>
 #include <Wire.h>
 #include <Adafruit_MPU6050.h>
@@ -39,15 +57,30 @@ unsigned long buzzerTimer = 0;
 /* ============================================================
    FUNÇÃO: Média móvel do Piezo
    ============================================================ */
+/**
+ * @brief Lê o sensor piezoelétrico com filtro de média móvel
+ * @return Média das últimas PIEZO_NUM_LEITURAS amostras (0-4095)
+ * 
+ * Implementa buffer circular para suavizar ruído:
+ * - Remove leitura mais antiga do total
+ * - Adiciona nova leitura no buffer
+ * - Avança índice circularmente (0 -> 1 -> ... -> 9 -> 0)
+ * - Retorna média aritmética simples
+ */
 int lerPiezoeletrico() {
   int leituraAtual = analogRead(PIN_PIEZO);
 
+  // Remove a leitura mais antiga do buffer circular
   totalLeituras -= leiturasPiezo[indiceLeitura];
+  
+  // Adiciona nova leitura no buffer
   leiturasPiezo[indiceLeitura] = leituraAtual;
   totalLeituras += leituraAtual;
 
+  // Avança índice circularmente
   indiceLeitura = (indiceLeitura + 1) % PIEZO_NUM_LEITURAS;
 
+  // Retorna média das últimas amostras
   return totalLeituras / PIEZO_NUM_LEITURAS;
 }
 
@@ -82,13 +115,17 @@ void setup() {
   /* ----------- MPU6050 ----------- */
   Serial.println("Inicializando MPU6050...");
 
+  // MPU6050 compartilha barramento I2C com LCD no endereço 0x68
+  // Pinos: SDA=21, SCL=22 (definidos em constants.h)
   if (!mpu.begin()) {
     Serial.println("ERRO MPU6050");
     LCD(MSG_ERRO_MPU, MSG_LCD_VERIFIQUE);
-    while (true) { delay(500); } 
+    while (true) { delay(500); }  // Halt: sistema não funciona sem MPU
   }
 
+  // Configuração: ±4G suficiente para pavimentos (até ~13 m/s²)
   mpu.setAccelerometerRange(MPU6050_RANGE_4_G);
+  // Filtro passa-baixa: 21 Hz remove vibração de alta frequência
   mpu.setFilterBandwidth(MPU6050_BAND_21_HZ);
 
   /* ----------- SD Card ----------- */

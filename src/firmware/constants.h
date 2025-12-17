@@ -1,3 +1,16 @@
+/**
+ * @file constants.h
+ * @brief Definições de constantes globais do sistema RenaIOT
+ * @author Grupo Skwid
+ * @date 2025
+ * 
+ * Este arquivo centraliza todas as configurações do projeto:
+ * - Pinagem de hardware (ESP32)
+ * - Credenciais de rede (WiFi, MQTT/Ubidots)
+ * - Thresholds e regras de negócio
+ * - Temporizadores e delays
+ */
+
 #ifndef CONSTANTS_H
 #define CONSTANTS_H
 
@@ -65,12 +78,14 @@ const int WIFI_DELAY_TENTATIVA_MS = 500;
 
 // Tópicos
 #define MQTT_TOPIC_PUBLISH "/v1.6/devices/esp32-reniot"
-#define MQTT_TOPIC_RESET "/v1.6/devices/esp32-reniot/reset/lv"
+#define MQTT_TOPIC_RESET "/v1.6/devices/esp32-reniot/reset/lv"  // Comando remoto de reset
 
 // Timers MQTT
-const unsigned long MQTT_RECONNECT_MS = 2000;     // Usado no main.cpp
-const unsigned long MQTT_MIN_TENTATIVA_MS = 3000; // Intervalo mínimo entre tentativas
-const unsigned long MQTT_PUBLISH_INTERVAL_MS = 1000;  // Envio de dados 
+const unsigned long MQTT_RECONNECT_MS = 2000;          // Intervalo entre tentativas de reconexão
+const unsigned long MQTT_MIN_TENTATIVA_MS = 3000;      // Intervalo mínimo entre tentativas
+const unsigned long MQTT_PUBLISH_INTERVAL_MS = 1000;   // Envio de dados (1 Hz)
+
+// TODO: Migrar para QoS 1 para garantir entrega prioritária (Sprint 6) 
 
 /* ==========================================================================
    4. REGRAS DE NEGÓCIO - ACELERAÇÃO (MPU6050)
@@ -117,11 +132,11 @@ const int WIFI_MAX_TENTATIVAS_CONTINUAS = 3;        // Tentativas antes de esper
 /* ==========================================================================
    8. TIMERS E DELAYS
    ========================================================================== */
-const unsigned long BUTTON_DEBOUNCE_MS = 50;
-const unsigned long BLINK_INTERVAL_MS = 200; // Velocidade do pisca no alerta
-const unsigned long MAIN_LOOP_DELAY_MS = 10; // Delay final do loop
-const unsigned long SENSOR_ERROR_DELAY_MS = 500;
-const unsigned long TRACK_SELECT_DELAY_MS = 100;
+const unsigned long BUTTON_DEBOUNCE_MS = 50;           // Tempo mínimo para evitar leituras duplicadas do botão
+const unsigned long BLINK_INTERVAL_MS = 200;           // Velocidade visível de alerta (~5 Hz)
+const unsigned long MAIN_LOOP_DELAY_MS = 10;           // Delay mínimo do loop principal para estabilidade
+const unsigned long SENSOR_ERROR_DELAY_MS = 500;       // Intervalo entre tentativas de leitura em caso de erro
+const unsigned long TRACK_SELECT_DELAY_MS = 100;       // Polling de seleção BLE
 
 /* ==========================================================================
    9. MENSAGENS DE LCD
@@ -137,11 +152,12 @@ const unsigned long TRACK_SELECT_DELAY_MS = 100;
 /* ==========================================================================
    10. VALORES LIMITES DE PIEZOELÉTRICOS
    ========================================================================== */
-// ADC
+// ADC do ESP32 (resolução de 12 bits)
 #define ADC_MAX 4095
-// Piezo
-#define VALOR_PIEZO_DESCONECTADO -2 // valor mínimo considerado conectado
-#define VALOR_PIEZO_ERRO_TOTAL -999 // erro total na leitura do piezo
+
+// Códigos de erro do sensor piezoelétrico
+#define VALOR_PIEZO_DESCONECTADO -2   // Leitura ADC próxima de zero indica circuito aberto
+#define VALOR_PIEZO_ERRO_TOTAL -999   // Valor negativo impossível indica falha no ADC ou overflow
 
 /* ==========================================================================
    11. CONFIGURAÇÃO DO CARTÃO SD (DATA LOGGER)

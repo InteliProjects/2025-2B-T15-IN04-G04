@@ -1,3 +1,10 @@
+/**
+ * @file led_display.h
+ * @brief Interface de controle de LEDs e display LCD
+ * @author Grupo Skwid
+ * @date 2025
+ */
+
 #ifndef LED_DISPLAY_H
 #define LED_DISPLAY_H
 
@@ -13,6 +20,15 @@ extern LiquidCrystal_I2C lcd;
 /* ============================================================
    CLASSE: Gerenciador de LEDs
    ============================================================ */
+/**
+ * @brief Gerencia 6 LEDs indicadores de nível de aceleração
+ * 
+ * Sistema de 3 níveis (verde, amarelo, vermelho) com 2 LEDs cada:
+ * - Verde: aceleração baixa (< 5 m/s²)
+ * - Amarelo: aceleração média (5-10 m/s²)
+ * - Vermelho: aceleração alta (10-13 m/s²)
+ * - Piscando: aceleração crítica (> 13 m/s²)
+ */
 class GerenciadorLEDs {
   private:
     int pinVerde1, pinVerde2;

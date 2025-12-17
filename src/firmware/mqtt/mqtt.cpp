@@ -1,3 +1,14 @@
+/**
+ * @file mqtt.cpp
+ * @brief Implementação do módulo de comunicação MQTT/Ubidots
+ * @author Grupo Skwid
+ * @date 2025
+ * 
+ * Gerencia conexão com broker MQTT da Ubidots para:
+ * - Envio de telemetria dos sensores (publicação)
+ * - Recebimento de comandos remotos (subscrição)
+ */
+
 #include "mqtt.h"
 #include "constants.h"
 
@@ -13,6 +24,7 @@ static unsigned long ultimoEnvioMQTT = 0;
 void iniciarMQTT() {
   mqttClient.setServer(MQTT_BROKER, MQTT_PORT);
   mqttClient.setCallback(callback);
+  // TODO: Adicionar mqttClient.setQoS(1) quando migrar para QoS 1
 }
 
 /* ============================================================
