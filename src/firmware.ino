@@ -10,6 +10,7 @@
 #include "./firmware/ble/ble_service.h"
 #include "./firmware/connectivity/connectivity.h"
 #include "./firmware/sd_logger/sd_logger.h"
+#include "./firmware/sensors/sensors.h"
 
 /* ============================================================
    OBJETOS GLOBAIS
@@ -56,23 +57,31 @@ int lerPiezoeletrico() {
    ============================================================ */
 void setup() {
   Serial.begin(115200);
-  delay(300); 
+  delay(300);
 
+  /* ----------- I2C ----------- */
+  Wire.begin(PIN_I2C_SDA, PIN_I2C_SCL);
+
+  /* ----------- LCD ----------- */
   lcd.init();
   lcd.backlight();
+
+  /* ----------- LEDs ----------- */
   gerenciadorLEDs.inicializar();
 
+  /* ----------- GPIO ----------- */
   pinMode(PIN_BOTAO_RESET, INPUT_PULLUP);
   pinMode(PIN_BOTAO_GRAVACAO, INPUT_PULLUP);
   pinMode(PIN_BUZZER, OUTPUT);
-  digitalWrite(PIN_BUZZER, LOW);
   pinMode(PIN_LED_GRAVACAO, OUTPUT);
-  digitalWrite(PIN_LED_GRAVACAO, LOW); // começa desligado
 
-  for (int i = 0; i < PIEZO_NUM_LEITURAS; i++)
-    leiturasPiezo[i] = 0;
+  digitalWrite(PIN_BUZZER, LOW);
+  digitalWrite(PIN_LED_GRAVACAO, LOW);
 
-  /* ----------- WiFi ----------- */
+  /* ----------- PIEZO ----------- */
+  sensorsSetup(); // inicializa buffers de média móvel
+
+  /* ----------- Wi-Fi ----------- */
   iniciarWiFi();
 
   /* ----------- MQTT ----------- */
@@ -83,15 +92,22 @@ void setup() {
 
   /* ----------- MPU6050 ----------- */
   Serial.println("Inicializando MPU6050...");
+  LCD("Inicializando", "MPU6050...");
 
-  if (!mpu.begin()) {
-    Serial.println("ERRO MPU6050");
-    LCD(MSG_ERRO_MPU, MSG_LCD_VERIFIQUE);
-    while (true) { delay(500); } 
+  if (mpu.begin()) {
+    mpuDisponivel = true;
+
+    mpu.setAccelerometerRange(MPU6050_RANGE_4_G);
+    mpu.setFilterBandwidth(MPU6050_BAND_21_HZ);
+
+    Serial.println("MPU OK");
+  } else {
+    mpuDisponivel = false;
+
+    Serial.println("MPU NAO DETECTADO");
+    LCD("ERRO SENSOR", "MPU AUSENTE");
+    // NÃO trava, NÃO reinicia
   }
-
-  mpu.setAccelerometerRange(MPU6050_RANGE_4_G);
-  mpu.setFilterBandwidth(MPU6050_BAND_21_HZ);
 
   /* ----------- SD Card ----------- */
   sdLoggerSetup();
@@ -99,18 +115,39 @@ void setup() {
   /* ----------- Watchdog ----------- */
   iniciarWatchdogConectividade();
 
-  /* ----------- Seleção BLE ----------- */
-  LCD(MSG_LCD_AGUARDANDO, MSG_LCD_ESCOLHA);
+  while (true) {
 
-  while (!isTrackSelected()) {
-    delay(TRACK_SELECT_DELAY_MS); 
+  if (!mpuDisponivel) {
+    LCD("ERRO MPU", "Reconecte MPU");
+    delay(500);
+
+    // tenta re-inicializar o MPU
+    if (mpu.begin()) {
+      mpuDisponivel = true;
+      mpu.setAccelerometerRange(MPU6050_RANGE_4_G);
+      mpu.setFilterBandwidth(MPU6050_BAND_21_HZ);
+      LCD("MPU OK", "Continuando...");
+      delay(1000);
+    }
+
+    continue; // NÃO avança para seleção de pista
   }
 
-  String pista = getCurrentTrack().c_str();
-  LCD(MSG_LCD_PISTA, pista);
+  // MPU OK → pode selecionar pista
+  LCD(MSG_LCD_AGUARDANDO, MSG_LCD_ESCOLHA);
 
-  Serial.println("Sistema iniciado!");
+  if (isTrackSelected()) {
+    break;
+  }
+
+  delay(TRACK_SELECT_DELAY_MS);
 }
+
+  LCD(MSG_LCD_PISTA, getCurrentTrack().c_str());
+
+  Serial.println("Sistema iniciado");
+}
+
 
 /* ============================================================
    LOOP PRINCIPAL
