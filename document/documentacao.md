@@ -632,7 +632,7 @@ Conclusão
 <div align="center">
 <p><sup>Figura 13: Storyboard - piloto de teste</sup></p>
 <img src="../assets/storyboard_piloto.png" width = "1000"/>
-<p><sup>Fonte: Material produzido pelos autores (2025)</sup></p> 
+<p><sup>Fonte: Material produzido pelos autores (2025)</sup></p>
 </div>
 
 &emsp; Portanto, a narrativa visual valida o fluxo do usuário com o dispositvo IoT. O storyboard guia o observador pela nova experiência, começando com a preparação do piloto e terminando com os dados prontos para análise. A história flui entre as ações de Carlos (preparar, pilotar) e as respostas do sistema (ativar, coletar, exibir). A principal informação representada é ver Carlos focado 100% na pilotagem, uma clara diferença com sua jornada anterior. Fica evidente que a principal dor do usuário, a coleta manual, foi eliminada e substituída por um processo automatizado e eficiente.
@@ -847,6 +847,50 @@ Clique no link abaixo para assistir ao vídeo explicando a arquitetura física:
   <sub>Figura 19 - Fonte: Material produzido pelos autores (2024)  (2025).</sub>
 </div>
 
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant M as Motorista
+    participant ESP as ESP32 (Controlador)
+    participant S as Sensores (MPU/Piezo)
+    participant UI as Interface (LCD/LED)
+    participant BLE as App Mobile (BLE)
+    participant SD as Módulo SD (SPI)
+    participant Cloud as Ubidots (MQTT)
+
+    Note over ESP: Boot do Sistema
+    M->>ESP: Liga o dispositivo
+    ESP->>UI: Exibe "Inicializando..." e LED Amarelo
+    ESP->>SD: inicializarSD()
+    ESP->>Cloud: iniciarWiFi() / iniciarMQTT()
+    ESP->>BLE: setupBLE("Dispositivo_Vibracao")
+
+    Note over ESP, BLE: Fase de Configuração (Trava)
+    ESP->>UI: Exibe "Aguardando Pista..."
+    loop Seleção de Pista
+        BLE->>ESP: Envia ID da Pista/Configuração
+    end
+    ESP->>UI: Exibe "Pista OK!" e LED Verde
+
+    Note over ESP, S: Loop de Monitoramento
+    loop Ciclo de Leitura
+        ESP->>S: lerAcelerometro() + lerPiezo()
+        S-->>ESP: ax, ay, az, vib
+        ESP->>UI: Atualiza LCD (Valores Real-time)
+
+        alt Conexão Cloud OK
+            ESP->>Cloud: enviarDadosMQTT(ax, ay, az, vib)
+            Cloud-->>ESP: Confirmação (ACK)
+        else Falha na Conexão / Erro MQTT
+            ESP->>UI: LED Amarelo (Alerta de Conexão)
+            ESP->>UI: "Erro Cloud - Salvando Local"
+            ESP->>SD: gravarLogLocal(timestamp, ax, ay, az, vib)
+            Note right of SD: Dados preservados no SD
+        end
+    end
+```
+
 #### 3.3.4.1. Tecnologias Utilizadas
 
 | Tecnologia | Funções Principais | Detalhes Técnicos |
@@ -999,11 +1043,11 @@ graph LR
     MPU -- I2C --> ESP32
     Piezo -- ADC --> ESP32
     Btn -- GPIO --> ESP32
-    
+
     ESP32 -- I2C --> LCD
     ESP32 -- GPIO --> LEDs
     ESP32 -- SPI --> SD
-    
+
     Mobile -- BLE --> ESP32
     ESP32 -- MQTT / TCP-IP --> Cloud
 
@@ -1574,10 +1618,10 @@ sequenceDiagram
     Note over ESP32: Início (Estado: BLOQUEADO)
     ESP32->>ESP32: Inicializa Sensores e LCD
     ESP32->>Piloto: Exibe "Aguardando Conexão..." (LCD)
-    
+
     Piloto->>Mobile: Abre App e Seleciona Pista
     Mobile->>ESP32: Conecta e Envia ID Pista (BLE)
-    
+
     ESP32->>ESP32: Valida ID e Desbloqueia
     ESP32->>Piloto: Exibe "Conectado: [Nome Pista]"
     ESP32->>Cloud: Conecta ao Broker MQTT
@@ -1703,22 +1747,22 @@ Há espaço para melhorias pontuais, como legendas mais claras e categorização
 Com base nas ocorrências registradas, recomenda-se:
 
 ##### **1. Aprimorar Mensagens do Display**
-- Utilizar mensagens mais claras, como:  
-  - “BLE CONECTADO”  
-  - “AGUARDANDO CONEXÃO…”  
+- Utilizar mensagens mais claras, como:
+  - “BLE CONECTADO”
+  - “AGUARDANDO CONEXÃO…”
   - “PISTA ATIVA: X”
 
 ##### **2. Tornar o Fluxo de Conexão Bluetooth Mais Claro**
-- Indicar explicitamente sucesso ou falha da conexão.  
+- Indicar explicitamente sucesso ou falha da conexão.
 
 ##### **3. Otimizar o Dashboard no Ubidots**
-- Padronizar nomes e descrições das variáveis.  
-- Adicionar legendas explicativas e separar categorias.  
+- Padronizar nomes e descrições das variáveis.
+- Adicionar legendas explicativas e separar categorias.
 - Destacar mais claramente o **estado atual da pista**.
 
 ##### **4. Nova Rodada de Testes**
 Após implementar as melhorias, recomenda-se testar novamente com:
-- Usuários **sem conhecimento técnico em IoT**.  
+- Usuários **sem conhecimento técnico em IoT**.
 - Cenários mais próximos do uso real previsto pela Renault.
 
 Essas ações ajudarão a validar o fluxo completo e garantir uma experiência intuitiva para qualquer perfil de usuário.
@@ -1777,7 +1821,7 @@ TECNICON. **O que é Bill of Materials (BOM), para que serve e como usar na manu
 TRIBUNAL REGIONAL DO TRABALHO (9. Região). PDS – Processo de Desenvolvimento de Software do TRT 9ª Região. Curitiba: Secretaria de Tecnologia da Informação (STI), [s.d.]. Disponível em: https://www.trt9.jus.br/pds/index.htm. Acesso em: 22 out. 2025.
 
 ROCK CONTENT. Teste de usabilidade: entenda o que é e como realizar. 10 abr. 2020. Disponível em: https://rockcontent.com/br/blog/teste-de-usabilidade/. Acesso em: 01 dez. 2025.
-  
+
 GeeksforGeeks. “Unified Modeling Language (UML) | Sequence Diagrams.” GeeksforGeeks, 27 Oct. 2017, www.geeksforgeeks.org/unified-modeling-language-uml-sequence-diagrams/. Acesso em: 01 dez. 2025.
 
 ## <a name="c6"></a>6. Anexos
