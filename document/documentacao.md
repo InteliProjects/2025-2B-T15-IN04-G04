@@ -841,12 +841,7 @@ Clique no link abaixo para assistir ao vídeo explicando a arquitetura física:
 &emsp;O protótipo físico desenvolvido para a Sprint 4 integra sensores, conectividade sem fio e dashboard no browser, formando um sistema completo capaz de coletar sinais de aceleração e vibração durante testes automotivos. Ele é montado sobre um microcontrolador ESP32, responsável pelo processamento local, controle de hardware e transmissão de dados à nuvem via MQTT.
 &emsp;A arquitetura também inclui uma etapa inicial de configuração via Bluetooth Low Energy (BLE), utilizada para registrar o tipo de pista antes do início do teste.
 
-<div align="center">
-  <img src="../assets/diagramaArtefato.png" alt="Diagrama do Protótipo" widht = "800"/>
-  <br>
-  <sub>Figura 19 - Fonte: Material produzido pelos autores (2024)  (2025).</sub>
-</div>
-
+<sup>Diagrama X: Diagrama de arquitetura do protótipo</sup>
 
 ```mermaid
 sequenceDiagram
@@ -861,32 +856,40 @@ sequenceDiagram
 
     Note over ESP: Boot do Sistema
     M->>ESP: Liga o dispositivo
-    ESP->>UI: Exibe "Inicializando..." e LED Amarelo
-    ESP->>SD: inicializarSD()
+    ESP->>UI: LCD: "Inicializando..."
+    ESP->>S: sensorsSetup() - Configura MPU6050
+    ESP->>SD: sdLoggerSetup() - Monta cartão SD
     ESP->>Cloud: iniciarWiFi() / iniciarMQTT()
-    ESP->>BLE: setupBLE("Dispositivo_Vibracao")
+    ESP->>BLE: setupBLE("ESP32-CarSensor")
 
     Note over ESP, BLE: Fase de Configuração (Trava)
-    ESP->>UI: Exibe "Aguardando Pista..."
-    loop Seleção de Pista
-        BLE->>ESP: Envia ID da Pista/Configuração
+    ESP->>UI: LCD: "Aguardando..." / "Escolha pista"
+    loop Aguarda Seleção de Pista
+        BLE->>ESP: Envia tipo de pista (string)
+        ESP->>ESP: isTrackSelected() retorna true
     end
-    ESP->>UI: Exibe "Pista OK!" e LED Verde
+    ESP->>UI: LCD: "Pista: [nome]" + LEDs Verde
 
-    Note over ESP, S: Loop de Monitoramento
-    loop Ciclo de Leitura
-        ESP->>S: lerAcelerometro() + lerPiezo()
-        S-->>ESP: ax, ay, az, vib
-        ESP->>UI: Atualiza LCD (Valores Real-time)
+    Note over ESP, S: Loop de Monitoramento Contínuo
+    loop Ciclo de Leitura (~500ms)
+        ESP->>S: sensorsRead() → SensorData
+        S-->>ESP: {ax, ay, az, piezo, erros}
+        
+        ESP->>ESP: Calcula magnitude aceleração
+        ESP->>UI: Atualiza LCD (valores) + LEDs (verde/amarelo/vermelho)
 
-        alt Conexão Cloud OK
-            ESP->>Cloud: enviarDadosMQTT(ax, ay, az, vib)
-            Cloud-->>ESP: Confirmação (ACK)
-        else Falha na Conexão / Erro MQTT
-            ESP->>UI: LED Amarelo (Alerta de Conexão)
-            ESP->>UI: "Erro Cloud - Salvando Local"
-            ESP->>SD: gravarLogLocal(timestamp, ax, ay, az, vib)
-            Note right of SD: Dados preservados no SD
+        alt WiFi Conectado
+            ESP->>Cloud: enviarDadosMQTT(ax, ay, az, piezo, nivel)
+            Note right of Cloud: QoS 0 - sem ACK
+        else WiFi Desconectado
+            ESP->>ESP: watchdog tenta reconectar
+            Note right of ESP: Continua operando localmente
+        end
+
+        alt Botão Gravação Pressionado
+            M->>ESP: Pressiona PIN_BOTAO_GRAVACAO
+            ESP->>SD: sdLoggerWriteData(data, hora, pista, acel, vib)
+            ESP->>UI: LED_GRAVACAO aceso (GPIO 2)
         end
     end
 ```
