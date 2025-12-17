@@ -15,20 +15,23 @@
 
 /**
  * @brief Inicializa o servidor BLE e anuncia serviço
- * UUID do serviço: 181A (Environmental Sensing)
- * UUID da característica: 2A57 (Digital Output)
+ * 
+ * Configura stack NimBLE com:
+ * - UUID do serviço: 181A (Environmental Sensing - padrão Bluetooth SIG)
+ * - UUID da característica: 2A57 (Digital Output - permite escrita)
+ * - Advertising contínuo para descoberta por apps mobile
  */
 void setupBLE();
 
 /**
  * @brief Retorna o tipo de pista selecionado via BLE
- * @return String com tipo ("asfalto", "terra", "cascalho")
+ * @return String com tipo ("asfalto", "terra", "cascalho") ou vazio se não selecionado
  */
 std::string getCurrentTrack();
 
 /**
  * @brief Verifica se o usuário já selecionou uma pista
- * @return true se selecionado, false caso contrário
+ * @return true se selecionado (string não vazia), false caso contrário
  */
 bool isTrackSelected();
 

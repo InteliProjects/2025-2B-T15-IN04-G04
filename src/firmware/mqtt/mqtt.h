@@ -42,12 +42,15 @@ void reconectarMQTT();
 void enviarDadosMQTT(float aceleracaox, float aceleracaoy, float aceleracaoz, int piezo, const String& vibracao);
 
 /**
- * @brief Callback para mensagens recebidas via MQTT
- * @param topic Tópico da mensagem
- * @param payload Dados recebidos
- * @param length Tamanho do payload
+ * @brief Callback para mensagens recebidas via MQTT (subscrições)
+ * @param topic Tópico da mensagem recebida (char array C-style)
+ * @param payload Buffer com dados recebidos (bytes brutos)
+ * @param length Tamanho do payload em bytes
  * 
- * Processa comando de reset remoto via Ubidots
+ * Processa comandos remotos da Ubidots:
+ * - Tópico MQTT_TOPIC_RESET: reinicia ESP32 quando payload contém "1"
+ * 
+ * NOTA: Callback é executada de forma assíncrona pela PubSubClient
  */
 void callback(char* topic, byte* payload, unsigned int length);
 

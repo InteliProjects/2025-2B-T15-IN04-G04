@@ -13,29 +13,39 @@ extern Adafruit_MPU6050 mpu;
 extern bool mpuDisponivel;
 
 /**
- * @brief Códigos de erro dos sensores
+ * @enum SensorError
+ * @brief Códigos de erro para diagnóstico de sensores
+ * 
+ * Permite identificar falhas específicas de hardware:
+ * - Erros de comunicação (I2C, ADC)
+ * - Desconexão física de sensores
+ * - Leituras inválidas ou corrompidas
  */
 enum SensorError {
     SENSOR_OK = 0,           ///< Sensor operando normalmente
-    MPU_NOT_FOUND,           ///< MPU6050 não detectado no barramento I2C
-    MPU_READ_FAILED,         ///< Falha na comunicação I2C com MPU6050
-    MPU_NAN,                 ///< Leitura retornou NaN (Not a Number)
-    PIEZO_DISCONNECTED,      ///< Sensor piezoelétrico desconectado (ADC ~0)
-    PIEZO_INVALID,           ///< Valor fora da faixa válida (< 0)
-    PIEZO_READ_FAILED        ///< Falha na leitura do ADC
+    MPU_NOT_FOUND,           ///< MPU6050 não detectado no barramento I2C (endereço 0x68)
+    MPU_READ_FAILED,         ///< Falha na comunicação I2C com MPU6050 (timeout ou NACK)
+    MPU_NAN,                 ///< Leitura retornou NaN (Not a Number) - indica falha no sensor
+    PIEZO_DISCONNECTED,      ///< Sensor piezoelétrico desconectado (ADC < 5)
+    PIEZO_INVALID,           ///< Valor ADC fora da faixa válida (< 0)
+    PIEZO_READ_FAILED        ///< Falha na leitura do ADC (erro de hardware)
 };
 
 /**
- * @brief Estrutura consolidada de dados dos sensores
+ * @struct SensorData
+ * @brief Estrutura consolidada de dados dos sensores com diagnóstico
+ * 
+ * Combina leituras físicas e status de erro em uma única estrutura.
+ * Permite verificação de integridade antes de processar dados.
  */
 struct SensorData {
-    float ax;                ///< Aceleração eixo X (m/s²)
-    float ay;                ///< Aceleração eixo Y (m/s²)
-    float az;                ///< Aceleração eixo Z (m/s²)
-    int piezo;               ///< Vibração (0-4095)
+    float ax;                ///< Aceleração eixo X em m/s² (MPU6050)
+    float ay;                ///< Aceleração eixo Y em m/s² (MPU6050)
+    float az;                ///< Aceleração eixo Z em m/s² (MPU6050, inclui gravidade 9.8)
+    int piezo;               ///< Vibração ADC 12 bits (0-4095) do sensor piezoelétrico
 
-    SensorError mpu_err;     ///< Estado do MPU6050
-    SensorError piezo_err;   ///< Estado do piezoelétrico
+    SensorError mpu_err;     ///< Código de erro do MPU6050 (SENSOR_OK se funcionando)
+    SensorError piezo_err;   ///< Código de erro do piezoelétrico (SENSOR_OK se funcionando)
 };
 
 /**

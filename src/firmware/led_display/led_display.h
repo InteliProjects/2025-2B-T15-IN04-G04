@@ -21,13 +21,17 @@ extern LiquidCrystal_I2C lcd;
    CLASSE: Gerenciador de LEDs
    ============================================================ */
 /**
- * @brief Gerencia 6 LEDs indicadores de nível de aceleração
+ * @class GerenciadorLEDs
+ * @brief Gerencia 6 LEDs indicadores de nível de aceleração em tempo real
  * 
- * Sistema de 3 níveis (verde, amarelo, vermelho) com 2 LEDs cada:
- * - Verde: aceleração baixa (< 5 m/s²)
- * - Amarelo: aceleração média (5-10 m/s²)
- * - Vermelho: aceleração alta (10-13 m/s²)
- * - Piscando: aceleração crítica (> 13 m/s²)
+ * Sistema de feedback visual progressivo:
+ * - Verde (2 LEDs): aceleração baixa < 5 m/s² (operação normal)
+ * - Amarelo (2 LEDs): aceleração média 5-10 m/s² (atenção)
+ * - Vermelho (2 LEDs): aceleração alta 10-13 m/s² (alerta)
+ * - Piscando (todos): aceleração crítica > 13 m/s² (emergência)
+ * 
+ * LEDs acendem de forma cumulativa (verde→verde+amarelo→todos)
+ * Frequência de piscar: BLINK_INTERVAL_MS (200ms = 5 Hz)
  */
 class GerenciadorLEDs {
   private:

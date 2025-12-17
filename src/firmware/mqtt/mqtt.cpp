@@ -12,11 +12,13 @@
 #include "mqtt.h"
 #include "../constants.h"
 
+// Cliente WiFi base (camada de rede TCP/IP)
 WiFiClient espClient;
+// Cliente MQTT (protocolo sobre WiFi)
 PubSubClient mqttClient(espClient);
 
-// Controle de publicação MQTT (1 segundo)
-static unsigned long ultimoEnvioMQTT = 0;
+// ===== Controle de Taxa de Publicação =====
+static unsigned long ultimoEnvioMQTT = 0;  // Timestamp do último envio (limita a 1 Hz)
 
 /* ============================================================
    INICIALIZAÇÃO DO MQTT

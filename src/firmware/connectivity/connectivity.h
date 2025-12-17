@@ -15,13 +15,23 @@
 
 /**
  * @brief Inicializa o watchdog de conectividade
- * Configura timers e contadores internos
+ * 
+ * Configura variáveis de controle:
+ * - Timestamp da última verificação
+ * - Timestamp da última tentativa de reconexão
+ * - Contadores de falhas consecutivas
  */
 void iniciarWatchdogConectividade();
 
 /**
  * @brief Verifica e reconecta WiFi/MQTT de forma não bloqueante
- * Deve ser chamada periodicamente no loop principal
+ * 
+ * Máquina de estados que:
+ * - Verifica conexão WiFi a cada WIFI_CHECK_INTERVAL_MS (10s)
+ * - Tenta reconectar com intervalo de WIFI_RETRY_INTERVAL_MS (10s)
+ * - Executa mqttClient.loop() quando WiFi está ativo
+ * 
+ * IMPORTANTE: Deve ser chamada no loop() principal
  */
 void verificarConectividade();
 

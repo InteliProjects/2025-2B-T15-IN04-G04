@@ -18,17 +18,23 @@ void sdLoggerSetup();
 
 /**
  * @brief Escreve o cabeçalho CSV no arquivo de log
- * Formato: "Data | Horário | Tipo de Pista | Aceleração | Vibração"
+ * 
+ * Formato tabular com separador pipe (|):
+ * "Data | Horário | Tipo de Pista | Aceleração | Vibração"
+ * 
+ * Chamado automaticamente no setup se arquivo não existir
  */
 void sdLoggerWriteHeader();
 
 /**
- * @brief Grava dados dos sensores no cartão SD
- * @param data Data da medição no formato "DD" (horas desde boot)
- * @param horario Horário completo no formato "HH:MM:SS"
- * @param tipoPista Tipo de pista ("asfalto", "terra", "cascalho")
- * @param aceleracao Aceleração medida em m/s²
- * @param vibracao Nível de vibração (0-4095)
+ * @brief Grava dados dos sensores no cartão SD em formato CSV
+ * @param data Data da medição no formato "DD" (dias desde boot ou data real)
+ * @param horario Horário completo no formato "HH:MM:SS" (millis convertido)
+ * @param tipoPista Tipo de pista selecionado via BLE ("asfalto", "terra", "cascalho")
+ * @param aceleracao Aceleração total resultante em m/s² (sqrt(ax²+ay²+az²))
+ * @param vibracao Valor ADC do piezoelétrico (0-4095, resolução 12 bits)
+ * 
+ * Abre arquivo em modo FILE_APPEND, escreve linha e fecha (flush automático)
  */
 void sdLoggerWriteData(const char* data, const char* horario, const char* tipoPista, 
                        float aceleracao, int vibracao);
