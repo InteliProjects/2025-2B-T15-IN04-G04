@@ -1025,13 +1025,11 @@ graph LR
 &emsp; Para atender a essa necessidade, foi desenvolvida uma case retangular em MDF, projetada sob medida para comportar o circuito principal (ESP32, MPU6050 e módulos auxiliares) com rigidez estrutural. O design prioriza a acessibilidade e a versatilidade: uma tampa superior removível facilita a manutenção e o acesso aos pinos de debug, enquanto aberturas laterais precisas permitem a conexão de periféricos essenciais, como o cabo USB (alimentação/dados), enquanto a inserção/remoção do cartão MicroSD e o posicionamento da antena Wi-Fi fica na parte de cima. Adicionalmente, o projeto prevê saídas dedicadas para o sensor piezoelétrico, possibilitando que este seja instalado remotamente em pontos críticos de vibração, como o trilho do assento do motorista, enquanto a unidade de processamento permanece fixa e segura no painel ou console central.
 
 <div align="center">
-
-<sup>Figura x: Case em MDF com detalhe para conexões externas</sup>
-
-<img src="LINK_DA_FOTO_DA_CASE">
-
-<sup>Fonte: Material produzido pelos autores (2025).</sup>
-
+  <sup>Figura 20: Case em MDF com detalhe para conexões externas</sup>
+  <br><br>
+  <img src="../assets/saidas.jpeg" alt="Case em MDF com detalhe para conexões externas" width="800"/>
+  <br><br>
+  <sub>Fonte: Material produzido pelos autores (2025).</sub>
 </div>
 
 &emsp; Em conclusão, o desenvolvimento deste encapsulamento evidencia a maturidade operacional do equipamento (RNF10), transformando um protótipo de bancada em uma ferramenta de campo robusta. A facilidade de instalação e a proteção dos componentes internos garantem a integridade física do hardware durante testes de vibração intensa, assegurando o cumprimento do RF01 (aquisição em tempo real sem interferência mecânica) e facilitando a persistência local de dados (RF02) através do acesso facilitado ao slot SD. Este refinamento físico é, portanto, a materialização dos requisitos de usabilidade (RNF07) e manutenibilidade (RNF08), entregando uma solução ergonômica e resiliente para a engenharia da Renault.
@@ -1043,14 +1041,14 @@ graph LR
 &emsp; Para solucionar este desafio, o desenvolvimento da arquitetura estabeleceu uma abordagem "Mobile-First", onde o Smartphone atua como a única interface de comando. O funcionamento é desenhado como uma "chave de ignição digital": ao ligar o protótipo, o sistema embarcado entra em modo de espera (standby), sem iniciar a gravação ou transmissão de dados. O piloto, então, utiliza o aplicativo móvel via Bluetooth (BLE) apenas para selecionar a pista e enviar o comando de "Desbloqueio". Essa lógica isola a camada de configuração da camada de processamento, garantindo que o piloto configure o teste confortavelmente antes da partida e que o sistema só consuma recursos de rede e armazenamento quando o cenário de teste estiver devidamente identificado.
 
 <div align="center">
-
-<sup>Figura x: Fluxo de Inicialização via Interface Mobile</sup>
-
-<img src="LINK_DA_FOTO_MOBILE">
-
-<sup>Fonte: Material produzido pelos autores (2025).</sup>
-
+  <sup>Figura 21: Fluxo de Inicialização via Interface Mobile</sup>
+  <br><br>
+  <img src="../assets/funcionamento-celular.jpeg" alt="Fluxo de Inicialização via Interface Mobile" width="800"/>
+  <br><br>
+  <sub>Fonte: Material produzido pelos autores (2025).</sub>
 </div>
+
+
 
 &emsp; Em conclusão, essa definição de interface valida a aderência do projeto aos requisitos de usabilidade e rastreabilidade. Ao condicionar o início da coleta ao comando do App, o sistema atende integralmente ao RF06 (Seleção de parâmetros pré-aquisição) e ao RNF07 (Usabilidade), eliminando a complexidade de cabos e periféricos extras. Além disso, essa trava lógica reforça o RF13 (Identificação rastreável), pois impede a geração de dados "órfãos" (sem identificação de pista), assegurando a consistência da base de dados na nuvem.
 
