@@ -3,7 +3,7 @@
 
 #include <Arduino.h>
 #include <LiquidCrystal_I2C.h>
-#include "constants.h"
+#include "../constants.h"
 
 /* ============================================================
    LCD GLOBAL (declaração)

@@ -45,9 +45,7 @@ https://drive.google.com/file/d/1YmKzoxaPlwbD5TUxCxY1Zi98elRDYlsQ/view
 
 Dentre os arquivos e pastas presentes na raiz do projeto, definem-se:
 
-## Estrutura de Diretórios do Projeto
 
-A organização dos arquivos deste projeto foi definida de forma modular, visando facilitar a manutenção, a escalabilidade e a compreensão do sistema.
 
 - **assets/**  
   Contém os arquivos gráficos do projeto, como imagens, fotos da montagem, diagramas, capturas de tela dos testes e vídeos de demonstração utilizados na documentação.
@@ -57,16 +55,15 @@ A organização dos arquivos deste projeto foi definida de forma modular, visand
 
 - **src/**  
   Contém todo o código-fonte do projeto, organizado por domínio de aplicação:
-
-  - **iot/**  
+  - **firmware.ino** → Firmware principal do sistema;
+  - **firmware/**  
     Código principal do dispositivo embarcado (ESP32), incluindo:
-    - **main.cpp** → Firmware principal do sistema;
     - **constants.h** → Definições de pinos, constantes e parâmetros globais;
     - **connectivity/** → Módulos de conectividade (Wi-Fi, watchdog de rede);
     - **sensors/** → Módulos de leitura e processamento de sensores;
     - **ble/** → Comunicação via Bluetooth Low Energy (BLE);
     - **mqtt/** → Comunicação via protocolo MQTT;
-    - **leddisplay/** → Controle de LEDs e display LCD;
+    - **led_display/** → Controle de LEDs e display LCD;
     - **sd_logger/** → Gravação de dados no cartão SD.
 
   - **www/**  
@@ -91,12 +88,12 @@ A organização dos arquivos deste projeto foi definida de forma modular, visand
   Define quais arquivos e pastas não devem ser versionados no Git, como arquivos temporários, builds e dados locais.
 
 
+
 # Instalação e Configuração
 
 ## Softwares necessários
 - Visual Studio Code  
-- PlatformIO IDE  
-- Python 3.10 ou superior  
+- PlatformIO IDE   
 
 ## Hardware
 Os seguintes componentes de hardware são necessários para a montagem e funcionamento do sistema:
@@ -128,7 +125,7 @@ Permite o reinício manual do sistema.
 **LED indicador de gravação**
 Indica visualmente se o sistema está em modo de gravação de dados.
 
-**LEDs de sinalização da aceleração (2 verdes, 2 amarelos e 2 vermelhos)**
+**LEDs de sinalização dos níveis de aceleração resultantes do processamento do MPU6050 (2 verdes, 2 amarelos e 2 vermelhos)**
 Utilizados para indicar visualmente o nível de aceleração detectado pelo sistema, permitindo uma leitura rápida do estado operacional:
 
 - LEDs verdes: aceleração baixa
