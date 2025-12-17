@@ -41,54 +41,55 @@ O dispositivo integra um ESP32, sensor piezoelétrico, acelerômetro MPU6050, di
 Vídeo Sprint 4:  
 https://drive.google.com/file/d/1YmKzoxaPlwbD5TUxCxY1Zi98elRDYlsQ/view
 
-# Estrutura de Pastas
+## Estrutura de pastas
 
-```text
-2025-2B-T15-IN04-G04/
-├── assets/
-│   ├── ACEL.png
-│   ├── BOM.jpg
-│   ├── acele.png
-│   ├── analistaANT.jpg
-│   ├── analistaDEP.jpg
-│   ├── analista_persona.png
-│   ├── analiste.jpg
-│   ├── antesANA.jpg
-│   ├── arquitetura_solucao.png
-│   ├── bot.png
-│   ├── botões.png
-│   └── buzzer.png
-│
-├── document/
-│   ├── outros/
-│   ├── documentacao.md
-│   └── Manual de instrução - G04.docx (1).pdf
-│
-├── src/
-│   ├── connectivity/
-│   ├── sensors/
-│   ├── ble_service.cpp
-│   ├── ble_service.h
-│   ├── constants.h
-│   ├── led_display.cpp
-│   ├── led_display.h
-│   ├── main.cpp
-│   ├── mqtt.cpp
-│   ├── mqtt.h
-│   ├── sd_logger.cpp
-│   └── sd_logger.h
-│
-├── www/
-│   ├── app.js
-│   └── index.html
-│
-├── .gitattributes
-├── .gitignore
-├── diagram.json
-├── platformio.ini
-├── wokwi.toml
-└── README.md
-```
+Dentre os arquivos e pastas presentes na raiz do projeto, definem-se:
+
+## Estrutura de Diretórios do Projeto
+
+A organização dos arquivos deste projeto foi definida de forma modular, visando facilitar a manutenção, a escalabilidade e a compreensão do sistema.
+
+- **assets/**  
+  Contém os arquivos gráficos do projeto, como imagens, fotos da montagem, diagramas, capturas de tela dos testes e vídeos de demonstração utilizados na documentação.
+
+- **document/**  
+  Reúne toda a documentação do projeto, incluindo o manual de instruções, relatórios técnicos e a subpasta **outros/** com documentos complementares.
+
+- **src/**  
+  Contém todo o código-fonte do projeto, organizado por domínio de aplicação:
+
+  - **iot/**  
+    Código principal do dispositivo embarcado (ESP32), incluindo:
+    - **main.cpp** → Firmware principal do sistema;
+    - **constants.h** → Definições de pinos, constantes e parâmetros globais;
+    - **connectivity/** → Módulos de conectividade (Wi-Fi, watchdog de rede);
+    - **sensors/** → Módulos de leitura e processamento de sensores;
+    - **ble/** → Comunicação via Bluetooth Low Energy (BLE);
+    - **mqtt/** → Comunicação via protocolo MQTT;
+    - **leddisplay/** → Controle de LEDs e display LCD;
+    - **sd_logger/** → Gravação de dados no cartão SD.
+
+  - **www/**  
+    Interface web do sistema, contendo arquivos como:
+    - `index.html` → Estrutura da página web;
+    - `app.js` → Lógica de comunicação e controle via navegador;
+    - arquivos de estilo (CSS), quando aplicável.
+    
+- **README.md**  
+  Arquivo principal de apresentação do projeto, contendo a descrição geral, estrutura, funcionamento, instruções de uso e informações de segurança.
+
+- **.vscode/**  
+  Configurações do ambiente de desenvolvimento (Visual Studio Code), incluindo extensões e ajustes do editor utilizados no projeto.
+
+- **.pio/**  
+  Pasta gerada automaticamente pelo PlatformIO, contendo arquivos de build, dependências e configurações do ambiente embarcado.
+
+- **.gitattributes**  
+  Arquivo de configuração do Git utilizado para padronização de tratamento de arquivos no repositório.
+
+- **.gitignore**  
+  Define quais arquivos e pastas não devem ser versionados no Git, como arquivos temporários, builds e dados locais.
+
 
 # Instalação e Configuração
 
@@ -98,11 +99,55 @@ https://drive.google.com/file/d/1YmKzoxaPlwbD5TUxCxY1Zi98elRDYlsQ/view
 - Python 3.10 ou superior  
 
 ## Hardware
-- ESP32 DevKitC  
-- Sensor piezoelétrico  
-- Acelerômetro MPU6050  
-- LCD 16x2  
-- Módulo microSD  
+Os seguintes componentes de hardware são necessários para a montagem e funcionamento do sistema:
+
+**ESP32 DevKitC**
+Microcontrolador responsável pelo processamento dos dados, comunicação (Wi-Fi e BLE) e controle dos periféricos.
+
+**Sensor piezoelétrico**
+Utilizado para a detecção de vibrações mecânicas.
+
+**Módulo amplificador para sensor piezoelétrico**
+Responsável pelo condicionamento do sinal do sensor piezo para leitura adequada pelo conversor analógico do ESP32.
+
+**Acelerômetro MPU6050**
+Sensor responsável pela medição de aceleração nos eixos X, Y e Z, comunicando-se com o ESP32 via barramento I2C.
+
+**Display LCD 16×2 com interface I2C**
+Utilizado para exibição de informações de status do sistema, leituras de sensores e mensagens ao usuário.
+
+**Módulo microSD**
+Responsável pelo armazenamento local dos dados coletados durante a operação do sistema.
+
+**Botão de gravação**
+Permite ao usuário iniciar ou pausar a gravação dos dados no cartão microSD.
+
+**Botão de reset**
+Permite o reinício manual do sistema.
+
+**LED indicador de gravação**
+Indica visualmente se o sistema está em modo de gravação de dados.
+
+**LEDs de sinalização da aceleração (2 verdes, 2 amarelos e 2 vermelhos)**
+Utilizados para indicar visualmente o nível de aceleração detectado pelo sistema, permitindo uma leitura rápida do estado operacional:
+
+- LEDs verdes: aceleração baixa
+
+- LEDs amarelos: aceleração moderada
+
+- LEDs vermelhos: aceleração elevada ou condição de alerta
+
+**Buzzer**
+Utilizado para sinalização sonora de eventos, como início e término da gravação de dados.
+
+**Protoboard (base de encaixe sem solda)**
+Utilizada para montagem dos componentes eletrônicos sem necessidade de soldagem.
+
+**Cabos jumper (macho–macho e macho–fêmea)**
+Utilizados para realizar as conexões elétricas entre os componentes.
+
+**Fonte de alimentação via USB**
+Fornece energia ao sistema através do conector USB do ESP32.  
 
 ## Como instalar o firmware
 Manual:  
