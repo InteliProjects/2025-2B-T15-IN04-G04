@@ -119,7 +119,7 @@ const int WIFI_MAX_TENTATIVAS_CONTINUAS = 3;        // Tentativas antes de esper
    ========================================================================== */
 const unsigned long BUTTON_DEBOUNCE_MS = 50;
 const unsigned long BLINK_INTERVAL_MS = 200; // Velocidade do pisca no alerta
-const unsigned long MAIN_LOOP_DELAY_MS = 10; // Delay final do loop
+const unsigned long MAIN_LOOP_DELAY_MS = 500; // Delay final do loop
 const unsigned long SENSOR_ERROR_DELAY_MS = 500;
 const unsigned long TRACK_SELECT_DELAY_MS = 100;
 

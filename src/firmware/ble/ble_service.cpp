@@ -1,5 +1,5 @@
 #include "ble_service.h"
-#include "constants.h"
+#include "../constants.h"
 #include <NimBLEDevice.h>
 
 NimBLEServer* pServer;
