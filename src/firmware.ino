@@ -4,12 +4,12 @@
 #include <Adafruit_Sensor.h>
 #include <LiquidCrystal_I2C.h>
 
-#include "constants.h"
-#include "led_display/led_display.h"
-#include "mqtt/mqtt.h"
-#include "ble/ble_service.h"
-#include "connectivity/connectivity.h"
-#include "sd_logger/sd_logger.h"
+#include "./firmware/constants.h"
+#include "./firmware/led_display/led_display.h"
+#include "./firmware/mqtt/mqtt.h"
+#include "./firmware/ble/ble_service.h"
+#include "./firmware/connectivity/connectivity.h"
+#include "./firmware/sd_logger/sd_logger.h"
 
 /* ============================================================
    OBJETOS GLOBAIS
@@ -66,6 +66,8 @@ void setup() {
   pinMode(PIN_BOTAO_GRAVACAO, INPUT_PULLUP);
   pinMode(PIN_BUZZER, OUTPUT);
   digitalWrite(PIN_BUZZER, LOW);
+  pinMode(PIN_LED_GRAVACAO, OUTPUT);
+  digitalWrite(PIN_LED_GRAVACAO, LOW); // começa desligado
 
   for (int i = 0; i < PIEZO_NUM_LEITURAS; i++)
     leiturasPiezo[i] = 0;
