@@ -1,26 +1,16 @@
-/**
- * @file sensors.h
- * @brief Interface de leitura unificada de sensores
- * @author Grupo Skwid
- * @date 2025
- */
+
 
 #pragma once
 #include <Arduino.h>
-#include <Adafruit_MPU6050.h>
 
-extern Adafruit_MPU6050 mpu;
+/* ============================================================
+   CONTROLE GLOBAL
+   ============================================================ */
 extern bool mpuDisponivel;
 
-/**
- * @enum SensorError
- * @brief Códigos de erro para diagnóstico de sensores
- * 
- * Permite identificar falhas específicas de hardware:
- * - Erros de comunicação (I2C, ADC)
- * - Desconexão física de sensores
- * - Leituras inválidas ou corrompidas
- */
+/* ============================================================
+   ENUM DE ERROS
+   ============================================================ */
 enum SensorError {
     SENSOR_OK = 0,           ///< Sensor operando normalmente
     MPU_NOT_FOUND,           ///< MPU6050 não detectado no barramento I2C (endereço 0x68)
@@ -31,13 +21,9 @@ enum SensorError {
     PIEZO_READ_FAILED        ///< Falha na leitura do ADC (erro de hardware)
 };
 
-/**
- * @struct SensorData
- * @brief Estrutura consolidada de dados dos sensores com diagnóstico
- * 
- * Combina leituras físicas e status de erro em uma única estrutura.
- * Permite verificação de integridade antes de processar dados.
- */
+/* ============================================================
+   ESTRUTURA DE DADOS
+   ============================================================ */
 struct SensorData {
     float ax;                ///< Aceleração eixo X em m/s² (MPU6050)
     float ay;                ///< Aceleração eixo Y em m/s² (MPU6050)
@@ -48,34 +34,15 @@ struct SensorData {
     SensorError piezo_err;   ///< Código de erro do piezoelétrico (SENSOR_OK se funcionando)
 };
 
-/**
- * @brief Inicializa o sistema de sensores (buffer de média móvel)
- */
+/* ============================================================
+   API DO MÓDULO
+   ============================================================ */
 void sensorsSetup();
 
-/**
- * @brief Realiza leitura completa de todos os sensores
- * @return Estrutura SensorData com valores e status de erro
- */
 SensorData sensorsRead();
 
-/**
- * @brief Verifica se há algum erro ativo nos sensores
- * @param d Dados dos sensores
- * @return true se houver erro, false caso contrário
- */
 bool sensorsHaveError(const SensorData& d);
 
-/**
- * @brief Converte código de erro em mensagem legível
- * @param e Código de erro
- * @return String descritiva do erro
- */
 String sensorsErrorMessage(SensorError e);
 
-/**
- * @brief Gera mensagem consolidada de todos os erros ativos
- * @param d Dados dos sensores
- * @return String com lista de erros separados por ";"
- */
 String sensorsGlobalError(const SensorData& d);
