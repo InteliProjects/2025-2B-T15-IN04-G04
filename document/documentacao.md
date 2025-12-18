@@ -29,7 +29,7 @@
 
 <br>
 
-# <a name="c1"></a>1. Introdução (sprint 1)
+# <a name="c1"></a>1. Introdução
 
 &emsp;A Renault do Brasil é uma das principais montadoras da América Latina. A empresa têm alta relevância no mercado automobilístico, localizada em São José dos Pinhais, desde 1998, tem como destaques a inovação em tecnologia e o desenvolvimento em mobilidade elétrica.
 O problema a ser solucionado pela equipe é a identificação e processamento de dados Squeak and Rattle–ruído dos componentes e interiores automotivos. Atualmente, a análise depende do comportamento das peças quando estão em movimento ao longo de um período ou o impacto delas com o solo ou outros componentes ao longo do tempo, o que acaba não contemplando todas as condições reais de rodagem. É essencial explorar o desempenho em diferentes tipos de pistas para que os dados coletados representem melhor a performance do veículo.
@@ -55,7 +55,7 @@ O problema a ser solucionado pela equipe é a identificação e processamento de
 
 &emsp;A solução proposta visa resolver a ausência de um sistema padronizado e automatizado para aquisição de dados de squeak and rattle em veículos durante os testes. Ao integrar sensores a um sistema embarcado com conectividade IoT, será possível monitorar variáveis críticas como aceleração e força em tempo real, transmitindo os dados para a plataforma Ubidots. Isso permitirá a detecção antecipada de padrões de ruído, a construção de sinais genéricos para simulações e a redução de tempo e custo nos processos de análise. O sistema também se destaca por sua modularidade e baixo custo, podendo ser facilmente instalado em diferentes veículos e adaptado a múltiplos cenários de teste.
 
-# <a name="c2"></a>2. Metodologia (sprint 3)
+# <a name="c2"></a>2. Metodologia 
 
 &emsp;Para o desenvolvimento da solução, foi adotada a metodologia RM-ODP (Reference Model of Open Distributed Processing), padronizada pela ISO/IEC 10746 (ISO, 1998). O RM-ODP oferece um framework de arquitetura para a construção de sistemas distribuídos, organizando a especificação do sistema em cinco pontos de vista (viewpoints) complementares. Cada ponto de vista aborda o sistema sob uma perspectiva diferente, permitindo uma análise estruturada e completa. As etapas da metodologia, correspondentes aos cinco pontos de vista, são enunciadas a seguir.
 
@@ -83,7 +83,7 @@ O problema a ser solucionado pela equipe é a identificação e processamento de
 
 ## 3.1. Domínio de Fundamentos de Negócio
 
-### 3.1.1. Contexto da Indústria (sprint 1)
+### 3.1.1. Contexto da Indústria 
 
 O setor automotivo brasileiro é marcado por alta competitividade, rápidas transformações tecnológicas e crescente demanda por soluções sustentáveis. Nesse cenário, a Renault do Brasil busca consolidar sua presença e elevar participação em segmentos de maior valor agregado, como SUVs compactos e veículos eletrificados. Inovação, eficiência operacional e capacidade de adaptação às tendências globais são fatores determinantes para a competitividade da marca no país.
 
@@ -168,7 +168,7 @@ O modelo da Renault do Brasil é centrado na produção local e exportação (Co
 - A dependência de mercados regionais torna os ganhos vulneráveis à desvalorização cambial em mercados emergentes.
 - O aumento gradual dos impostos de importação para veículos elétricos e híbridos pode afetar a estratégia de portfólio e precificação da empresa.
 
-### 3.1.3. Descrição da Solução a ser Desenvolvida (sprint 1)
+### 3.1.3. Descrição da Solução a ser Desenvolvida 
 
 #### 3.1.3.1 Qual é o problema a ser resolvido
 
@@ -204,7 +204,7 @@ Indicadores principais:
 
 Esses indicadores serão monitorados por logs automáticos e validações em campo, garantindo que a solução atenda aos requisitos técnicos e operacionais definidos no projeto.
 
-### 3.1.4. Value Proposition Canvas (sprint 1)
+### 3.1.4. Value Proposition Canvas
 
 &emsp; O Canvas de Proposta de Valor é uma ferramenta visual que ajuda a alinhar, de forma prática e objetiva, o que uma solução oferece com o que o cliente realmente precisa. Desenvolvido por Alexander Osterwalder, Yves Pigneur e Alan Smith, ele organiza a análise em dois blocos complementares: o Perfil do Cliente e o Mapa de Valor, visando o "encaixe" entre oferta e demanda.
 
@@ -262,7 +262,7 @@ Esses indicadores serão monitorados por logs automáticos e validações em cam
 - Gera uma **base de dados consistente** que é o insumo principal para o desenvolvimento futuro de um sinal de entrada genérico para o S\&R.
 - O resultado é um **sistema escalável e reprodutível**, criando a base tecnológica necessária para futuras expansões com IA e automação da classificação dos ruídos.
 
-## 3.1.5. Matriz de Riscos (Sprint 1)
+## 3.1.5. Matriz de Riscos
 
 &nbsp;&nbsp;&nbsp;A elaboração de uma matriz de riscos e oportunidades é uma etapa fundamental para o gerenciamento estratégico de projetos, pois permite antecipar possíveis ameaças e identificar oportunidades de crescimento ou ganho de eficiência. Segundo o _Project Management Institute_ (PMBOK® Guide, 2021), a gestão de riscos compreende processos sistemáticos de identificação, análise, planejamento de resposta e monitoramento contínuo, contribuindo para reduzir incertezas e potencializar o valor entregue.
 
@@ -364,7 +364,7 @@ Esses indicadores serão monitorados por logs automáticos e validações em cam
 
 &nbsp;&nbsp;&nbsp;O monitoramento contínuo dessas variáveis permitirá que a equipe antecipe problemas, execute ações de mitigação com agilidade e maximize os benefícios estratégicos e operacionais do projeto.
 
-### 3.1.6. Política de Privacidade de acordo com a LGPD (sprint 1)
+### 3.1.6. Política de Privacidade de acordo com a LGPD 
 
 &emsp; A política de privacidade é um documento com o objetivo de apresentar de forma clara e transparente, como ocorre a coleta, o armazenamento e a segurança dos dados sensíveis usados durante o projeto.
 
@@ -428,7 +428,7 @@ Esses indicadores serão monitorados por logs automáticos e validações em cam
 - Email: messias.olivindo@sou.inteli.edu.br
 - Responsabilidade: Garantir que a política de privacidade de projeto esteja de acordo com a LGPD, além de responder as solicitações dos titulares e autoridades competentes.
 
-### 3.1.7. Bill of Material (BOM) (sprint 1)
+### 3.1.7. Bill of Material (BOM)
 
 &nbsp; &nbsp; &nbsp; &nbsp;Segundo a Tecnicon (2022), a Bill of Material (BOM), ou Lista de Materiais, pode ser definida como uma lista completa e estruturada que detalha todos os itens necessários para construir, fabricar ou reparar um produto. Essa lista também pode ser chamada de estrutura de produto, lista de componentes de montagem ou receita de produção. A BOM abrange matérias-primas, conjuntos, subconjuntos, peças, componentes e as quantidades necessárias para fabricar um produto.<br>
 &nbsp; &nbsp; &nbsp; &nbsp;De acordo com a mesma fonte, a lista de materiais desempenha um papel fundamental no planejamento e controle da produção, servindo como base para diversos processos empresariais. Ela auxilia as empresas a planejar compras de matérias-primas, estimar custos de material, controlar estoque, rastrear e planejar os requisitos de material, manter registros precisos e garantir a constância do fornecimento, reduzindo o desperdício. Ademais, a BOM encontra amplo uso em departamentos além da fabricação, como engenharia, design, vendas, gerenciamento de materiais e gerenciamento de fábrica (TECNICON, 2022).<br>
@@ -446,7 +446,7 @@ Esses indicadores serão monitorados por logs automáticos e validações em cam
 
 ## 3.2. Domínio de Fundamentos de Experiência de Usuário
 
-### 3.2.1. Personas (sprint 1)
+### 3.2.1. Personas
 
 Segundo Page Laubheimer, especialista sênior em Experiência do Usuário no Nielsen Norman Group, personas são representações fictícias, porém fundamentadas em características reais e identificáveis do público-alvo de um produto ou serviço. No contexto deste projeto, as personas abaixo foram criadas para representar os principais perfis que interagem com o sistema de captura e análise de ruídos automotivos, considerando aspectos como nome, idade, moradia, formação, status, hobby, personalidade, uma frase marcante, biografia, frustrações, motivações e interesses. A definição detalhada dessas personas orienta decisões de produto, priorização de funcionalidades e comunicação com usuários reais.
 
@@ -557,7 +557,7 @@ Cenários de uso
 Conclusão
 &emsp; Essas três personas, o piloto prático e detalhista (Carlos), o motorista que busca conforto e previsibilidade (Jorge) e o analista de dados técnico e colaborativo (Lemuel), oferecem um quadro integrado dos usuários que interagem com o sistema de captura e análise de ruídos. Utilizar esses perfis ajuda a priorizar funcionalidades como sincronização multimídia, templates padronizados de registro, dashboards de correlação para garantir eficácia técnica e adesão humana.
 
-### 3.2.2. Jornada do Usuário e Storyboard (sprint 2)
+### 3.2.2. Jornada do Usuário e Storyboard 
 
 &emsp; Para garantir que um sistema IoT resolva problemas reais e seja verdadeiramente intuitivo, a análise da experiência do usuário é fundamental. Deve-se focar na funcionalidade técnica e se concentrar em como o produto se encaixa no cotidiano do público. Nesta sprint, duas ferramentas foram aplicadas para traduzir a pesquisa em design: a Jornada do Usuário e o Storyboard.
 
@@ -639,7 +639,7 @@ Conclusão
 
 ## 3.3. Solução Técnica
 
-### 3.3.1. Requisitos Funcionais (sprint 1)
+### 3.3.1. Requisitos Funcionais 
 
 &emsp; Conforme o Tribunal Regional do Trabalho da 9ª Região, um requisito funcional pode ser entendido como a definição documentada de uma funcionalidade ou comportamento que o sistema deve atender. Esse conceito estabelece o que precisa ser desenvolvido e fornece um foco claro para a equipe responsável pelo projeto(TRIBUNAL REGIONAL DO TRABALHO, [s.d.], Navegação: PDS - OpenUP / Disciplinas do PDS - TRT9).
 
@@ -672,7 +672,7 @@ Conclusão
 <sup>Fonte: Material produzido pelos autores (2025).</sup>
 </div>
 
-### 3.3.2. Requisitos Não Funcionais (sprint 2)
+### 3.3.2. Requisitos Não Funcionais 
 
 &emsp; Os requisitos não funcionais orientam a qualidade do sistema, garantindo confiabilidade, eficiência, segurança, usabilidade e outras propriedades essenciais para o correto funcionamento da solução IoT. No contexto deste projeto, os RNFs foram definidos com base na norma ISO/IEC 25010 (ISO25000, 2025), priorizando atributos que asseguram performance adequada na aquisição/transmissão de dados sensoriais, segurança no acesso à plataforma e disponibilidade contínua para testes de campo.
 
@@ -699,7 +699,7 @@ Conclusão
 <sup>Fonte: Material produzido pelos autores (2025)</sup>
 </div>
 
-### 3.3.3. Arquitetura da Solução (sprint 3)
+### 3.3.3. Arquitetura da Solução 
 
 _Vídeo de explicação sobre a arquitetura da solução: https://youtu.be/Bwv5RhC7Uqo_
 
@@ -832,7 +832,7 @@ _Vídeo de explicação sobre a arquitetura da solução: https://youtu.be/Bwv5R
 
 &emsp; Dessa forma, a arquitetura implementada garante aderência total aos requisitos funcionais e não funcionais, oferecendo um sistema modular, resiliente e compatível com o cenário automotivo proposto. Cada decisão técnica desde o uso do barramento I2C até a escolha do protocolo MQTT foi tomada para assegurar desempenho, rastreabilidade e escalabilidade, permitindo que o sistema evolua de forma segura nas próximas fases do projeto.
 
-### 3.3.4. Arquitetura do Protótipo (sprint 4)
+### 3.3.4. Arquitetura do Protótipo 
 
 Clique no link abaixo para assistir ao vídeo explicando a arquitetura física:
 
@@ -1382,7 +1382,7 @@ _Nesta seção, detalhe os resultados obtidos com a implementação, de acordo c
 
 &emsp; Os testes que realizamos e registramos em vídeo e fotos foram bem-sucedidos. Eles comprovam que as funções centrais do protótipo, como a leitura da aceleração, a atualização do visor e a resposta das luzes de alerta, estão operando corretamente. Isso nos dá uma boa confirmação de que a lógica principal do aparelho está funcionando como planejado.
 
-### 3.4.3. Protótipo do Projeto com MQTT e I2C (sprint 3)
+### 3.4.3. Protótipo do Projeto com MQTT e I2C 
 
 &emsp; Esta seção descreve diversas situações de uso do sistema IoT de monitoramento de vibração e aceleração utilizando ESP32, sensor MPU6050 (aceleração) e sensor piezoelétrico (vibração). As situações incluem **casos de sucesso**, **cenários normais de operação** e **falhas esperadas**, permitindo avaliar a robustez e o comportamento do protótipo em diferentes condições.
 
@@ -1442,7 +1442,7 @@ _Nesta seção, detalhe os resultados obtidos com a implementação, de acordo c
 
 
 
-### 3.4.4. Protótipo Físico do Projeto (online) (sprint 4)
+### 3.4.4. Protótipo Físico do Projeto (online) 
 
 &emsp;Esta seção descreve cenários de uso representativos do protótipo físico, evidenciando exemplos de interação entre o usuário e o sistema. São contemplados tanto casos de sucesso quanto situações de falha, sempre em conformidade com os objetivos definidos para a solução. Para facilitar a compreensão, os fluxos de teste são apresentados por meio de diagramas de sequência UML, complementados por ilustrações do dashboard e descrições detalhadas dos testes realizados.
 
@@ -1651,7 +1651,7 @@ loop {
 
  O protótipo provou-se **funcional** e **completo**, atendendo a todos os requisitos de hardware e comunicação: os **2 sensores distintos** (digital/analógico), **comunicação serial I2C/MQTT** e os **múltiplos alertas** (LEDs e Buzzer). Os LEDs (Amarelo/Vermelho) sinalizam a regra de negócio central (aceleração), enquanto o Buzzer fornece o feedback sonoro para a gravação de dados, validando o conjunto de atuadores do projeto.
 
-### 3.4.5. Protótipo Final do Projeto (sprint 5)
+### 3.4.5. Protótipo Final do Projeto 
 
 &emsp; Esta seção apresenta a consolidação do protótipo final do projeto RenIoT. Após os ciclos de desenvolvimento e feedback, a solução evoluiu de montagens experimentais em protoboard para um dispositivo integrado e encapsulado, pronto para validação em ambiente relevante. Aqui, detalhamos o acabamento físico, a interface de visualização definitiva, os fluxos lógicos atualizados e a validação funcional completa do sistema.
 
