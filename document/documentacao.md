@@ -858,52 +858,87 @@ sequenceDiagram
     %% ================= BOOT =================
     Note over ESP: Boot e Setup()
     M->>ESP: Liga o dispositivo
-    ESP->>UI: lcd.init() / LEDs.inicializar()
-    ESP->>Cloud: iniciarWiFi() / iniciarMQTT()
-    ESP->>BLE: setupBLE()
-
-    %% ================= MPU INIT =================
-    ESP->>S: mpu.begin()
-    alt MPU Falha
-        ESP->>UI: LCD: MSG_ERRO_MPU
-        Note over ESP: Sistema trava (while true)
-    else MPU OK
-        Note over ESP: Configura Acelerômetro e Filtro
+    ESP->>UI: LCD "Inicializando..."
+    
+    ESP->>S: sensorsSetup() (Wire.begin + mpu.begin)
+    
+    alt MPU detectado no sensorsSetup()
+        ESP->>S: Configura MPU (range 4G, filtro 21Hz)
+        Note over S: mpuDisponivel = true
+    else MPU ausente
+        Note over S: mpuDisponivel = false
     end
 
-    %% ================= SELEÇÃO DE PISTA =================
-    Note over ESP, BLE: Fase de Configuração (Bloqueante)
-    ESP->>UI: LCD: MSG_LCD_AGUARDANDO
-    loop Enquanto !isTrackSelected()
-        BLE-->>ESP: delay(TRACK_SELECT_DELAY)
+    ESP->>Cloud: iniciarWiFi() / iniciarMQTT()
+    ESP->>BLE: setupBLE("ESP32-CarSensor")
+    
+    ESP->>UI: LCD "Inicializando MPU6050..."
+    
+    alt MPU detectado
+        ESP->>UI: LCD "MPU OK"
+        Note over S: mpuDisponivel = true
+    else MPU ausente
+        ESP->>UI: LCD "ERRO SENSOR" / "MPU AUSENTE"
+        Note over S: mpuDisponivel = false
+    end
+
+    ESP->>SD: sdLoggerSetup()
+    ESP->>ESP: iniciarWatchdogConectividade()
+
+    %% ================= BLOQUEIO ATÉ MPU VÁLIDO =================
+    Note over ESP: Loop bloqueante até MPU válido
+    loop Aguarda MPU válido
+        alt MPU indisponível
+            ESP->>UI: LCD "ERRO MPU" / "Reconecte MPU"
+            ESP->>S: Tenta mpu.begin() a cada 500ms
+            alt Reconexão bem-sucedida
+                ESP->>S: Configura MPU
+                ESP->>UI: LCD "MPU OK"
+                Note over ESP: mpuDisponivel = true
+            end
+        else MPU disponível
+            Note over ESP: Sai do loop
+        end
+    end
+
+    ESP->>UI: LCD: Aguardando Pista...
+    loop Seleção de Pista
+        BLE->>ESP: Envia nome da pista
     end
     ESP->>UI: LCD: Exibe Nome da Pista
 
     %% ================= OPERAÇÃO =================
     Note over ESP: loop() Principal
-    loop Ciclo Infinito (MAIN_LOOP_DELAY)
-        ESP->>ESP: verificarConectividade()
-        ESP->>S: sensors_event_t (MPU) + lerPiezo()
-        S-->>ESP: Dados de Aceleração e Vibração
+    loop Ciclo de leitura e telemetria
+        ESP->>ESP: verificarConectividade() (Watchdog)
+        
+        ESP->>S: sensorsRead()
+        
+        alt MPU indisponível
+            S->>S: Tenta reconectar (mpu.begin)
+        else MPU disponível
+            S->>S: mpu.getEvent()
+        end
+        S-->>ESP: {ax, ay, az, piezo, err}
 
-        ESP->>UI: Atualiza LCD (Acel e Vibr)
-        ESP->>UI: gerenciadorLEDs.atualizar(ax)
-        ESP->>Cloud: enviarDadosMQTT(ax, ay, az, vib)
-
-        opt Gravação SD (Toggle via Botão)
-            M->>ESP: Pressiona PIN_BOTAO_GRAVACAO
-            ESP->>ESP: gravandoDados = !gravandoDados
-            ESP->>UI: tone() (Beeps) + PIN_LED_GRAVACAO
-            ESP->>SD: sdLoggerWriteData(ax, vib, pista)
+        ESP->>ESP: Calcula magnitude aceleração
+        ESP->>UI: Atualiza LCD e LEDs
+        
+        alt Wi-Fi conectado
+            ESP->>Cloud: enviarDadosMQTT(...)
         end
 
-        opt Reset Manual
-            M->>ESP: Pressiona PIN_BOTAO_RESET
-            ESP->>UI: LCD: "Reiniciando..."
+        opt Botão GRAVACAO pressionado
+            M->>ESP: Botão Gravação (GPIO 14)
+            ESP->>SD: sdLoggerWriteData(...)
+            ESP->>UI: PIN_LED_GRAVACAO ON
+        end
+        
+        opt Botão RESET pressionado
+            M->>ESP: Botão Reset (GPIO 4)
             ESP->>ESP: ESP.restart()
         end
     end
-
 ```
 
 #### 3.3.4.1. Tecnologias Utilizadas
