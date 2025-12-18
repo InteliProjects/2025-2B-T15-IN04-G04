@@ -1,11 +1,24 @@
+/**
+ * @file mqtt.cpp
+ * @brief Implementação do módulo de comunicação MQTT/Ubidots
+ * @author Grupo Skwid
+ * @date 2025
+ * 
+ * Gerencia conexão com broker MQTT da Ubidots para:
+ * - Envio de telemetria dos sensores (publicação)
+ * - Recebimento de comandos remotos (subscrição)
+ */
+
 #include "mqtt.h"
 #include "../constants.h"
 
+// Cliente WiFi base (camada de rede TCP/IP)
 WiFiClient espClient;
+// Cliente MQTT (protocolo sobre WiFi)
 PubSubClient mqttClient(espClient);
 
-// Controle de publicação MQTT (1 segundo)
-static unsigned long ultimoEnvioMQTT = 0;
+// ===== Controle de Taxa de Publicação =====
+static unsigned long ultimoEnvioMQTT = 0;  // Timestamp do último envio (limita a 1 Hz)
 
 /* ============================================================
    INICIALIZAÇÃO DO MQTT
@@ -13,6 +26,7 @@ static unsigned long ultimoEnvioMQTT = 0;
 void iniciarMQTT() {
   mqttClient.setServer(MQTT_BROKER, MQTT_PORT);
   mqttClient.setCallback(callback);
+  // TODO: Adicionar mqttClient.setQoS(1) quando migrar para QoS 1
 }
 
 /* ============================================================
