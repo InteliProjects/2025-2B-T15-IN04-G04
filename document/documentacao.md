@@ -848,20 +848,19 @@ sequenceDiagram
     autonumber
 
     participant M as Motorista
-    participant ESP as ESP32 (Controlador)
-    participant S as Sensores (MPU6050 / Piezo)
-    participant UI as Interface (LCD / LEDs)
+    participant ESP as ESP32 (Firmware)
+    participant S as Sensores (MPU/Piezo)
+    participant UI as Interface (LCD/Buzzer/LEDs)
     participant BLE as App Mobile (BLE)
     participant SD as Módulo SD (SPI)
-    participant Cloud as Ubidots (MQTT)
+    participant Cloud as Broker MQTT
 
     %% ================= BOOT =================
-    Note over ESP: Boot do Sistema
+    Note over ESP: Boot e Setup()
     M->>ESP: Liga o dispositivo
     ESP->>UI: LCD "Inicializando..."
     
-    %% ================= INIT SENSORES =================
-    ESP->>S: sensorsSetup() - Wire.begin() + primeira tentativa mpu.begin()
+    ESP->>S: sensorsSetup() (Wire.begin + mpu.begin)
     
     alt MPU detectado no sensorsSetup()
         ESP->>S: Configura MPU (range 4G, filtro 21Hz)
@@ -870,21 +869,17 @@ sequenceDiagram
         Note over S: mpuDisponivel = false
     end
 
-    %% ================= INIT OUTROS MÓDULOS =================
     ESP->>Cloud: iniciarWiFi() / iniciarMQTT()
     ESP->>BLE: setupBLE("ESP32-CarSensor")
     
-    %% ================= SEGUNDA TENTATIVA MPU (redundante) =================
-    ESP->>S: mpu.begin() - Segunda tentativa
     ESP->>UI: LCD "Inicializando MPU6050..."
     
     alt MPU detectado
         ESP->>UI: LCD "MPU OK"
-        ESP->>S: Configura range e filtro
         Note over S: mpuDisponivel = true
     else MPU ausente
         ESP->>UI: LCD "ERRO SENSOR" / "MPU AUSENTE"
-        Note over S: mpuDisponivel = false (não trava!)
+        Note over S: mpuDisponivel = false
     end
 
     ESP->>SD: sdLoggerSetup()
@@ -892,90 +887,58 @@ sequenceDiagram
 
     %% ================= BLOQUEIO ATÉ MPU VÁLIDO =================
     Note over ESP: Loop bloqueante até MPU válido
-
     loop Aguarda MPU válido
         alt MPU indisponível
             ESP->>UI: LCD "ERRO MPU" / "Reconecte MPU"
             ESP->>S: Tenta mpu.begin() a cada 500ms
-            
             alt Reconexão bem-sucedida
                 ESP->>S: Configura MPU
-                ESP->>UI: LCD "MPU OK" / "Continuando..."
-                Note over ESP: Libera para próxima fase
-            else Ainda desconectado
-                Note over ESP: Repete loop
+                ESP->>UI: LCD "MPU OK"
+                Note over ESP: mpuDisponivel = true
             end
         else MPU disponível
             Note over ESP: Sai do loop
         end
     end
 
-    %% ================= CONFIGURAÇÃO =================
-    Note over ESP, BLE: Fase de configuração
-    ESP->>UI: LCD "Aguardando..." / "Escolha pista"
-
-    loop Aguarda seleção de pista
+    ESP->>UI: LCD: Aguardando Pista...
+    loop Seleção de Pista
         BLE->>ESP: Envia nome da pista
-        ESP->>ESP: isTrackSelected()
     end
-
-    ESP->>UI: LCD "Pista selecionada"
-    ESP->>UI: LEDs verdes
+    ESP->>UI: LCD: Exibe Nome da Pista
 
     %% ================= OPERAÇÃO =================
-    Note over ESP, S: Loop principal de monitoramento
-
-    loop Ciclo de leitura (~500 ms)
-        ESP->>ESP: verificarConectividade() - watchdog WiFi/MQTT
+    Note over ESP: loop() Principal
+    loop Ciclo de leitura e telemetria
+        ESP->>ESP: verificarConectividade() (Watchdog)
         
-        %% ================= LEITURA SENSORES =================
         ESP->>S: sensorsRead()
         
         alt MPU indisponível
-            S->>S: Tenta mpu.begin() automaticamente
-            alt Reconexão bem-sucedida
-                S->>S: Configura MPU
-                Note over S: mpuDisponivel = true
-            else Falha persistente
-                S-->>ESP: {ax=0, ay=0, az=0, mpu_err=MPU_NOT_FOUND}
-            end
+            S->>S: Tenta reconectar (mpu.begin)
         else MPU disponível
             S->>S: mpu.getEvent()
-            alt Leitura bem-sucedida
-                S-->>ESP: {ax, ay, az, piezo, mpu_err=OK}
-            else Valores NaN ou falha I2C
-                S->>S: mpuDisponivel = false (força nova tentativa)
-                S-->>ESP: {ax=0, ay=0, az=0, mpu_err=MPU_NAN/MPU_READ_FAILED}
-            end
         end
+        S-->>ESP: {ax, ay, az, piezo, err}
 
-        %% ================= PROCESSAMENTO =================
         ESP->>ESP: Calcula magnitude aceleração
-        ESP->>UI: Atualiza LCD (valores + status)
-        ESP->>UI: Atualiza LEDs (verde/amarelo/vermelho)
-
-        %% ================= TELEMETRIA =================
+        ESP->>UI: Atualiza LCD e LEDs
+        
         alt Wi-Fi conectado
-            ESP->>Cloud: enviarDadosMQTT(ax, ay, az, piezo, nivel)
-            Note right of Cloud: QoS 0 - sem ACK
-        else Wi-Fi desconectado
-            Note over ESP: Watchdog continua tentando reconectar
+            ESP->>Cloud: enviarDadosMQTT(...)
         end
 
-        %% ================= BOTÕES =================
-        alt Botão GRAVACAO pressionado
-            M->>ESP: Pressiona PIN_BOTAO_GRAVACAO (GPIO 14)
-            ESP->>SD: sdLoggerWriteData(data, hora, pista, acel, vib)
-            ESP->>UI: PIN_LED_GRAVACAO aceso (GPIO 2)
+        opt Botão GRAVACAO pressionado
+            M->>ESP: Botão Gravação (GPIO 14)
+            ESP->>SD: sdLoggerWriteData(...)
+            ESP->>UI: PIN_LED_GRAVACAO ON
         end
         
-        alt Botão RESET pressionado
-            M->>ESP: Pressiona PIN_BOTAO_RESET (GPIO 4)
+        opt Botão RESET pressionado
+            M->>ESP: Botão Reset (GPIO 4)
             ESP->>ESP: ESP.restart()
-            Note over ESP: Reinicia completamente
         end
     end
-
 ```
 
 #### 3.3.4.1. Tecnologias Utilizadas
