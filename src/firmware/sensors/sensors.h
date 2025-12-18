@@ -1,10 +1,14 @@
 #pragma once
 #include <Arduino.h>
-#include <Adafruit_MPU6050.h>
 
-extern Adafruit_MPU6050 mpu;
+/* ============================================================
+   CONTROLE GLOBAL
+   ============================================================ */
 extern bool mpuDisponivel;
 
+/* ============================================================
+   ENUM DE ERROS
+   ============================================================ */
 enum SensorError {
     SENSOR_OK = 0,
     MPU_NOT_FOUND,
@@ -15,6 +19,9 @@ enum SensorError {
     PIEZO_READ_FAILED
 };
 
+/* ============================================================
+   ESTRUTURA DE DADOS
+   ============================================================ */
 struct SensorData {
     float ax;
     float ay;
@@ -25,8 +32,12 @@ struct SensorData {
     SensorError piezo_err;
 };
 
+/* ============================================================
+   API DO MÓDULO
+   ============================================================ */
 void sensorsSetup();
 SensorData sensorsRead();
+
 bool sensorsHaveError(const SensorData& d);
 String sensorsErrorMessage(SensorError e);
 String sensorsGlobalError(const SensorData& d);
