@@ -38,8 +38,8 @@ O dispositivo integra um ESP32, sensor piezoelétrico, acelerômetro MPU6050, di
 
 # Demonstração
 
-Vídeo Sprint 4:  
-https://drive.google.com/file/d/1YmKzoxaPlwbD5TUxCxY1Zi98elRDYlsQ/view
+Vídeo Sprint 5:  
+https://youtu.be/tInmAv1Fb7c
 
 ## Estrutura de pastas
 
