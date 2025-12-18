@@ -632,7 +632,7 @@ Conclusão
 <div align="center">
 <p><sup>Figura 13: Storyboard - piloto de teste</sup></p>
 <img src="../assets/storyboard_piloto.png" width = "1000"/>
-<p><sup>Fonte: Material produzido pelos autores (2025)</sup></p> 
+<p><sup>Fonte: Material produzido pelos autores (2025)</sup></p>
 </div>
 
 &emsp; Portanto, a narrativa visual valida o fluxo do usuário com o dispositvo IoT. O storyboard guia o observador pela nova experiência, começando com a preparação do piloto e terminando com os dados prontos para análise. A história flui entre as ações de Carlos (preparar, pilotar) e as respostas do sistema (ativar, coletar, exibir). A principal informação representada é ver Carlos focado 100% na pilotagem, uma clara diferença com sua jornada anterior. Fica evidente que a principal dor do usuário, a coleta manual, foi eliminada e substituída por um processo automatizado e eficiente.
@@ -841,13 +841,123 @@ Clique no link abaixo para assistir ao vídeo explicando a arquitetura física:
 &emsp;O protótipo físico desenvolvido para a Sprint 4 integra sensores, conectividade sem fio e dashboard no browser, formando um sistema completo capaz de coletar sinais de aceleração e vibração durante testes automotivos. Ele é montado sobre um microcontrolador ESP32, responsável pelo processamento local, controle de hardware e transmissão de dados à nuvem via MQTT.
 &emsp;A arquitetura também inclui uma etapa inicial de configuração via Bluetooth Low Energy (BLE), utilizada para registrar o tipo de pista antes do início do teste.
 
-<div align="center">
-  <img src="../assets/diagramaArtefato.png" alt="Diagrama do Protótipo" widht = "800"/>
-  <br>
-  <sub>Figura 19 - Fonte: Material produzido pelos autores (2024)  (2025).</sub>
+<div align="center"> 
+  
+<sup>Diagrama X: Diagrama de arquitetura do protótipo</sup>
+
+</div>
+
+```mermaid
+sequenceDiagram
+    autonumber
+
+    participant M as Motorista
+    participant ESP as ESP32 (Firmware)
+    participant S as Sensores (MPU/Piezo)
+    participant UI as Interface (LCD/Buzzer/LEDs)
+    participant BLE as App Mobile (BLE)
+    participant SD as Módulo SD (SPI)
+    participant Cloud as Broker MQTT
+
+    %% ================= BOOT =================
+    Note over ESP: Boot e Setup()
+    M->>ESP: Liga o dispositivo
+    ESP->>UI: LCD "Inicializando..."
+    
+    ESP->>S: sensorsSetup() (Wire.begin + mpu.begin)
+    
+    alt MPU detectado no sensorsSetup()
+        ESP->>S: Configura MPU (range 4G, filtro 21Hz)
+        Note over S: mpuDisponivel = true
+    else MPU ausente
+        Note over S: mpuDisponivel = false
+    end
+
+    ESP->>Cloud: iniciarWiFi() / iniciarMQTT()
+    ESP->>BLE: setupBLE("ESP32-CarSensor")
+    
+    ESP->>UI: LCD "Inicializando MPU6050..."
+    
+    alt MPU detectado
+        ESP->>UI: LCD "MPU OK"
+        Note over S: mpuDisponivel = true
+    else MPU ausente
+        ESP->>UI: LCD "ERRO SENSOR" / "MPU AUSENTE"
+        Note over S: mpuDisponivel = false
+    end
+
+    ESP->>SD: sdLoggerSetup()
+    ESP->>ESP: iniciarWatchdogConectividade()
+
+    %% ================= BLOQUEIO ATÉ MPU VÁLIDO =================
+    Note over ESP: Loop bloqueante até MPU válido
+    loop Aguarda MPU válido
+        alt MPU indisponível
+            ESP->>UI: LCD "ERRO MPU" / "Reconecte MPU"
+            ESP->>S: Tenta mpu.begin() a cada 500ms
+            alt Reconexão bem-sucedida
+                ESP->>S: Configura MPU
+                ESP->>UI: LCD "MPU OK"
+                Note over ESP: mpuDisponivel = true
+            end
+        else MPU disponível
+            Note over ESP: Sai do loop
+        end
+    end
+
+    ESP->>UI: LCD: Aguardando Pista...
+    loop Seleção de Pista
+        BLE->>ESP: Envia nome da pista
+    end
+    ESP->>UI: LCD: Exibe Nome da Pista
+
+    %% ================= OPERAÇÃO =================
+    Note over ESP: loop() Principal
+    loop Ciclo de leitura e telemetria
+        ESP->>ESP: verificarConectividade() (Watchdog)
+        
+        ESP->>S: sensorsRead()
+        
+        alt MPU indisponível
+            S->>S: Tenta reconectar (mpu.begin)
+        else MPU disponível
+            S->>S: mpu.getEvent()
+        end
+        S-->>ESP: {ax, ay, az, piezo, err}
+
+        ESP->>ESP: Calcula magnitude aceleração
+        ESP->>UI: Atualiza LCD e LEDs
+        
+        alt Wi-Fi conectado
+            ESP->>Cloud: enviarDadosMQTT(...)
+        end
+
+        opt Botão GRAVACAO pressionado
+            M->>ESP: Botão Gravação (GPIO 14)
+            ESP->>SD: sdLoggerWriteData(...)
+            ESP->>UI: PIN_LED_GRAVACAO ON
+        end
+        
+        opt Botão RESET pressionado
+            M->>ESP: Botão Reset (GPIO 4)
+            ESP->>ESP: ESP.restart()
+        end
+    end
+```
+
+<div align="center"> 
+  
+<sup>Fonte: Material produzido pelos autores (2025)</sup>
+
 </div>
 
 #### 3.3.4.1. Tecnologias Utilizadas
+
+<div align="center">
+
+<sup>Tabela x: Componentes eletrônicos utilizados no circuito e código do protótipo</sup>
+
+</div>
 
 | Tecnologia | Funções Principais | Detalhes Técnicos |
 |-----------|--------------------|-------------------|
@@ -862,9 +972,21 @@ Clique no link abaixo para assistir ao vídeo explicando a arquitetura física:
 | **Watchdog de Conectividade** | Reconexões automáticas | Não bloqueia o loop |
 | **Alimentação USB 5V** | Alimentação principal do protótipo | Substitui o uso de pilhas |por botão dedicado |
 
+<div align="center">
+
+<sup>Fonte: Material produzido pelos autores (2025)</sup>
+
+</div>
+
 #### 3.3.4.2. Arquitetura Física do Protótipo
 
 &emsp;A arquitetura física consiste na integração direta do ESP32 com os sensores, atuadores e subsistemas de exibição e comunicação. Todos os elementos físicos são conectados diretamente ao microcontrolador.
+
+<div align="center">
+
+<sup>Diagrama X: Arquitetura do protótipo com as conexões entre os componentes</sup>
+
+</div>
 
 ```mermaid
 graph TD
@@ -893,6 +1015,13 @@ graph TD
     ESP32 -->|JSON| MQTT
 
 ```
+
+<div align="center">
+
+<sup>Fonte: Material produzido pelos autores (2025)</sup>
+
+</div>
+
 #### 3.3.4.3. Arquitetura Lógica e Fluxo de Dados
 
 ### Etapas do Fluxo
@@ -935,6 +1064,12 @@ graph TD
 
 ## 3.3.4.4 Tabela dos Componentes do Protótipo
 
+<div align="center">
+
+<sup>Tabela X: Componentes do protótipo</sup>
+
+</div>
+
 | Componente | Descrição | Tipo |
 |-----------|-----------|------|
 | **ESP32 DevKit** | Processamento central; controle de sensores e atuadores; envio via MQTT | Microcontrolador |
@@ -952,6 +1087,12 @@ graph TD
 | **Broker MQTT** | Recepção e armazenamento dos dados publicados | Nuvem |
 | **Dashboards Ubidots** | Visualização e análise dos dados | Nuvem |
 | **Alimentação USB 5V** | Fonte estável de alimentação do protótipo | Alimentação |
+
+<div align="center">
+
+<sup>Fonte: Material produzido pelos autores (2025)</sup>
+
+</div>
 
 ### 3.3.5. Arquitetura Refinada da Solução
 
@@ -999,11 +1140,11 @@ graph LR
     MPU -- I2C --> ESP32
     Piezo -- ADC --> ESP32
     Btn -- GPIO --> ESP32
-    
+
     ESP32 -- I2C --> LCD
     ESP32 -- GPIO --> LEDs
     ESP32 -- SPI --> SD
-    
+
     Mobile -- BLE --> ESP32
     ESP32 -- MQTT / TCP-IP --> Cloud
 
@@ -1574,10 +1715,10 @@ sequenceDiagram
     Note over ESP32: Início (Estado: BLOQUEADO)
     ESP32->>ESP32: Inicializa Sensores e LCD
     ESP32->>Piloto: Exibe "Aguardando Conexão..." (LCD)
-    
+
     Piloto->>Mobile: Abre App e Seleciona Pista
     Mobile->>ESP32: Conecta e Envia ID Pista (BLE)
-    
+
     ESP32->>ESP32: Valida ID e Desbloqueia
     ESP32->>Piloto: Exibe "Conectado: [Nome Pista]"
     ESP32->>Cloud: Conecta ao Broker MQTT
@@ -1703,22 +1844,22 @@ Há espaço para melhorias pontuais, como legendas mais claras e categorização
 Com base nas ocorrências registradas, recomenda-se:
 
 ##### **1. Aprimorar Mensagens do Display**
-- Utilizar mensagens mais claras, como:  
-  - “BLE CONECTADO”  
-  - “AGUARDANDO CONEXÃO…”  
+- Utilizar mensagens mais claras, como:
+  - “BLE CONECTADO”
+  - “AGUARDANDO CONEXÃO…”
   - “PISTA ATIVA: X”
 
 ##### **2. Tornar o Fluxo de Conexão Bluetooth Mais Claro**
-- Indicar explicitamente sucesso ou falha da conexão.  
+- Indicar explicitamente sucesso ou falha da conexão.
 
 ##### **3. Otimizar o Dashboard no Ubidots**
-- Padronizar nomes e descrições das variáveis.  
-- Adicionar legendas explicativas e separar categorias.  
+- Padronizar nomes e descrições das variáveis.
+- Adicionar legendas explicativas e separar categorias.
 - Destacar mais claramente o **estado atual da pista**.
 
 ##### **4. Nova Rodada de Testes**
 Após implementar as melhorias, recomenda-se testar novamente com:
-- Usuários **sem conhecimento técnico em IoT**.  
+- Usuários **sem conhecimento técnico em IoT**.
 - Cenários mais próximos do uso real previsto pela Renault.
 
 Essas ações ajudarão a validar o fluxo completo e garantir uma experiência intuitiva para qualquer perfil de usuário.
@@ -1777,7 +1918,7 @@ TECNICON. **O que é Bill of Materials (BOM), para que serve e como usar na manu
 TRIBUNAL REGIONAL DO TRABALHO (9. Região). PDS – Processo de Desenvolvimento de Software do TRT 9ª Região. Curitiba: Secretaria de Tecnologia da Informação (STI), [s.d.]. Disponível em: https://www.trt9.jus.br/pds/index.htm. Acesso em: 22 out. 2025.
 
 ROCK CONTENT. Teste de usabilidade: entenda o que é e como realizar. 10 abr. 2020. Disponível em: https://rockcontent.com/br/blog/teste-de-usabilidade/. Acesso em: 01 dez. 2025.
-  
+
 GeeksforGeeks. “Unified Modeling Language (UML) | Sequence Diagrams.” GeeksforGeeks, 27 Oct. 2017, www.geeksforgeeks.org/unified-modeling-language-uml-sequence-diagrams/. Acesso em: 01 dez. 2025.
 
 ## <a name="c6"></a>6. Anexos
