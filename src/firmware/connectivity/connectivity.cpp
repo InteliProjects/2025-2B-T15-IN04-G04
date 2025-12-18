@@ -1,14 +1,24 @@
+/**
+ * @file connectivity.cpp
+ * @brief Implementação do watchdog de conectividade
+ * @author Grupo Skwid
+ * @date 2025
+ * 
+ * Sistema de reconexão automática usando máquina de estados
+ * não bloqueante para WiFi e integração com cliente MQTT.
+ */
+
 #include "connectivity.h"
-#include "constants.h"
-#include "mqtt.h"
+#include "../constants.h"
+#include "../mqtt/mqtt.h"
 #include <WiFi.h>
 
-// Variáveis de controle do watchdog
-unsigned long ultimaVerificacaoWiFi = 0;
-unsigned long ultimaTentativaWiFi = 0;
+// ===== Variáveis de Controle do Watchdog =====
+unsigned long ultimaVerificacaoWiFi = 0;  // Timestamp da última checagem de status WiFi
+unsigned long ultimaTentativaWiFi = 0;    // Timestamp da última tentativa de reconexão
 
-// Contadores de tentativas
-int tentativasWiFiFalhadas = 0;
+// ===== Contadores de Falhas =====
+int tentativasWiFiFalhadas = 0;            // Falhas consecutivas (reset após sucesso)
 
 void iniciarWatchdogConectividade() {
   Serial.println("Watchdog de conectividade inicializado");

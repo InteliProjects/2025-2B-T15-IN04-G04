@@ -1,13 +1,31 @@
+/**
+ * @file ble_service.cpp
+ * @brief Implementação do serviço BLE de seleção de pista
+ * @author Grupo Skwid
+ * @date 2025
+ * 
+ * Utiliza NimBLE (stack BLE otimizado) para criar servidor que
+ * aguarda conexão de app mobile e recebe tipo de pista via escrita
+ * em característica BLE.
+ */
+
 #include "ble_service.h"
-#include "constants.h"
+#include "../constants.h"
 #include <NimBLEDevice.h>
 
+// Ponteiros globais para objetos BLE (gerenciados pela biblioteca NimBLE)
 NimBLEServer* pServer;
 NimBLECharacteristic* pTrackTypeCharacteristic;
 
-std::string currentTrack = ""; // Começa vazio, aguardando seleção
-bool trackSelected = false;
+// Estado da seleção de pista
+std::string currentTrack = ""; // Vazio até receber escrita via BLE
+bool trackSelected = false;    // Flag de confirmação de seleção
 
+/**
+ * @class TrackCallbacks
+ * @brief Callback acionado quando app mobile escreve na característica BLE
+ * Captura o tipo de pista enviado pelo usuário via smartphone
+ */
 class TrackCallbacks : public NimBLECharacteristicCallbacks {
   void onWrite(NimBLECharacteristic* pCharacteristic) override {
     std::string value = pCharacteristic->getValue();

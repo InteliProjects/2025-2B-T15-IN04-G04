@@ -1,3 +1,14 @@
+/**
+ * @file led_display.cpp
+ * @brief Implementação do controle de LEDs e LCD
+ * @author Grupo Skwid
+ * @date 2025
+ * 
+ * Gerencia feedback visual através de:
+ * - 6 LEDs de sinalização (verde/amarelo/vermelho)
+ * - Display LCD I2C 16x2 para informações textuais
+ */
+
 #include "led_display.h"
 
 /* ============================================================

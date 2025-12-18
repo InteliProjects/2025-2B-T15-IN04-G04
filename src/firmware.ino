@@ -1,15 +1,34 @@
+/**
+ * @file firmware.ino
+ * @brief Programa principal do sistema RenaIOT de monitoramento veicular
+ * @author Grupo Skwid
+ * @date 2025
+ * 
+ * Sistema de aquisição de dados de aceleração e vibração para análise
+ * de qualidade de pavimentos. Integra sensores MPU6050 e piezoelétrico
+ * com conectividade WiFi, MQTT (Ubidots) e BLE para seleção de pista.
+ * 
+ * Fluxo de gravação SD:
+ * setup() -> sdLoggerSetup() -> SD.begin()
+ *                            -> sdLoggerWriteHeader()
+ * 
+ * loop()  -> [botão pressionado] -> gravandoDados = true
+ *         -> [intervalo atingido] -> sdLoggerWriteData()
+ */
+
 #include <Arduino.h>
 #include <Wire.h>
 #include <Adafruit_MPU6050.h>
 #include <Adafruit_Sensor.h>
 #include <LiquidCrystal_I2C.h>
 
-#include "constants.h"
-#include "led_display.h"
-#include "mqtt.h"
-#include "ble_service.h"
-#include "connectivity/connectivity.h"
-#include "sd_logger.h"
+#include "./firmware/constants.h"
+#include "./firmware/led_display/led_display.h"
+#include "./firmware/mqtt/mqtt.h"
+#include "./firmware/ble/ble_service.h"
+#include "./firmware/connectivity/connectivity.h"
+#include "./firmware/sd_logger/sd_logger.h"
+#include "./firmware/sensors/sensors.h"
 
 /* ============================================================
    OBJETOS GLOBAIS
@@ -39,15 +58,30 @@ unsigned long buzzerTimer = 0;
 /* ============================================================
    FUNÇÃO: Média móvel do Piezo
    ============================================================ */
+/**
+ * @brief Lê o sensor piezoelétrico com filtro de média móvel
+ * @return Média das últimas PIEZO_NUM_LEITURAS amostras (0-4095)
+ * 
+ * Implementa buffer circular para suavizar ruído:
+ * - Remove leitura mais antiga do total
+ * - Adiciona nova leitura no buffer
+ * - Avança índice circularmente (0 -> 1 -> ... -> 9 -> 0)
+ * - Retorna média aritmética simples
+ */
 int lerPiezoeletrico() {
   int leituraAtual = analogRead(PIN_PIEZO);
 
+  // Remove a leitura mais antiga do buffer circular
   totalLeituras -= leiturasPiezo[indiceLeitura];
+  
+  // Adiciona nova leitura no buffer
   leiturasPiezo[indiceLeitura] = leituraAtual;
   totalLeituras += leituraAtual;
 
+  // Avança índice circularmente
   indiceLeitura = (indiceLeitura + 1) % PIEZO_NUM_LEITURAS;
 
+  // Retorna média das últimas amostras
   return totalLeituras / PIEZO_NUM_LEITURAS;
 }
 
@@ -56,21 +90,31 @@ int lerPiezoeletrico() {
    ============================================================ */
 void setup() {
   Serial.begin(115200);
-  delay(300); 
+  delay(300);
 
+  /* ----------- I2C ----------- */
+  Wire.begin(PIN_I2C_SDA, PIN_I2C_SCL);
+
+  /* ----------- LCD ----------- */
   lcd.init();
   lcd.backlight();
+
+  /* ----------- LEDs ----------- */
   gerenciadorLEDs.inicializar();
 
+  /* ----------- GPIO ----------- */
   pinMode(PIN_BOTAO_RESET, INPUT_PULLUP);
   pinMode(PIN_BOTAO_GRAVACAO, INPUT_PULLUP);
   pinMode(PIN_BUZZER, OUTPUT);
+  pinMode(PIN_LED_GRAVACAO, OUTPUT);
+
   digitalWrite(PIN_BUZZER, LOW);
+  digitalWrite(PIN_LED_GRAVACAO, LOW);
 
-  for (int i = 0; i < PIEZO_NUM_LEITURAS; i++)
-    leiturasPiezo[i] = 0;
+  /* ----------- PIEZO ----------- */
+  sensorsSetup(); // inicializa buffers de média móvel
 
-  /* ----------- WiFi ----------- */
+  /* ----------- Wi-Fi ----------- */
   iniciarWiFi();
 
   /* ----------- MQTT ----------- */
@@ -81,15 +125,22 @@ void setup() {
 
   /* ----------- MPU6050 ----------- */
   Serial.println("Inicializando MPU6050...");
+  LCD("Inicializando", "MPU6050...");
 
-  if (!mpu.begin()) {
-    Serial.println("ERRO MPU6050");
-    LCD(MSG_ERRO_MPU, MSG_LCD_VERIFIQUE);
-    while (true) { delay(500); } 
+  if (mpu.begin()) {
+    mpuDisponivel = true;
+
+    mpu.setAccelerometerRange(MPU6050_RANGE_4_G);
+    mpu.setFilterBandwidth(MPU6050_BAND_21_HZ);
+
+    Serial.println("MPU OK");
+  } else {
+    mpuDisponivel = false;
+
+    Serial.println("MPU NAO DETECTADO");
+    LCD("ERRO SENSOR", "MPU AUSENTE");
+    // NÃO trava, NÃO reinicia
   }
-
-  mpu.setAccelerometerRange(MPU6050_RANGE_4_G);
-  mpu.setFilterBandwidth(MPU6050_BAND_21_HZ);
 
   /* ----------- SD Card ----------- */
   sdLoggerSetup();
@@ -97,18 +148,39 @@ void setup() {
   /* ----------- Watchdog ----------- */
   iniciarWatchdogConectividade();
 
-  /* ----------- Seleção BLE ----------- */
-  LCD(MSG_LCD_AGUARDANDO, MSG_LCD_ESCOLHA);
+  while (true) {
 
-  while (!isTrackSelected()) {
-    delay(TRACK_SELECT_DELAY_MS); 
+  if (!mpuDisponivel) {
+    LCD("ERRO MPU", "Reconecte MPU");
+    delay(500);
+
+    // tenta re-inicializar o MPU
+    if (mpu.begin()) {
+      mpuDisponivel = true;
+      mpu.setAccelerometerRange(MPU6050_RANGE_4_G);
+      mpu.setFilterBandwidth(MPU6050_BAND_21_HZ);
+      LCD("MPU OK", "Continuando...");
+      delay(1000);
+    }
+
+    continue; // NÃO avança para seleção de pista
   }
 
-  String pista = getCurrentTrack().c_str();
-  LCD(MSG_LCD_PISTA, pista);
+  // MPU OK → pode selecionar pista
+  LCD(MSG_LCD_AGUARDANDO, MSG_LCD_ESCOLHA);
 
-  Serial.println("Sistema iniciado!");
+  if (isTrackSelected()) {
+    break;
+  }
+
+  delay(TRACK_SELECT_DELAY_MS);
 }
+
+  LCD(MSG_LCD_PISTA, getCurrentTrack().c_str());
+
+  Serial.println("Sistema iniciado");
+}
+
 
 /* ============================================================
    LOOP PRINCIPAL
@@ -143,6 +215,9 @@ void loop() {
       buzzerTimer = millis() + 150;
       buzzerAtivo = true;
 
+      // led gravacao on
+      digitalWrite(PIN_LED_GRAVACAO, HIGH);
+
     } else {
       LCD("Gravacao OFF", "Pausado");
 
@@ -150,6 +225,9 @@ void loop() {
       tone(PIN_BUZZER, 1500);
       buzzerTimer = millis() + 400;
       buzzerAtivo = true;
+      
+      // led gravacao off
+      digitalWrite(PIN_LED_GRAVACAO, LOW);
     }
   }
   lastGrav = leituraGrav;
@@ -176,9 +254,9 @@ void loop() {
   /* ----------- LCD ----------- */
   lcd.clear();
   lcd.setCursor(0, 0);
-  lcd.printf("A: %.1f m/s2", ax);
+  lcd.printf("Acel: %.1f m/s2", ax);
   lcd.setCursor(0, 1);
-  lcd.printf("V: %d", vib);
+  lcd.printf("Vibr: %d ADC", vib);
 
   /* ----------- MQTT ----------- */
   enviarDadosMQTT(ax, ay, az, vib, "");
