@@ -848,82 +848,59 @@ sequenceDiagram
     autonumber
 
     participant M as Motorista
-    participant ESP as ESP32 (Controlador)
-    participant S as Sensores (MPU6050 / Piezo)
-    participant UI as Interface (LCD / LEDs)
+    participant ESP as ESP32 (Firmware)
+    participant S as Sensores (MPU/Piezo)
+    participant UI as Interface (LCD/Buzzer/LEDs)
     participant BLE as App Mobile (BLE)
     participant SD as Módulo SD (SPI)
-    participant Cloud as Ubidots (MQTT)
+    participant Cloud as Broker MQTT
 
     %% ================= BOOT =================
-    Note over ESP: Boot do Sistema
+    Note over ESP: Boot e Setup()
     M->>ESP: Liga o dispositivo
-    ESP->>UI: LCD "Inicializando..."
-    ESP->>S: sensorsSetup()
-    ESP->>SD: sdLoggerSetup()
+    ESP->>UI: lcd.init() / LEDs.inicializar()
     ESP->>Cloud: iniciarWiFi() / iniciarMQTT()
-    ESP->>BLE: setupBLE("ESP32-CarSensor")
+    ESP->>BLE: setupBLE()
 
     %% ================= MPU INIT =================
     ESP->>S: mpu.begin()
-
-    alt MPU detectado
-        ESP->>UI: LCD "MPU OK"
-        ESP->>S: Configura range e filtro
-    else MPU ausente
-        ESP->>UI: LCD "ERRO MPU"
+    alt MPU Falha
+        ESP->>UI: LCD: MSG_ERRO_MPU
+        Note over ESP: Sistema trava (while true)
+    else MPU OK
+        Note over ESP: Configura Acelerômetro e Filtro
     end
 
-    %% ================= BLOQUEIO MPU =================
-    Note over ESP: Sistema bloqueado até MPU válido
-
-    loop Tentativas de reconexão do MPU
-        ESP->>S: mpu.begin()
-        alt MPU reconectado
-            ESP->>UI: LCD "MPU OK"
-            ESP->>S: Configura range e filtro
-        else MPU ainda ausente
-            ESP->>UI: LCD "Reconecte MPU"
-        end
+    %% ================= SELEÇÃO DE PISTA =================
+    Note over ESP, BLE: Fase de Configuração (Bloqueante)
+    ESP->>UI: LCD: MSG_LCD_AGUARDANDO
+    loop Enquanto !isTrackSelected()
+        BLE-->>ESP: delay(TRACK_SELECT_DELAY)
     end
-
-    %% ================= CONFIGURAÇÃO =================
-    Note over ESP, BLE: Fase de configuração
-    ESP->>UI: LCD "Aguardando..." / "Escolha pista"
-
-    loop Aguarda seleção de pista
-        BLE->>ESP: Envia nome da pista
-        ESP->>ESP: isTrackSelected()
-    end
-
-    ESP->>UI: LCD "Pista selecionada"
-    ESP->>UI: LEDs verdes
+    ESP->>UI: LCD: Exibe Nome da Pista
 
     %% ================= OPERAÇÃO =================
-    Note over ESP, S: Loop principal de monitoramento
+    Note over ESP: loop() Principal
+    loop Ciclo Infinito (MAIN_LOOP_DELAY)
+        ESP->>ESP: verificarConectividade()
+        ESP->>S: sensors_event_t (MPU) + lerPiezo()
+        S-->>ESP: Dados de Aceleração e Vibração
 
-    loop Ciclo de leitura (~500 ms)
-        ESP->>S: sensorsRead()
-        S-->>ESP: ax, ay, az, piezo
+        ESP->>UI: Atualiza LCD (Acel e Vibr)
+        ESP->>UI: gerenciadorLEDs.atualizar(ax)
+        ESP->>Cloud: enviarDadosMQTT(ax, ay, az, vib)
 
-        alt Falha do MPU em execução
-            ESP->>UI: LCD "ERRO MPU"
-        else MPU operacional
-            ESP->>ESP: Calcula nível de aceleração
-            ESP->>UI: Atualiza LCD
-            ESP->>UI: Atualiza LEDs
+        opt Gravação SD (Toggle via Botão)
+            M->>ESP: Pressiona PIN_BOTAO_GRAVACAO
+            ESP->>ESP: gravandoDados = !gravandoDados
+            ESP->>UI: tone() (Beeps) + PIN_LED_GRAVACAO
+            ESP->>SD: sdLoggerWriteData(ax, vib, pista)
         end
 
-        alt Wi-Fi conectado
-            ESP->>Cloud: enviarDadosMQTT()
-        else Wi-Fi desconectado
-            ESP->>ESP: Tenta reconexão
-        end
-
-        alt Botão pressionado
-            M->>ESP: Pressiona botão
-            ESP->>SD: sdLoggerWriteData()
-            ESP->>UI: LED gravação ligado
+        opt Reset Manual
+            M->>ESP: Pressiona PIN_BOTAO_RESET
+            ESP->>UI: LCD: "Reiniciando..."
+            ESP->>ESP: ESP.restart()
         end
     end
 
