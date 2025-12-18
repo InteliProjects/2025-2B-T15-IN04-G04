@@ -841,7 +841,11 @@ Clique no link abaixo para assistir ao vídeo explicando a arquitetura física:
 &emsp;O protótipo físico desenvolvido para a Sprint 4 integra sensores, conectividade sem fio e dashboard no browser, formando um sistema completo capaz de coletar sinais de aceleração e vibração durante testes automotivos. Ele é montado sobre um microcontrolador ESP32, responsável pelo processamento local, controle de hardware e transmissão de dados à nuvem via MQTT.
 &emsp;A arquitetura também inclui uma etapa inicial de configuração via Bluetooth Low Energy (BLE), utilizada para registrar o tipo de pista antes do início do teste.
 
+<div align="center"> 
+  
 <sup>Diagrama X: Diagrama de arquitetura do protótipo</sup>
+
+</div>
 
 ```mermaid
 sequenceDiagram
@@ -941,7 +945,19 @@ sequenceDiagram
     end
 ```
 
+<div align="center"> 
+  
+<sup>Fonte: Material produzido pelos autores (2025)</sup>
+
+</div>
+
 #### 3.3.4.1. Tecnologias Utilizadas
+
+<div align="center">
+
+<sup>Tabela x: Componentes eletrônicos utilizados no circuito e código do protótipo</sup>
+
+</div>
 
 | Tecnologia | Funções Principais | Detalhes Técnicos |
 |-----------|--------------------|-------------------|
@@ -956,9 +972,21 @@ sequenceDiagram
 | **Watchdog de Conectividade** | Reconexões automáticas | Não bloqueia o loop |
 | **Alimentação USB 5V** | Alimentação principal do protótipo | Substitui o uso de pilhas |por botão dedicado |
 
+<div align="center">
+
+<sup>Fonte: Material produzido pelos autores (2025)</sup>
+
+</div>
+
 #### 3.3.4.2. Arquitetura Física do Protótipo
 
 &emsp;A arquitetura física consiste na integração direta do ESP32 com os sensores, atuadores e subsistemas de exibição e comunicação. Todos os elementos físicos são conectados diretamente ao microcontrolador.
+
+<div align="center">
+
+<sup>Diagrama X: Arquitetura do protótipo com as conexões entre os componentes</sup>
+
+</div>
 
 ```mermaid
 graph TD
@@ -987,6 +1015,13 @@ graph TD
     ESP32 -->|JSON| MQTT
 
 ```
+
+<div align="center">
+
+<sup>Fonte: Material produzido pelos autores (2025)</sup>
+
+</div>
+
 #### 3.3.4.3. Arquitetura Lógica e Fluxo de Dados
 
 ### Etapas do Fluxo
@@ -1029,6 +1064,12 @@ graph TD
 
 ## 3.3.4.4 Tabela dos Componentes do Protótipo
 
+<div align="center">
+
+<sup>Tabela X: Componentes do protótipo</sup>
+
+</div>
+
 | Componente | Descrição | Tipo |
 |-----------|-----------|------|
 | **ESP32 DevKit** | Processamento central; controle de sensores e atuadores; envio via MQTT | Microcontrolador |
@@ -1046,6 +1087,12 @@ graph TD
 | **Broker MQTT** | Recepção e armazenamento dos dados publicados | Nuvem |
 | **Dashboards Ubidots** | Visualização e análise dos dados | Nuvem |
 | **Alimentação USB 5V** | Fonte estável de alimentação do protótipo | Alimentação |
+
+<div align="center">
+
+<sup>Fonte: Material produzido pelos autores (2025)</sup>
+
+</div>
 
 ### 3.3.5. Arquitetura Refinada da Solução
 
