@@ -1740,7 +1740,7 @@ sequenceDiagram
 
 &emsp; Para evidenciar o funcionamento descrito, foi produzido um vídeo de demonstração. O material audiovisual apresenta o projeto completamente, desde a análise do problema, e aplicação desde a integração fluida entre o hardware físico, o controle via aplicativo móvel e a resposta imediata da plataforma de nuvem.
 
-[**CLIQUE AQUI PARA ASSISTIR AO VÍDEO DE DEMONSTRAÇÃO DO RENIOT**](LINK_DO_SEU_VIDEO_AQUI)
+[**CLIQUE AQUI PARA ASSISTIR AO VÍDEO DE DEMONSTRAÇÃO DO RENIOT**](https://www.youtube.com/watch?v=tInmAv1Fb7c)
 
 &emsp; Em conclusão, o registro em vídeo atestam que o RenIoT atingiu seus objetivos de projeto. O sistema operou de forma estável e integrada, provando estar apto para ser utilizado como ferramenta de apoio nos processos de validação de *Squeak and Rattle* da Renault.
 
